@@ -33,14 +33,14 @@
     'More Telecom': { cgnat: 'opt_out_free', notice: 'none', cisUrl: 'https://www.more.com.au/policies' },
     'Neptune Internet': { cgnat: 'none', notice: 'none', cisUrl: 'https://neptuneinternet.com.au/legal' },
     'Telstra': { cgnat: 'none', notice: 'none', cisUrl: 'https://www.telstra.com.au/customer-terms' },
-    'Optus': { cgnat: 'none', notice: '30_days', cisUrl: 'https://www.optus.com.au/about/legal' },
+    'Optus': { cgnat: 'none', notice: 'none', cisUrl: 'https://www.optus.com.au/about/legal' },
     'TPG': { cgnat: 'none', notice: '30_days', cisUrl: 'https://www.tpg.com.au/terms-and-conditions' },
-    'iiNet': { cgnat: 'none', notice: '30_days', cisUrl: 'https://www.iinet.net.au/about/legal' },
-    'Dodo': { cgnat: 'opt_out_free', notice: '30_days', cisUrl: 'https://www.dodo.com/legal' },
-    'SpinTel': { cgnat: 'paid_only', notice: '30_days', cisUrl: 'https://www.spintel.net.au/legal' },
+    'iiNet': { cgnat: 'none', notice: 'none', cisUrl: 'https://www.iinet.net.au/about/legal' },
+    'Dodo': { cgnat: 'opt_out_free', notice: 'none', cisUrl: 'https://www.dodo.com/legal' },
+    'SpinTel': { cgnat: 'paid_only', notice: 'none', cisUrl: 'https://www.spintel.net.au/legal' },
     'Exetel': { cgnat: 'opt_out_free', notice: '30_days', cisUrl: 'https://www.exetel.com.au/terms' },
     'Swoop': { cgnat: 'opt_out_free', notice: '30_days', cisUrl: 'https://www.swoop.com.au/legal' },
-    'Flip': { cgnat: 'paid_only', notice: 'none', cisUrl: 'https://www.flipconnect.com.au/critical-information-summary' }
+    'Flip': { cgnat: 'paid_only', notice: '30_days', cisUrl: 'https://www.flipconnect.com.au/critical-information-summary' }
   };
 
   function baseBucketKey(rawTier) {

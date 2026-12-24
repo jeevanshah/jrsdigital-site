@@ -357,14 +357,14 @@ def render_speed_page_grid(tier_deals: list[dict], target_tier: str) -> str:
         'More Telecom': {'cgnat': 'opt_out_free', 'notice': 'none'},
         'Neptune Internet': {'cgnat': 'none', 'notice': 'none'},
         'Telstra': {'cgnat': 'none', 'notice': 'none'},
-        'Optus': {'cgnat': 'none', 'notice': '30_days'},
+        'Optus': {'cgnat': 'none', 'notice': 'none'},
         'TPG': {'cgnat': 'none', 'notice': '30_days'},
-        'iiNet': {'cgnat': 'none', 'notice': '30_days'},
-        'Dodo': {'cgnat': 'opt_out_free', 'notice': '30_days'},
-        'SpinTel': {'cgnat': 'paid_only', 'notice': '30_days'},
+        'iiNet': {'cgnat': 'none', 'notice': 'none'},
+        'Dodo': {'cgnat': 'opt_out_free', 'notice': 'none'},
+        'SpinTel': {'cgnat': 'paid_only', 'notice': 'none'},
         'Exetel': {'cgnat': 'opt_out_free', 'notice': '30_days'},
         'Swoop': {'cgnat': 'opt_out_free', 'notice': '30_days'},
-        'Flip': {'cgnat': 'paid_only', 'notice': 'none'},
+        'Flip': {'cgnat': 'paid_only', 'notice': '30_days'},
     }
 
     def esc(s):
