@@ -107,6 +107,8 @@ def notice_policy() -> dict:
 
 
 def notice_short(rule: dict) -> str:
+    if rule.get("contract"):
+        return f"{rule['contract']}-month contract"
     return f"{rule['days']} days" if rule["days"] else "None"
 
 
@@ -452,6 +454,8 @@ def build_provider(parts, provider, deals, policy, network, history, meta, peers
               for p in peers]
     if ip:
         links.append('<a class="deals-speed-pill" href="/deals/no-cgnat/"><span>NBN without CGNAT</span></a>')
+    if leave:
+        links.append('<a class="deals-speed-pill" href="/deals/nbn-notice-period/"><span>Notice to leave, every provider</span></a>')
     links.append('<a class="deals-speed-pill deals-speed-pill--all" href="/deals/providers/"><span>All providers &rarr;</span></a>')
     related = (f'      <section class="w-section provider-section">\n        <h2 class="w-h2">Compare with</h2>\n'
                f'        <div class="deals-speed-hub-pills" role="navigation" aria-label="Related comparisons">'
@@ -833,7 +837,7 @@ def build_changes_page(parts, history, today):
 
 # ---------------------------------------------------------------- guides (searches the big comparison sites answer badly)
 
-GUIDE_PATHS = ("/deals/no-cgnat/", "/deals/no-price-rise/")
+GUIDE_PATHS = ("/deals/no-cgnat/", "/deals/no-price-rise/", "/deals/nbn-notice-period/")
 GUIDE_TIERS = ("NBN 25", "NBN 50", "NBN 100", "NBN 250", "NBN 500", "NBN 750", "NBN 1000", "NBN 2000")
 YES, FREE, PAID, NONE_ = "none", "free", "paid", "no"
 
@@ -843,8 +847,11 @@ def provider_cell(name: str) -> str:
             f'width="36" height="36" loading="lazy">{esc(name)}</a></th>')
 
 
-def table(head: list[str], rows: list[str]) -> str:
-    return ('<div class="provider-table-wrap"><table class="provider-table"><thead><tr>'
+def table(head: list[str], rows: list[str], stack: bool = False) -> str:
+    """stack: on phones each row becomes a small card, for tables with sentences in them."""
+    if stack:
+        rows = [re.sub(r"<td", lambda _, n=iter(head[1:]): f'<td data-l="{next(n)}"', row) for row in rows]
+    return (f'<div class="provider-table-wrap"><table class="provider-table{" is-stack" if stack else ""}"><thead><tr>'
             + "".join(f'<th scope="col">{h}</th>' for h in head) + "</tr></thead><tbody>" + "".join(rows)
             + "</tbody></table></div>")
 
@@ -878,7 +885,8 @@ def plan_link(d: dict) -> str:
 def write_guide(parts, path, *, crumb, title, description, eyebrow, h1, sub, body, qa, today, note=""):
     crumbs, crumbs_ld = breadcrumb([("Home", "/"), ("Deals", "/deals/"), (crumb, None)])
     faq_html, faq_ld = faq_block("Common questions", qa)
-    others = {"/deals/no-cgnat/": "NBN without CGNAT", "/deals/no-price-rise/": "NBN with no price rise"}
+    others = {"/deals/no-cgnat/": "NBN without CGNAT", "/deals/no-price-rise/": "NBN with no price rise",
+              "/deals/nbn-notice-period/": "Notice to leave"}
     links = "".join(f'<a class="deals-speed-pill" href="{p}"><span>{t}</span></a>' for p, t in others.items() if p != path)
     links += "".join(f'<a class="deals-speed-pill" href="/deals/{SPEED_PAGES[t]}/"><span>{t} plans</span></a>'
                      for t in ("NBN 50", "NBN 100", "NBN 500", "NBN 1000"))
@@ -927,7 +935,7 @@ def guide_cgnat(parts, deals, today, month):
             rows.append(f'<tr>{provider_cell(p)}<td>{esc(v["how"])}</td><td>{esc(v["static"])}</td>'
                         f'<td class="money">{money(first_year(cheapest[p]))}</td>'
                         f'<td><a href="{esc(v["source"])}" rel="nofollow noopener" target="_blank">{src}</a></td></tr>')
-        groups += section(head, table(["Provider", "What to do", "Static IP", "Cheapest NBN plan, year one", "Source"], rows), note)
+        groups += section(head, table(["Provider", "What to do", "Static IP", "Cheapest NBN plan, year one", "Source"], rows, stack=True), note)
     picks = []
     for t in GUIDE_TIERS:
         pool = [d for d in nbn_pool(deals, t) if d["provider"] in ok]
@@ -1013,6 +1021,107 @@ def guide_flat(parts, deals, today, month):
                 body=body, qa=qa, today=today)
 
 
+LEAVE_BY_JS = """<script>
+(function () {
+  var R = %s, box = document.querySelector('[data-leave]'), who = document.getElementById('leave-who'),
+      day = document.getElementById('leave-day'), out = document.querySelector('[data-leave-out]');
+  function show() {
+    var r = R[who.value], p = day.value.split('-'), last = new Date(+p[0], p[1] - 1, +p[2]);
+    if (!r || !day.value || isNaN(last)) { out.innerHTML = '<p>Pick your provider and the last day you want to pay for.</p>'; return; }
+    var by = new Date(last); by.setDate(by.getDate() - r.d);
+    var fmt = function (d) { return d.toLocaleDateString('en-AU', { weekday: 'short', day: 'numeric', month: 'long', year: 'numeric' }); };
+    var now = new Date(); now.setHours(0, 0, 0, 0);
+    var head = r.d ? (by < now ? 'Tell them today' : 'Tell them by ' + fmt(by)) : r.c ? 'Check your contract first' : r.m ? 'Cancel before your next bill' : 'Cancel when you\\'re ready';
+    out.innerHTML = '<strong></strong><p></p>'; out.firstChild.textContent = head;
+    out.lastChild.textContent = (r.d && by < now ? 'It\\'s too late for ' + fmt(last) + '. With ' + r.d + ' days\\' notice, you\\'d pay until about ' + fmt(new Date(now.getTime() + r.d * 864e5 + 36e5)) + '. ' : '') + r.h;
+  }
+  var d = new Date(); d.setDate(d.getDate() + 45);
+  day.value = d.getFullYear() + '-' + ('0' + (d.getMonth() + 1)).slice(-2) + '-' + ('0' + d.getDate()).slice(-2);
+  who.addEventListener('change', show); day.addEventListener('change', show); box.hidden = false; show();
+})();
+</script>"""
+
+
+def guide_notice(parts, deals, today, month):
+    rules = notice_policy()
+    nbn = {d["provider"] for d in deals if d.get("serviceType") == "nbn"}
+    cheapest = {p: min((d for d in deals if d["provider"] == p and d.get("serviceType") == "nbn"), key=first_year) for p in nbn}
+
+    def cost(p):
+        return first_year(cheapest[p]) if p in cheapest else 1e9
+
+    def group(test, head, note, late=False):
+        ps = sorted((p for p, r in rules.items() if test(r)), key=lambda p: (cost(p), p.lower()))
+        rows = []
+        for p in ps:
+            r, d = rules[p], cheapest.get(p)
+            extra = f'<td class="money">{money(float(d["regularPrice"])) if d else "&ndash;"}</td>' if late else ""
+            rows.append(f'<tr>{provider_cell(p)}<td>{esc(r["how"].replace("No notice, but you pay", "You pay"))}</td>{extra}'
+                        f'<td class="money">{money(first_year(d)) if d else "&ndash;"}</td>'
+                        f'<td><a href="{esc(r["source"])}" rel="nofollow noopener" target="_blank">Provider\'s page</a></td></tr>')
+        cols = ["Provider", "The rule"] + (["One extra month"] if late else []) + ["Cheapest NBN plan, year one", "Source"]
+        return ps, section(head, table(cols, rows, stack=True), note)
+
+    contract = lambda r: bool(r.get("contract"))
+    thirty, t30 = group(lambda r: r["days"] >= 30, "You need to give 30 days&rsquo; notice",
+                        "Forget, and you could pay for two providers at once. The extra month is the standard price of their cheapest NBN plan.", late=True)
+    short, tshort = group(lambda r: 0 < r["days"] < 30, "A shorter notice period", "Still ask before you switch.")
+    monthly, tmonth = group(lambda r: not r["days"] and r["payTo"] == "month", "No notice, but you pay out the month",
+                            "Leave the day after a bill and you've paid for a month you won't use. Cancel just before the next bill instead.")
+    daily, tday = group(lambda r: not r["days"] and r["payTo"] == "day", "Leave any day and stop paying",
+                        "No notice period, and you can get unused days back.")
+    unset, tnone = group(lambda r: not r["days"] and not r["payTo"] and not contract(r), "No set notice period",
+                         "Their documents set no notice period, but don't say whether you get unused days back. Watch the modem.")
+    _, tcon = group(contract, "A fixed contract", "You sign up for a set time, so a notice period isn't the catch.")
+
+    free = set(short) | set(monthly) | set(daily) | set(unset)
+    picks = []
+    for t in GUIDE_TIERS:
+        pool = [d for d in nbn_pool(deals, t) if d["provider"] in free]
+        if pool:
+            d = pool[0]
+            picks.append(f'<tr><th scope="row"><a href="/deals/{SPEED_PAGES[t]}/">{t}</a></th><td>{plan_link(d)}</td>'
+                         f'<td>{price_line(d)}</td><td class="money">{money(first_year(d))}</td></tr>')
+    unknown = sorted(nbn - set(rules), key=str.lower)
+    unk = " and ".join(f'<a href="/deals/providers/{slugify(p)}/">{esc(p)}</a>' for p in unknown)
+
+    data = {p: {"d": r["days"], "m": r["payTo"] == "month", "c": contract(r), "h": r["how"]} for p, r in rules.items()}
+    options = "".join(f"<option{' selected' if p == 'Superloop' else ''}>{esc(p)}</option>" for p in sorted(rules, key=str.lower))
+    tool = (f'      <section class="w-section provider-section" data-leave hidden>\n        <div class="j-leave">'
+            f'<div class="j-ask"><p><label for="leave-who">I have</label><select id="leave-who">{options}</select></p>'
+            f'<p><label for="leave-day">until</label><span class="j-fld"><input type="date" id="leave-day"></span></p></div>'
+            f'<div class="j-leave-out" data-leave-out aria-live="polite"></div></div>\n      </section>\n')
+    body = (tool + t30 + tshort + tmonth + tday + tnone + tcon
+            + (section("Not confirmed yet", f"<p>We couldn't confirm the rule for {unk}. Ask before you leave.</p>") if unknown else "")
+            + section("Cheapest plan at each speed without a 30-day wait", table(["Speed", "Plan", "Price", "First year"], picks),
+                      "From providers that ask for less than 30 days, or none.")
+            + section("How to switch without paying twice",
+                      "<ol><li>Find the last day of your promo price. It's on your sign-up email or your bill.</li>"
+                      "<li>If your provider wants 30 days, tell them a month before that day. Ask for the end date in writing.</li>"
+                      "<li>Book the new provider to start on or just before that day.</li>"
+                      "<li>Check the old account is closed. Don't rely on the new provider to cancel it for you.</li></ol>"))
+    names = lambda ps: ", ".join(sorted(ps, key=str.lower))
+    qa = [("Which NBN providers need 30 days' notice to cancel?", names(thirty) + " ask for 30 days' notice."),
+          ("Which NBN providers have no notice period?",
+           f"{names(monthly + daily + unset)} set no notice period. {names(monthly)} still charge you to the end of the billing month."),
+          ("Does my old NBN plan cancel itself when I switch?",
+           "Don't count on it. Tell your old provider yourself and ask for the end date in writing. With Superloop and Exetel, "
+           "the 30 days still apply even after you've moved."),
+          ("Can I give notice before my promo ends?",
+           "Yes. With a 30-day provider, give notice about a month before the promo ends, so the notice runs out before the price goes up.")]
+    n = len(rules)
+    write_guide(parts, "/deals/nbn-notice-period/", crumb="Notice to leave", title=f"Which NBN Providers Need 30 Days' Notice? ({month})",
+                description=f"{len(thirty)} NBN providers want 30 days' notice before you leave. See the rule for {n} providers, "
+                            "with a link to each one's own terms.",
+                eyebrow="Before you switch", h1='Leaving your NBN <span class="deals-h1-accent">provider</span>.',
+                sub=f"<strong>{len(thirty)}</strong> of the {n} providers we checked want 30 days' notice. Every rule below links to the provider's own terms.",
+                body=body, qa=qa, today=today,
+                note=f"Notice rules checked 24 December 2026. Prices updated {fmt_date(today)}. Terms change, so confirm before you leave.")
+    path = REPO_ROOT / "deals/nbn-notice-period/index.html"
+    path.write_text(path.read_text(encoding="utf-8").replace(
+        "</body>", LEAVE_BY_JS % json.dumps(data, separators=(",", ":"), ensure_ascii=False) + "\n</body>"), encoding="utf-8")
+
+
 def build_guides(parts, deals, meta, today):
     # these pages name winners, so leave out prices we haven't confirmed for a month
     cutoff = (dt.date.fromisoformat(today) - dt.timedelta(days=30)).isoformat()
@@ -1021,6 +1130,7 @@ def build_guides(parts, deals, meta, today):
     month = dt.date.fromisoformat(today).strftime("%b %Y")
     guide_cgnat(parts, deals, today, month)
     guide_flat(parts, deals, today, month)
+    guide_notice(parts, deals, today, month)
 
 
 def update_tier_providers(deals):

@@ -603,7 +603,7 @@
         </div>
         <nav class="j-fn" aria-label="Footer">
           <div class="j-n8"><h2>NBN by speed</h2><a href="/deals/nbn-25/">NBN 25</a><a href="/deals/nbn-50/">NBN 50</a><a href="/deals/nbn-100/">NBN 100</a><a href="/deals/nbn-250/">NBN 250</a><a href="/deals/nbn-500/">NBN 500</a><a href="/deals/nbn-750/">NBN 750</a><a href="/deals/nbn-1000/">NBN 1000</a><a href="/deals/nbn-2000/">NBN 2000</a></div>
-          <div><h2>Compare</h2><a href="/deals/mobile-plans/">Mobile SIMs</a><a href="/deals/providers/">Providers</a><a href="/deals/price-changes/">Price changes</a><a href="/deals/no-price-rise/">No price rise</a><a href="/deals/no-cgnat/">No CGNAT</a><a href="/how-we-compare/">How we compare</a></div>
+          <div><h2>Compare</h2><a href="/deals/mobile-plans/">Mobile SIMs</a><a href="/deals/providers/">Providers</a><a href="/deals/price-changes/">Price changes</a><a href="/deals/no-price-rise/">No price rise</a><a href="/deals/no-cgnat/">No CGNAT</a><a href="/deals/nbn-notice-period/">Notice to leave</a><a href="/how-we-compare/">How we compare</a></div>
           <div><h2>JRS Digital</h2><a href="/about.html">About</a><a href="/priceminder/privacy.html">Privacy</a><a href="/contact.html">Contact</a><a href="/work.html">Studio work</a></div>
         </nav>
       </div>
@@ -1060,6 +1060,33 @@
       regionLabel: 'WA Local ISP',
       regionTooltip: 'Perth-headquartered boutique ISP with local Western Australia network presence (AS139084) and enthusiast low-contention routing.'
     },
+    'SkyMesh': {
+      notice: '30_days',
+      noticeLabel: '30-day notice',
+      noticeTooltip: 'SkyMesh asks for at least 30 days\' notice, and its terms end the plan at the end of a billing month. Ask for the exact end date.',
+      noticeUrl: 'https://www.skymesh.net.au/support/legal-resources/skymesh-general-terms/',
+      cisUrl: 'https://www.skymesh.net.au/support/legal-resources/skymesh-general-terms/'
+    },
+    'Southern Phone': {
+      cgnat: 'free_optout',
+      cgnatLabel: 'Free CGNAT Opt-out',
+      cgnatTooltip: 'Ask Southern Phone support to turn CGNAT off. Static IP: $5/mo.',
+      notice: '30_days',
+      noticeLabel: '30-day notice',
+      noticeTooltip: 'Southern Phone asks for at least 30 days\' notice.',
+      noticeUrl: 'https://www.southernphone.com.au/customer-terms',
+      cisUrl: 'https://www.southernphone.com.au/customer-terms'
+    },
+    'Buddy Telco': {
+      cgnat: 'paid_static',
+      cgnatLabel: 'CGNAT ($5 Static IP)',
+      cgnatTooltip: 'No opt-out without a static IP. Add one in the Buddy app for $5/mo.',
+      notice: 'none',
+      noticeLabel: 'No notice period',
+      noticeTooltip: 'No notice. Cancel in the Buddy app and you only pay for the days you were connected.',
+      noticeUrl: 'https://help.buddytelco.com.au/does-buddy-telco-have-a-cancellation-fee-or-notice-period/',
+      cisUrl: 'https://help.buddytelco.com.au/does-buddy-telco-have-a-cancellation-fee-or-notice-period/'
+    },
     'Activ8me': {
       notice: '30_days',
       noticeLabel: '30-day notice',
@@ -1071,8 +1098,8 @@
       cgnat: 'cgnat',
       cgnatLabel: 'CGNAT',
       cgnatTooltip: 'Uses Carrier-Grade NAT (CGNAT) by default with no public static IP option.',
-      notice: 'none',
-      noticeLabel: '6-Month Contract',
+      notice: 'contract',
+      noticeLabel: '6-month contract',
       noticeTooltip: '6-month minimum contract ($99 Early Termination Fee applies if leaving within 6 months).',
       cisUrl: 'https://minttelecom.com.au/plans/Fibre-to-the-Premise-Hybrid-Fibre-Coaxial'
     },
@@ -2648,7 +2675,7 @@
     if (noNoticeOnly && (activeTab === 'nbn' || activeTab === 'opticomm')) {
       filtered = filtered.filter(function (d) {
         var meta = PROVIDER_METADATA[d.provider];
-        return meta && meta.notice !== '30_days' && meta.notice !== 'unknown';
+        return meta && ['30_days', 'contract', 'unknown'].indexOf(meta.notice) === -1;
       });
     }
 
@@ -2904,7 +2931,7 @@
       if (channel !== 'direct') {
         offerFactParts.push('<span class="deal-offer-fact-text">' + channelHtml + '</span>');
       }
-      if (meta && /_days$/.test(meta.notice)) {
+      if (meta && /_days$|^contract$/.test(meta.notice)) {
         offerFactParts.push(
           '<button type="button" class="deal-offer-fact-text deal-offer-fact-text--warn" data-badge="notice" ' +
             'data-detail="' + escAttr(meta.noticeTooltip) + '" data-source="' + escAttr(meta.noticeUrl || meta.cisUrl || '') + '" title="' + escAttr(meta.noticeTooltip) + '">' +

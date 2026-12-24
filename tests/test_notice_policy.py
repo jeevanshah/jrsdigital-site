@@ -9,8 +9,8 @@ ROOT = Path(__file__).resolve().parents[1]
 POLICY = json.loads((ROOT / "assets/notice-policy.json").read_text(encoding="utf-8"))
 
 
-def key(days):
-    return f"{days}_days" if days else "none"
+def key(rule):
+    return "contract" if rule.get("contract") else f"{rule['days']}_days" if rule["days"] else "none"
 
 
 class NoticePolicyTests(unittest.TestCase):
@@ -20,7 +20,7 @@ class NoticePolicyTests(unittest.TestCase):
         speed = (ROOT / "assets/speed-tier.js").read_text(encoding="utf-8")
         pre = (ROOT / "scripts/prerender.py").read_text(encoding="utf-8")
         for provider, rule in POLICY.items():
-            want, name = key(rule["days"]), re.escape(provider)
+            want, name = key(rule), re.escape(provider)
             block = re.search(rf"'{name}': {{(.*?)\n    }}", hub, re.S)
             self.assertIsNotNone(block, provider)
             self.assertIn(f"notice: '{want}'", block.group(1), provider)
