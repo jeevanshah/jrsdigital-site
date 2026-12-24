@@ -161,12 +161,6 @@
     "how": "SkyMesh asks for at least 30 days' notice, and its terms end the plan at the end of a billing month. Ask for the exact end date.",
     "source": "https://www.skymesh.net.au/support/legal-resources/skymesh-general-terms/"
   },
-  "Buddy Telco": {
-    "days": 0,
-    "payTo": "day",
-    "how": "No notice. Cancel in the Buddy app and you only pay for the days you were connected.",
-    "source": "https://help.buddytelco.com.au/does-buddy-telco-have-a-cancellation-fee-or-notice-period/"
-  },
   "Mint Telecom": {
     "days": 0,
     "payTo": null,
