@@ -93,13 +93,7 @@
   }
 
   function providerLogoUrl(deal) {
-    var raw = deal.url || '';
-    try {
-      var host = new URL(raw).hostname;
-      return 'https://www.google.com/s2/favicons?sz=64&domain=' + host;
-    } catch (e) {
-      return '';
-    }
+    return '/assets/logos/' + String(deal.provider || '').toLowerCase().replace(/[^a-z0-9]+/g, '-').replace(/^-|-$/g, '') + '.webp';
   }
 
   var rootEl = document.querySelector('[data-speed-tier-page]');
@@ -297,7 +291,7 @@
               '<div class="deal-cell deal-cell-provider">' +
                 '<div class="deal-provider-head">' +
                   '<div class="deal-provider-identity">' +
-                    '<img class="deal-provider-logo" src="' + escAttr(providerLogoUrl(d)) + '" alt="" width="20" height="20" loading="lazy" onerror="this.remove()">' +
+                    '<img class="deal-provider-logo" src="' + escAttr(providerLogoUrl(d)) + '" alt="" width="20" height="20" loading="lazy" onerror="this.onerror=null;this.src=\'/assets/logos/_.webp\'">' +
                     '<span class="deal-provider-name">' + esc(d.provider) + '</span>' +
                   '</div>' +
                   tierChipHtml +

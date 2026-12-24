@@ -35,6 +35,8 @@ MARKERS = {
     "GRID": "[data-grid]",
     "CHANGELOG": "[data-changelog-wrap]",
     "MOBILESUMMARY": "[data-mobile-summary] .deals-mobile-summary-text",
+    "RACK": "[data-rack]",
+    "ANSWER": "[data-answer]",
 }
 
 SPEED_PAGES = [
@@ -74,6 +76,13 @@ def base_bucket_key(raw_tier):
     if speed <= 1200:
         return "NBN 1000"
     return "NBN 2000"
+
+
+def logo_path(provider) -> str:
+    """Self-hosted provider logo; a missing file falls back to the neutral tile."""
+    slug = re.sub(r"[^a-z0-9]+", "-", str(provider or "").lower()).strip("-")
+    exists = (REPO_ROOT / "assets" / "logos" / f"{slug}.webp").exists()
+    return f"/assets/logos/{slug if exists else '_'}.webp"
 
 
 def wait_for_server(url, timeout=15):
@@ -404,11 +413,7 @@ def render_speed_page_grid(tier_deals: list[dict], target_tier: str) -> str:
         is_no_lock_in = contract_months == 0
 
         url = d.get("url") or "#"
-        try:
-            domain = urllib.parse.urlparse(url).hostname or ''
-            logo_url = f"https://www.google.com/s2/favicons?sz=64&domain={domain}" if domain else ""
-        except Exception:
-            logo_url = ''
+        logo_url = logo_path(d.get("provider"))
 
         top_entry_cls = ' deal-entry--top' if idx == 0 else ''
         top_badge = '<div class="deal-top-badge">Lowest 1st-year cost</div>' if idx == 0 else ''
@@ -430,7 +435,7 @@ def render_speed_page_grid(tier_deals: list[dict], target_tier: str) -> str:
         provider_name = esc(d.get('provider', ''))
         raw_title = d.get('title') or d.get('tier') or ''
         plan_title = esc(re.sub(r'NBN\s+NBN', 'NBN', raw_title, flags=re.I).strip())
-        logo_html = f'<img class="deal-provider-logo" src="{esc(logo_url)}" alt="" width="20" height="20" loading="lazy" onerror="this.remove()">' if logo_url else ''
+        logo_html = f'<img class="deal-provider-logo" src="{esc(logo_url)}" alt="" width="20" height="20" loading="lazy" onerror="this.onerror=null;this.src=&#39;/assets/logos/_.webp&#39;">' if logo_url else ''
 
         tier_str = re.sub(r'^NBN\s*', '', d.get('tier') or '', flags=re.I).strip()
         tier_chip_html = f'<span class="deal-tier-chip">NBN {esc(tier_str)}</span>' if tier_str else ''
@@ -652,12 +657,8 @@ def render_mobile_page_grid(mobile_deals: list[dict]) -> str:
             offer_facts.append(f'<span class="deal-offer-fact-text">Save ${c["annual_savings"]:.0f} intro</span>')
 
         url = d.get("url") or "#"
-        try:
-            domain = urllib.parse.urlparse(url).hostname or ''
-            logo_url = f"https://www.google.com/s2/favicons?sz=64&domain={domain}" if domain else ""
-        except Exception:
-            logo_url = ''
-        logo_html = f'<img class="deal-provider-logo" src="{esc(logo_url)}" alt="" width="20" height="20" loading="lazy" onerror="this.remove()">' if logo_url else ''
+        logo_url = logo_path(d.get("provider"))
+        logo_html = f'<img class="deal-provider-logo" src="{esc(logo_url)}" alt="" width="20" height="20" loading="lazy" onerror="this.onerror=null;this.src=&#39;/assets/logos/_.webp&#39;">' if logo_url else ''
 
         top_entry_cls = ' deal-entry--top' if idx == 0 else ''
         top_badge = '<div class="deal-top-badge">Lowest 1st-year cost</div>' if idx == 0 else ''

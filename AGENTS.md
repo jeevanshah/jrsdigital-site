@@ -30,6 +30,8 @@ jrsdigital-site/
 │   └── workflows/
 │       └── prerender-deals.yml     # Automated scheduled pre-rendering GitHub Action
 ├── assets/                         # Global styles, fonts, images & interactive scripts
+│   ├── jrs.css                     # Current design (Dec 2026), loaded last on every page
+│   ├── jrs.js                      # Plan rows, details panel, compare, search and filters
 │   ├── site-wide.css               # Modern wide-theme design tokens & shared layout
 │   ├── site-deals.css              # Deals comparison table & filter UI styles
 │   ├── site.css                    # Base styles and legacy dark theme tokens

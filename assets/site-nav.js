@@ -26,3 +26,11 @@
     if (e.key === 'Escape') closeAll();
   });
 })();
+
+// Phones: the page and speed links scroll sideways, so start with the current one in view.
+(function () {
+  document.querySelectorAll('.w-nav, .deals-speed-nav').forEach(function (nav) {
+    var on = nav.querySelector('.active, .is-active');
+    if (on && nav.scrollWidth > nav.clientWidth) nav.scrollLeft = on.offsetLeft - nav.offsetLeft - 60;
+  });
+})();

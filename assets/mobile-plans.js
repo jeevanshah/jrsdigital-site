@@ -125,12 +125,7 @@
   }
 
   function providerLogoUrl(deal) {
-    var meta = NETWORK_METADATA[deal.provider] || {};
-    var host = meta.logoHost;
-    if (!host && deal.url) {
-      try { host = new URL(deal.url).hostname; } catch (e) {}
-    }
-    return host ? 'https://www.google.com/s2/favicons?sz=64&domain=' + host : '';
+    return '/assets/logos/' + String(deal.provider || '').toLowerCase().replace(/[^a-z0-9]+/g, '-').replace(/^-|-$/g, '') + '.webp';
   }
 
   var rootEl = document.querySelector('[data-mobile-page]');
@@ -144,7 +139,7 @@
   var sortSelect = document.querySelector('[data-sort-select]');
   var mineInput = document.querySelector('[data-mine-input]');
   var mineClear = document.querySelector('[data-mine-clear]');
-  var planCountEl = document.querySelector('[data-plan-count]');
+  var planCountEls = document.querySelectorAll('[data-plan-count]');
   var minPriceEl = document.querySelector('[data-min-price]');
 
   var allMobileDeals = [];
@@ -267,7 +262,7 @@
 
     var sorted = sortDeals(filtered);
 
-    if (planCountEl) planCountEl.textContent = sorted.length;
+    planCountEls.forEach(function (el) { el.textContent = sorted.length; });
     if (minPriceEl && sorted.length > 0) {
       var minMo = Math.min.apply(null, sorted.map(function (d) { return d._costs.monthlyEquiv; }));
       minPriceEl.textContent = '$' + minMo.toFixed(0);
@@ -354,7 +349,7 @@
               '<div class="deal-cell deal-cell-provider">' +
                 '<div class="deal-provider-head">' +
                   '<div class="deal-provider-identity">' +
-                    '<img class="deal-provider-logo" src="' + escAttr(providerLogoUrl(d)) + '" alt="" width="20" height="20" loading="lazy" onerror="this.remove()">' +
+                    '<img class="deal-provider-logo" src="' + escAttr(providerLogoUrl(d)) + '" alt="" width="20" height="20" loading="lazy" onerror="this.onerror=null;this.src=\'/assets/logos/_.webp\'">' +
                     '<span class="deal-provider-name">' + esc(d.provider) + '</span>' +
                   '</div>' +
                   tierChipHtml +
