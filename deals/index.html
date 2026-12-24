@@ -17,7 +17,7 @@
 <title>Compare Australian NBN &amp; Mobile Plans (2026) | JRS Digital</title>
 <meta name="description" content="Compare live NBN, OptiComm, mobile, satellite, and bundle plans from 37+ Australian providers. See first-year totals, promo discounts, and real pricing.">
 <meta name="robots" content="index, follow, max-image-preview:large, max-snippet:-1, max-video-preview:-1">
-<meta name="theme-color" content="#FFFFFF">
+<meta name="theme-color" content="#FEDECD">
 <link rel="canonical" href="https://jrsdigital.net/deals/">
 <link rel="preconnect" href="https://raw.githubusercontent.com" crossorigin>
 <link rel="preconnect" href="https://www.googletagmanager.com" crossorigin>
@@ -29,13 +29,15 @@
 <link rel="dns-prefetch" href="https://t1.gstatic.com">
 <link rel="dns-prefetch" href="https://t2.gstatic.com">
 <link rel="dns-prefetch" href="https://t3.gstatic.com">
-<link rel="preload" href="/assets/fonts/plus-jakarta-sans-700.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="preload" href="/assets/fonts/plus-jakarta-sans-400.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="/assets/fonts/besley-600.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="/assets/fonts/overpass-400.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="stylesheet" href="/assets/site.css">
 <link rel="stylesheet" href="/assets/site-wide.css">
 <script src="/assets/site-nav.js" defer></script>
 <link rel="stylesheet" href="/assets/site-deals.css">
 <link rel="stylesheet" href="/assets/site-providers.css">
+<link rel="stylesheet" href="/assets/jrs.css">
+<script src="/assets/jrs.js" defer></script>
 <link rel="icon" href="/assets/img/favicon.ico" sizes="32x32">
 <link rel="icon" type="image/png" sizes="32x32" href="/assets/img/favicon-32.png">
 <link rel="icon" type="image/png" sizes="16x16" href="/assets/img/favicon-16.png">
@@ -221,7 +223,7 @@
 <body class="wide-theme">
   <div class="w-shell">
     <header class="w-header">
-      <a class="w-brand" href="/"><span class="jrs">JRS</span> Digital</a>
+      <a class="w-brand" href="/" aria-label="JRS Digital"><span class="jrs">JRS</span> Di<b class="j-g" aria-hidden="true"></b>ital</a>
       <div class="w-header-right">
         <nav class="w-nav" aria-label="Primary navigation">
           <a href="/deals/" class="active" aria-current="page">NBN</a>
@@ -238,39 +240,25 @@
     </header>
 
     <main id="main-content">
-    <section class="deals-hero">
-      <div class="deals-hero-copy">
-        <p class="deals-eyebrow">Independent Australian plan comparison</p>
-        <h1 class="deals-h1">Compare Australian<br><span class="deals-h1-accent">NBN &amp; mobile</span> plans.</h1>
-        <p class="deals-hero-sub">
-          <span class="deals-hero-longform">Compare </span><!-- PRERENDER:HEROSTATS:START --><strong>267</strong><span class="deals-hero-longform"> NBN, OptiComm, mobile, satellite and bundle plans from </span><span class="deals-hero-compact"> plans</span><span class="deals-hero-dot"> &bull; </span><strong>38</strong><span class="deals-hero-longform"> Australian providers</span><span class="deals-hero-compact"> providers</span><!-- PRERENDER:HEROSTATS:END --><span class="deals-hero-longform">. Prices include the first-year total and ongoing rate.</span>
-        </p>
-        <p class="deals-updated">
-          <span class="deals-hero-dot deals-hero-dot--updated" aria-hidden="true"> &bull; </span>
-          <img class="deals-check" src="/assets/img/icon-check.webp" alt="" width="19" height="19">
-          <span class="deals-updated-text"><span class="deals-hero-longform">Last updated: </span><span class="deals-hero-compact">Updated </span><!-- PRERENDER:UPDATED:START --><time data-updated="" datetime="2026-12-23">23 December 2026</time><!-- PRERENDER:UPDATED:END --></span>
-        </p>
-
-        <!-- PRERENDER:CHANGELOG:START --><div class="deals-changelog" data-changelog-wrap="">
-          <p class="deals-changelog-label">Recent pricing updates</p>
-          <ul class="deals-changelog-list" data-changelog-list=""><li class="deals-changelog-item" style="animation-delay:0ms"><span class="deals-changelog-icon" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="10"></circle><line x1="12" y1="8" x2="12" y2="16"></line><line x1="8" y1="12" x2="16" y2="12"></line></svg></span><span><strong>Dec 23</strong>: Added Kogan Mobile 250GB plan</span></li><li class="deals-changelog-item" style="animation-delay:70ms"><span class="deals-changelog-icon" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="10"></circle><line x1="12" y1="8" x2="12" y2="16"></line><line x1="8" y1="12" x2="16" y2="12"></line></svg></span><span><strong>Dec 23</strong>: Added Kogan Mobile 280GB plan</span></li></ul>
-        </div><!-- PRERENDER:CHANGELOG:END -->
-      </div>
-
-      <!-- Real, live example of "same plan, different signup price" plus verified
-           fine print terms, computed by renderHeroMoat() from actual current data.
-           Closable by the user, with state remembered in localStorage. -->
-      <div class="deals-hero-moat" data-hero-moat hidden></div>
-    </section>
-
-    <section class="w-section deals-toolbar-section">
-      <h2 class="sr-only">Filter internet and mobile plans</h2>
-
-      <div class="deals-toolbar-header">
-        <div class="deals-filter-group">
+    <div class="j-band j-top">
+      <section class="j-w j-hero">
+        <h1 class="deals-h1">Compare Australian NBN &amp; mobile plans.</h1>
+        <!-- PRERENDER:RACK:START --><div class="j-rack" data-rack=""><button type="button" class="j-tk" style="left:10.74%;top:80.96%;transform:translate(-50%,-50%) rotate(4deg)" data-plan-key="206" aria-label="Kogan Internet, $826.80 for the first year. Open details"><img src="/assets/logos/kogan-internet.webp" alt="" width="28" height="28" onerror="this.onerror=null;this.src='/assets/logos/_.webp'"><span class="j-pr"><i>$</i>826<i><s>.</s>80</i></span><span>first year</span></button><button type="button" class="j-tk" style="left:31.18%;top:76.67%;transform:translate(-50%,-50%) rotate(-3.5deg)" data-plan-key="241" aria-label="Activ8me, $948.00 for the first year. Open details"><img src="/assets/logos/activ8me.webp" alt="" width="28" height="28" onerror="this.onerror=null;this.src='/assets/logos/_.webp'"><span class="j-pr"><i>$</i>948<i><s>.</s>00</i></span><span>first year</span></button><button type="button" class="j-tk" style="left:49.63%;top:79.38%;transform:translate(-50%,-50%) rotate(2.5deg)" data-plan-key="94" aria-label="TPG, $959.88 for the first year. Open details"><img src="/assets/logos/tpg.webp" alt="" width="28" height="28" onerror="this.onerror=null;this.src='/assets/logos/_.webp'"><span class="j-pr"><i>$</i>959<i><s>.</s>88</i></span><span>first year</span></button><button type="button" class="j-tk" style="left:70%;top:75.58%;transform:translate(-50%,-50%) rotate(-4.5deg)" data-plan-key="148" aria-label="Leaptel, $960.00 for the first year. Open details"><img src="/assets/logos/leaptel.webp" alt="" width="28" height="28" onerror="this.onerror=null;this.src='/assets/logos/_.webp'"><span class="j-pr"><i>$</i>960<i><s>.</s>00</i></span><span>first year</span></button><button type="button" class="j-tk" style="left:88.23%;top:78.3%;transform:translate(-50%,-50%) rotate(3deg)" data-plan-key="9" aria-label="Telstra, $1008.00 for the first year. Open details"><img src="/assets/logos/telstra.webp" alt="" width="28" height="28" onerror="this.onerror=null;this.src='/assets/logos/_.webp'"><span class="j-pr"><i>$</i>1,008<i><s>.</s>00</i></span><span>first year</span></button></div><!-- PRERENDER:RACK:END -->
+      </section>
+      <section class="j-w" aria-label="Your answer">
+        <div class="j-ans">
+          <div class="j-ask" role="group" aria-label="What do you pay now?">
+            <p><label for="deals-mine-input">I pay</label><span class="j-fld"><i aria-hidden="true">$</i><input type="number" id="deals-mine-input" data-mine-input inputmode="decimal" min="0" step="0.01" placeholder="89.95" aria-describedby="deals-mine-hint" aria-label="Your current monthly price in dollars"></span><span class="j-am">a month</span></p>
+            <p><label for="j-tier">for</label><select id="j-tier" data-answer-tier aria-label="Your NBN speed"><option value="">any speed</option><option>NBN 12</option><option>NBN 25</option><option>NBN 50</option><option selected>NBN 100</option><option>NBN 250</option><option>NBN 500</option><option>NBN 750</option><option>NBN 1000</option><option>NBN 2000</option></select></p>
+            <p class="j-hint" id="deals-mine-hint"><svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="5" y="11" width="14" height="10" rx="1.5"/><path d="M8 11V7.500a4 4 0 0 1 8 0V11"/></svg><span>Stays in this browser</span><button type="button" class="j-tx" data-mine-clear hidden>Clear</button></p>
+          </div>
+          <!-- PRERENDER:ANSWER:START --><div class="j-res" data-answer="" aria-live="polite"><div class="am"><div class="big"><p class="lab">You’d pay</p><p class="j-pr"><i>$</i>826<i><s>.</s>80</i></p><p>in the first year, price rises included</p><p class="fee">Some links pay us a referral fee. It never changes the order.</p></div><div class="who"><p class="lab">Cheapest NBN 100 plan</p><div class="nl"><img src="/assets/logos/kogan-internet.webp" alt="" width="44" height="44" onerror="this.onerror=null;this.src='/assets/logos/_.webp'"><h2>Kogan Internet</h2><p>Gold NBN 100</p></div><div class="pth"><div><span class="j-pr"><i>$</i>68<i><s>.</s>90</i></span><span>a month</span></div><div class="up"><span class="j-leaf"><b>Dec</b><span>’27</span></span><span><span class="j-pr"><i>$</i>85<i><s>.</s>90</i></span><span>a month</span></span></div></div><p class="ab"><a class="j-go" href="https://www.koganinternet.com.au/plans/" target="_blank" rel="nofollow noopener" data-outbound="deal" data-provider="Kogan Internet" data-plan="Gold NBN 100" data-tier="NBN 100" data-regular="85.90" data-promo="68.90" data-channel="direct" data-type="nbn" data-placement="answer" aria-label="View deal: Kogan Internet Gold NBN 100">View deal</a><button type="button" class="j-tx" data-plan-key="206">Details</button></p></div></div><div class="pk" role="group" aria-label="Pick by"><button type="button" data-pick="cheap" aria-pressed="true"><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 4v7l9.500 9.500 7.500-7.500L10.500 3.500H3.500z"></path><circle cx="7.500" cy="8" r="1"></circle></svg>Cheapest</button><button type="button" data-pick="flat" aria-pressed="false"><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 9h12M4 15h16M17 12l3 3-3 3"></path></svg>No price rise</button><button type="button" data-pick="quick" aria-pressed="false" disabled="" title="Enter what you pay now first"><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 18a9 9 0 1 1 16 0M12 15l4-5"></path></svg>Fastest</button><button type="button" data-pick="pub" aria-pressed="false"><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 21s7-6.500 7-12a7 7 0 0 0-14 0c0 5.500 7 12 7 12z"></path><circle cx="12" cy="9" r="2.500"></circle></svg>No CGNAT</button></div></div><!-- PRERENDER:ANSWER:END -->
+        </div>
+      </section>
+      <div class="j-w j-tabrow"><div class="deals-filter-group j-tabs" role="group" aria-label="Plan type">
           <button type="button" class="deals-filter-btn is-active" data-tab="nbn">
             <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 8.5a16 16 0 0 1 18 0"/><path d="M6.5 12.5a10.5 10.5 0 0 1 11 0"/><path d="M10 16.5a5 5 0 0 1 4 0"/><circle cx="12" cy="19.5" r="0.8" fill="currentColor" stroke="none"/></svg>
-            NBN Plans
+            NBN
           </button>
           <button type="button" class="deals-filter-btn" data-tab="opticomm">
             <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12.55a11 11 0 0 1 14.08 0"/><path d="M1.42 9a16 16 0 0 1 21.16 0"/><path d="M8.53 16.11a6 6 0 0 1 6.95 0"/><line x1="12" y1="20" x2="12.01" y2="20"/></svg>
@@ -278,98 +266,49 @@
           </button>
           <button type="button" class="deals-filter-btn" data-tab="mobile">
             <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="7" y="2.5" width="10" height="19" rx="2.5"/><line x1="11" y1="18" x2="13" y2="18"/></svg>
-            Mobile Plans
+            Mobile
           </button>
           <button type="button" class="deals-filter-btn" data-tab="satellite">
             <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="2.2"/><path d="M12 9.8V4M12 4l-2.2 2.2M12 4l2.2 2.2"/><path d="M7 15 4 18M4 18H8M4 18V14"/><path d="M17 15l3 3M20 18h-4M20 18v-4"/></svg>
-            Remote &amp; Satellite
+            Satellite
           </button>
           <button type="button" class="deals-filter-btn" data-tab="bundle">
             <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 16V8a2 2 0 0 0-1-1.73l-7-4a2 2 0 0 0-2 0l-7 4A2 2 0 0 0 3 8v8a2 2 0 0 0 1 1.73l7 4a2 2 0 0 0 2 0l7-4A2 2 0 0 0 21 16z"/><polyline points="3.27 6.96 12 12.01 20.73 6.96"/><line x1="12" y1="22.08" x2="12" y2="12"/></svg>
-            NBN + Mobile Bundles
+            Bundles
           </button>
-        </div>
+        </div></div>
+    </div>
 
-        <div class="deals-toolbar-actions">
-          <a class="deals-kofi-toolbar-btn" href="https://ko-fi.com/jrsnet" target="_blank" rel="noopener" title="Support independent Australian plan comparison on Ko-fi">
-            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M18 8h1a4 4 0 0 1 0 8h-1"/><path d="M2 8h16v9a4 4 0 0 1-4 4H6a4 4 0 0 1-4-4V8z"/><line x1="6" y1="1" x2="6" y2="4"/><line x1="10" y1="1" x2="10" y2="4"/><line x1="14" y1="1" x2="14" y2="4"/></svg>
-            <span>Support</span>
-          </a>
-          <button class="deals-share-btn" data-share-btn type="button" title="Copy shareable link with your active filters">
-            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 12v8a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2v-8"/><polyline points="16 6 12 2 8 6"/><line x1="12" y1="2" x2="12" y2="15"/></svg>
-            Share
-          </button>
-        </div>
-      </div>
-
-      <div class="deals-filters-box">
-        <div class="deals-filter-col deals-filter-col--speed">
-          <span class="deals-filter-label" data-tier-label>NBN speed</span>
-          <div class="deals-tier-tabs" data-tier-tabs><!-- populated by JS --></div>
-          <div class="deals-upload-tabs" data-upload-tabs hidden><!-- populated by JS --></div>
-        </div>
-
-        <div class="deals-mobile-summary-bar" data-mobile-summary>
-          <!-- PRERENDER:MOBILESUMMARY:START --><p class="deals-mobile-summary-text">
-            <strong data-mobile-count="">182</strong> <span data-mobile-scope="">NBN plans</span> found<br>
+    <section class="j-list" id="plans" aria-label="Plans">
+      <div class="deals-table-wrap">
+        <div class="j-sh">
+          <h2 class="sr-only">Live Australian plan comparison</h2>
+          <div data-mobile-summary class="j-count"><!-- PRERENDER:MOBILESUMMARY:START --><p class="deals-mobile-summary-text">
+            <strong data-mobile-count="">24</strong> <span data-mobile-scope="">NBN 100 plans</span> found<br>
             <span class="deals-mobile-summary-sort">Sorted by <span data-mobile-sort-label="">lowest first-year cost</span></span>
-          </p><!-- PRERENDER:MOBILESUMMARY:END -->
-          <div class="deals-mobile-summary-actions">
-            <a class="deals-mobile-support-btn" href="https://ko-fi.com/jrsnet" target="_blank" rel="noopener" title="Support independent Australian plan comparison on Ko-fi">
-              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M18 8h1a4 4 0 0 1 0 8h-1"/><path d="M2 8h16v9a4 4 0 0 1-4 4H6a4 4 0 0 1-4-4V8z"/><line x1="6" y1="1" x2="6" y2="4"/><line x1="10" y1="1" x2="10" y2="4"/><line x1="14" y1="1" x2="14" y2="4"/></svg>
-              <span>Support</span>
-            </a>
-            <button type="button" class="deals-mobile-filters-btn" data-mobile-filters-btn aria-haspopup="dialog" aria-expanded="false">
-              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 6h16M7 12h10M10 18h4"/></svg>
-              Filters<span data-mobile-filters-count hidden></span>
-            </button>
-          </div>
-        </div>
-
-        <div class="deals-filters-sheet-backdrop" data-filters-sheet-backdrop hidden></div>
-
-        <div class="deals-filters-sheet" data-filters-sheet role="dialog" aria-modal="true" aria-labelledby="deals-filters-sheet-title">
-          <div class="deals-filters-sheet-header">
-            <span class="deals-filters-sheet-title" id="deals-filters-sheet-title">Filters</span>
-            <button type="button" class="deals-filters-sheet-close" data-filters-sheet-close aria-label="Close filters">
-              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M18 6 6 18M6 6l12 12"/></svg>
-            </button>
-          </div>
-
-        <div class="deals-filter-col">
-          <span class="deals-filter-label">
-            <span>Providers</span>
-            <span data-selected-providers-count style="font-weight: normal; color: var(--w-ink-50); font-size: 0.72rem;"></span>
-          </span>
-          <div class="deals-multiselect" data-provider-multiselect>
-            <button type="button" class="deals-multiselect-btn" data-provider-btn aria-expanded="false" aria-haspopup="true">
-              <span class="deals-multiselect-label" data-provider-label>All providers</span>
-              <svg class="deals-multiselect-arrow" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg>
-            </button>
-            <div class="deals-multiselect-menu" data-provider-menu hidden>
-              <div class="deals-multiselect-header">
-                <input type="text" class="deals-multiselect-search" placeholder="Search provider..." data-provider-search aria-label="Search providers">
-                <div class="deals-multiselect-actions">
-                  <button type="button" class="deals-ms-action-btn" data-action="all">Select All</button>
-                  <button type="button" class="deals-ms-action-btn" data-action="none">Clear</button>
-                </div>
-              </div>
-              <div class="deals-multiselect-list" data-provider-list><!-- Checkbox rows generated dynamically --></div>
-            </div>
-          </div>
-        </div>
-
-        <div class="deals-filter-col">
-          <label class="deals-filter-label" for="deals-sort-select">Sort by</label>
-          <select class="deals-select" id="deals-sort-select" data-sort aria-label="Sort deals by">
-            <option value="totalfirstyear">Total first year cost (low to high)</option>
-            <option value="totalsixmonth">Total 6 months cost (low to high)</option>
+          </p><!-- PRERENDER:MOBILESUMMARY:END --></div>
+          <div class="j-tl">
+            <label class="j-sort"><span>Sort</span><select class="deals-select" id="deals-sort-select" data-sort aria-label="Sort deals by">
+            <option value="totalfirstyear">First year cost</option>
+            <option value="totalsixmonth">6 months cost</option>
             <option value="savings">Biggest savings</option>
-            <option value="cheapest">Cheapest first</option>
-          </select>
+            <option value="cheapest">Cheapest now</option>
+          </select></label>
+            <div class="deals-view-switch" role="group" aria-label="Table detail level"><button type="button" data-table-view="compact" aria-pressed="true">Simple</button><button type="button" data-table-view="detailed" aria-pressed="false">Full details</button></div>
+            <button class="j-share" data-share-btn type="button" aria-label="Copy a link to this comparison" title="Copy a link to this comparison"><svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12v7h14v-7M12 15V4M8 8l4-4 4 4"/></svg></button>
+          </div>
         </div>
-
-        <div class="deals-filter-row--toggles">
+        <div class="deals-filters-box j-fb">
+          <div class="deals-filter-col deals-filter-col--speed">
+            <span class="sr-only" data-tier-label>NBN speed</span>
+            <div class="deals-tier-tabs" data-tier-tabs><!-- populated by JS --></div>
+          </div>
+          <button type="button" class="j-filters" data-mobile-filters-btn aria-haspopup="dialog" aria-expanded="false"><svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 7h16M7 12h10M10 17h4"/></svg><span>Filters<span data-mobile-filters-count hidden></span></span></button>
+          <div class="deals-filters-sheet-backdrop" data-filters-sheet-backdrop hidden></div>
+          <div class="deals-filters-sheet" data-filters-sheet role="dialog" aria-labelledby="deals-filters-sheet-title">
+            <div class="deals-filters-sheet-header"><span class="deals-filters-sheet-title" id="deals-filters-sheet-title">Filters</span><button type="button" class="j-tx" data-filters-sheet-close>Done</button></div>
+            <div class="deals-upload-tabs" data-upload-tabs hidden><!-- populated by JS --></div>
+            <div class="deals-filter-row--toggles">
           <span class="deals-filter-row-label">Also filter by</span>
           <div class="deals-feature-toggles" data-nbn-toggles>
             <button class="deals-toggle-chip deals-upload-toggle" data-upload-toggle type="button" title="Filter plans with 40+ Mbps upload speed (e.g. 100/40, 250/100, 1000/400)">
@@ -416,243 +355,134 @@
             </button>
           </div>
         </div>
-
-        <div class="deals-filter-col deals-filter-col--share">
-          <button type="button" class="deals-share-btn-inline" data-share-btn>
-            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 12v8a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2v-8"/><polyline points="16 6 12 2 8 6"/><line x1="12" y1="2" x2="12" y2="15"/></svg>
-            Share this comparison
-          </button>
-        </div>
-        </div>
-      </div>
-
-      <div class="deals-mine-bar">
-        <label class="deals-mine-label" for="deals-mine-input">What do you pay now?</label>
-        <span class="deals-mine-input-wrap">
-          <span class="deals-mine-dollar">$</span>
-          <input type="number" id="deals-mine-input" data-mine-input inputmode="decimal" min="0" step="0.01"
-            placeholder="e.g. 89.95" aria-describedby="deals-mine-hint">
-          <span class="deals-mine-suffix">/mo</span>
-        </span>
-        <button type="button" class="deals-mine-clear" data-mine-clear hidden aria-label="Clear comparison">✕</button>
-        <span class="deals-mine-hint" id="deals-mine-hint">Enter your current monthly price to compare it with each plan. The amount stays in this browser.</span>
-      </div>
-
-      <!-- Quick Filter by Telco Row -->
-      <div class="deals-provider-quickbar" aria-label="Filter by popular Australian telco">
-        <span class="deals-provider-quickbar-label">Popular Telcos:</span>
-        <div class="deals-provider-quickbar-list">
+            <div class="deals-filter-col">
+              <span class="deals-filter-label"><span>Providers</span> <span data-selected-providers-count></span></span>
+              <div class="deals-multiselect" data-provider-multiselect>
+            <button type="button" class="deals-multiselect-btn" data-provider-btn aria-expanded="false" aria-haspopup="true">
+              <span class="deals-multiselect-label" data-provider-label>All providers</span>
+              <svg class="deals-multiselect-arrow" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg>
+            </button>
+            <div class="deals-multiselect-menu" data-provider-menu hidden>
+              <div class="deals-multiselect-header">
+                <input type="text" class="deals-multiselect-search" placeholder="Search provider..." data-provider-search aria-label="Search providers">
+                <div class="deals-multiselect-actions">
+                  <button type="button" class="deals-ms-action-btn" data-action="all">Select All</button>
+                  <button type="button" class="deals-ms-action-btn" data-action="none">Clear</button>
+                </div>
+              </div>
+              <div class="deals-multiselect-list" data-provider-list><!-- Checkbox rows generated dynamically --></div>
+            </div>
+          </div>
+            </div>
+            <div class="deals-provider-quickbar" aria-label="Filter by popular Australian telco"><div class="deals-provider-quickbar-list">
           <a href="/deals/?provider=Exetel" class="deals-provider-chip" role="button" data-quick-provider="Exetel" title="Filter Exetel plans">
-            <img src="https://www.google.com/s2/favicons?sz=64&amp;domain=www.exetel.com.au" alt="" width="13" height="13" loading="lazy">
+            <img src="/assets/logos/exetel.webp" alt="" width="22" height="22" loading="lazy">
             <span>Exetel</span>
           </a>
           <a href="/deals/?provider=Superloop" class="deals-provider-chip" role="button" data-quick-provider="Superloop" title="Filter Superloop plans">
-            <img src="https://www.google.com/s2/favicons?sz=64&amp;domain=superloop.com" alt="" width="13" height="13" loading="lazy">
+            <img src="/assets/logos/superloop.webp" alt="" width="22" height="22" loading="lazy">
             <span>Superloop</span>
           </a>
           <a href="/deals/?provider=Aussie+Broadband" class="deals-provider-chip" role="button" data-quick-provider="Aussie Broadband" title="Filter Aussie Broadband plans">
-            <img src="https://www.google.com/s2/favicons?sz=64&amp;domain=www.aussiebroadband.com.au" alt="" width="13" height="13" loading="lazy">
+            <img src="/assets/logos/aussie-broadband.webp" alt="" width="22" height="22" loading="lazy">
             <span>Aussie Broadband</span>
           </a>
           <a href="/deals/?provider=Tangerine" class="deals-provider-chip" role="button" data-quick-provider="Tangerine" title="Filter Tangerine plans">
-            <img src="https://www.google.com/s2/favicons?sz=64&amp;domain=www.tangerinetelecom.com.au" alt="" width="13" height="13" loading="lazy">
+            <img src="/assets/logos/tangerine.webp" alt="" width="22" height="22" loading="lazy">
             <span>Tangerine</span>
           </a>
           <a href="/deals/?provider=Leaptel" class="deals-provider-chip" role="button" data-quick-provider="Leaptel" title="Filter Leaptel plans">
-            <img src="https://www.google.com/s2/favicons?sz=64&amp;domain=leaptel.com.au" alt="" width="13" height="13" loading="lazy">
+            <img src="/assets/logos/leaptel.webp" alt="" width="22" height="22" loading="lazy">
             <span>Leaptel</span>
           </a>
           <a href="/deals/?provider=SpinTel" class="deals-provider-chip" role="button" data-quick-provider="SpinTel" title="Filter SpinTel plans">
-            <img src="https://www.google.com/s2/favicons?sz=64&amp;domain=www.spintel.net.au" alt="" width="13" height="13" loading="lazy">
+            <img src="/assets/logos/spintel.webp" alt="" width="22" height="22" loading="lazy">
             <span>SpinTel</span>
           </a>
           <a href="/deals/?provider=Telstra" class="deals-provider-chip" role="button" data-quick-provider="Telstra" title="Filter Telstra plans">
-            <img src="https://www.google.com/s2/favicons?sz=64&amp;domain=www.telstra.com.au" alt="" width="13" height="13" loading="lazy">
+            <img src="/assets/logos/telstra.webp" alt="" width="22" height="22" loading="lazy">
             <span>Telstra</span>
           </a>
           <a href="/deals/?provider=Dodo" class="deals-provider-chip" role="button" data-quick-provider="Dodo" title="Filter Dodo plans">
-            <img src="https://www.google.com/s2/favicons?sz=64&amp;domain=www.dodo.com" alt="" width="13" height="13" loading="lazy">
+            <img src="/assets/logos/dodo.webp" alt="" width="22" height="22" loading="lazy">
             <span>Dodo</span>
           </a>
           <a href="/deals/?provider=Kogan+Internet" class="deals-provider-chip" role="button" data-quick-provider="Kogan Internet" title="Filter Kogan Internet plans">
-            <img src="https://www.google.com/s2/favicons?sz=64&amp;domain=www.koganinternet.com.au" alt="" width="13" height="13" loading="lazy">
+            <img src="/assets/logos/kogan-internet.webp" alt="" width="22" height="22" loading="lazy">
             <span>Kogan</span>
           </a>
           <a href="/deals/?provider=Buddy+Telco" class="deals-provider-chip" role="button" data-quick-provider="Buddy Telco" title="Filter Buddy Telco plans">
-            <img src="https://www.google.com/s2/favicons?sz=64&amp;domain=www.buddytelco.com.au" alt="" width="13" height="13" loading="lazy">
+            <img src="/assets/logos/buddy-telco.webp" alt="" width="22" height="22" loading="lazy">
             <span>Buddy</span>
           </a>
           <a href="/deals/?provider=TPG" class="deals-provider-chip" role="button" data-quick-provider="TPG" title="Filter TPG plans">
-            <img src="https://www.google.com/s2/favicons?sz=64&amp;domain=www.tpg.com.au" alt="" width="13" height="13" loading="lazy">
+            <img src="/assets/logos/tpg.webp" alt="" width="22" height="22" loading="lazy">
             <span>TPG</span>
           </a>
           <a href="/deals/?provider=Belong" class="deals-provider-chip" role="button" data-quick-provider="Belong" title="Filter Belong plans">
-            <img src="https://www.google.com/s2/favicons?sz=64&amp;domain=www.belong.com.au" alt="" width="13" height="13" loading="lazy">
+            <img src="/assets/logos/belong.webp" alt="" width="22" height="22" loading="lazy">
             <span>Belong</span>
-          </a>
+          </a></div></div>
+          </div>
         </div>
+        <!-- PRERENDER:GRID:START --><div class="deals-table-body is-compact" data-grid=""><article class="deal-entry deal-entry--top j-on is-rise"><div class="deal-top-badge">Lowest 1st-year cost</div><div class="deal-row"><label class="j-cmp"><input type="checkbox" data-j-cmp="Kogan Internet|Gold NBN 100|68.9|826.8"><span class="j-vh">Compare<span class="j-pn"> Kogan Internet Gold NBN 100</span></span></label><div class="deal-group deal-group-plan"><div class="deal-cell deal-cell-provider"><div class="deal-provider-head"><div class="deal-provider-identity"><img class="deal-provider-logo" src="/assets/logos/kogan-internet.webp" alt="" width="20" height="20" loading="lazy" onerror="this.onerror=null;this.src='/assets/logos/_.webp'"><span class="deal-provider-name">Kogan Internet</span></div><span class="deal-tier-chip">NBN 100</span></div><span class="deal-plan-tier">Gold NBN 100</span><div class="deal-provider-badges" id="deal-offer-kogan-internet-nbn-100-gold-nbn-100-2026-12-0-technical"><button type="button" class="deal-badge deal-badge-cgnat deal-badge--neutral" data-badge="cgnat" data-detail="Uses Vodafone wholesale CGNAT by default; static public IPv4 available upon request." data-source="https://www.koganinternet.com.au/plans/" title="Uses Vodafone wholesale CGNAT by default; static public IPv4 available upon request.">CGNAT ($5 Static IP)</button></div><button type="button" class="deal-plan-notes-toggle" data-plan-notes-toggle="" aria-expanded="false" aria-controls="deal-offer-kogan-internet-nbn-100-gold-nbn-100-2026-12-0-technical"><span>Technical details</span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m6 9 6 6 6-6"></path></svg></button><div class="deal-badge-note" data-badge-note="" hidden=""></div></div><div class="deal-cell deal-cell-speed" data-label="Speed &amp; Tech" data-was="Fibre and FTTN • Typical evening" title="~98 Mbps in the evening"><svg class="j-dial" viewBox="0 0 48 28" aria-hidden="true"><path d="M4 25a20 20 0 0 1 40 0" pathLength="100"></path><path d="M4 25a20 20 0 0 1 40 0" pathLength="100" stroke-dasharray="98 100"></path></svg><span class="deal-cell-body"><span class="deal-cell-value">98</span><span class="deal-cell-caption">Mbps</span></span></div></div><div class="deal-group deal-group-cost"><div class="deal-cost-primary"><div class="deal-cell deal-cell-promo" data-label="Intro" data-was="for 12 months" data-j="Now"><span class="deal-cell-body"><span class="deal-price-orange"><span><i>$</i>68<i><s>.</s>90</i></span><small>/mo</small></span><span class="deal-cell-caption" title="for 12 months">a month</span></span></div><div class="deal-cell deal-cell-after" data-label="Ongoing" data-was="ongoing"><span class="j-leaf" title="Price goes up after 12 months"><b>Dec</b><span aria-hidden="true">’27</span></span><span class="deal-cell-body"><span class="deal-price-navy"><span><i>$</i>85<i><s>.</s>90</i></span><small>/mo</small></span><span class="deal-cell-caption">a month</span></span></div></div><div class="deal-cost-totals"><div class="deal-cell deal-cell-sixmonth" data-label="6-mo total"><span class="deal-cell-body"><span class="deal-price-navy"><span><i>$</i>413<i><s>.</s>40</i></span></span><span class="deal-cell-caption">6 months</span></span></div><div class="deal-cell deal-cell-total" data-label="1-year total" data-j="First year" data-top="Lowest 1st-year cost"><span class="deal-cell-body"><span class="deal-price-total"><span><i>$</i>826<i><s>.</s>80</i></span></span><span class="deal-cell-caption">first year</span><span class="deal-essential-saving">Save $204.00 promo</span><span class="j-vs"><b title="Lowest 1st-year cost">Lowest, </b>Save $204</span></span></div><div class="deal-cell deal-cell-savings" data-label="Savings"><span class="deal-cell-body"><span class="deal-savings-amt">$204.00</span><span class="deal-savings-pct">Save 20%</span></span></div></div></div><div class="deal-group deal-group-offer"><div class="deal-offer-summary" data-label="Offer"><div class="deal-badge-note" data-badge-note="" hidden=""></div></div></div><div class="deal-group deal-group-action"><div class="deal-cell deal-cell-action"><a class="deal-link" href="https://www.koganinternet.com.au/plans/" target="_blank" rel="nofollow noopener" aria-label="View deal for Kogan Internet NBN 100" data-outbound="deal" data-provider="Kogan Internet" data-plan="Gold NBN 100" data-tier="NBN 100" data-regular="85.90" data-promo="68.90" data-channel="direct" data-type="nbn" data-placement="primary_cta">View deal<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m9 6 6 6-6 6"></path></svg></a><button type="button" class="deal-reminder-trigger" data-reminder-provider="Kogan Internet" data-reminder-tier="NBN 100" data-reminder-promo="68.90" data-reminder-regular="85.90" data-reminder-months="12" data-reminder-url="https://www.koganinternet.com.au/plans/" aria-label="Remind me before the price rises" title="Set a 12-month churn reminder before the price increases"><svg viewBox="0 0 256 256" fill="currentColor" aria-hidden="true"><path d="M221.8,175.9,208,160V104a80,80,0,0,0-72-79.6V16a8,8,0,0,0-16,0v8.4A80,80,0,0,0,48,104v56L34.2,175.9A16.1,16.1,0,0,0,46.1,200H88.6a40,40,0,0,0,78.8,0h42.5a16.1,16.1,0,0,0,11.9-24.1ZM128,216a24.1,24.1,0,0,1-22.6-16h45.2A24.1,24.1,0,0,1,128,216ZM48,184l11.4-13.3A8.2,8.2,0,0,0,61.1,165,8,8,0,0,0,64,160V104a64,64,0,0,1,128,0v56a8,8,0,0,0,2.9,5,8.2,8.2,0,0,0,1.7,5.7L208,184Z"></path></svg><span>Remind me</span></button><button type="button" class="j-more" aria-label="Show details: Kogan Internet Gold NBN 100"><span>Details</span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m9 6 6 6-6 6"></path></svg></button></div></div></div></article><article class="deal-entry j-on is-flat"><div class="deal-row"><label class="j-cmp"><input type="checkbox" data-j-cmp="Activ8me|NBN 100/20 (Premium 100)|79|948"><span class="j-vh">Compare<span class="j-pn"> Activ8me NBN 100/20 (Premium 100)</span></span></label><div class="deal-group deal-group-plan"><div class="deal-cell deal-cell-provider"><div class="deal-provider-head"><div class="deal-provider-identity"><img class="deal-provider-logo" src="/assets/logos/activ8me.webp" alt="" width="20" height="20" loading="lazy" onerror="this.onerror=null;this.src='/assets/logos/_.webp'"><span class="deal-provider-name">Activ8me</span></div><span class="deal-tier-chip">NBN 100/20</span></div><span class="deal-plan-tier">NBN 100/20 (Premium 100)</span><div class="deal-provider-badges" id="deal-offer-activ8me-nbn-100-20-nbn-100-20-premium-100-2026-12-1-technical"></div><div class="deal-badge-note" data-badge-note="" hidden=""></div></div><div class="deal-cell deal-cell-speed is-slow" data-label="Speed &amp; Tech" data-was="Typical evening" title="~63 Mbps in the evening"><svg class="j-dial" viewBox="0 0 48 28" aria-hidden="true"><path d="M4 25a20 20 0 0 1 40 0" pathLength="100"></path><path d="M4 25a20 20 0 0 1 40 0" pathLength="100" stroke-dasharray="63 100"></path></svg><span class="deal-cell-body"><span class="deal-cell-value">63</span><span class="deal-cell-caption">Mbps</span></span></div></div><div class="deal-group deal-group-cost"><div class="deal-cost-primary"><div class="deal-cell deal-cell-promo" data-label="Intro" data-was="introductory" data-j="Now"><span class="deal-cell-body"><span class="deal-price-orange"><span><i>$</i>79<i><s>.</s>00</i></span><small>/mo</small></span><span class="deal-cell-caption" title="introductory">a month</span></span></div><div class="deal-cell deal-cell-after" data-label="Ongoing" data-was="ongoing"><span class="j-leaf"><svg viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 9h12M4 15h16M17 12l3 3-3 3"></path></svg></span><span class="deal-cell-body"><span class="deal-price-navy"><span><i>$</i>79<i><s>.</s>00</i></span><small>/mo</small></span><span class="deal-cell-caption">a month</span></span></div></div><div class="deal-cost-totals"><div class="deal-cell deal-cell-sixmonth" data-label="6-mo total"><span class="deal-cell-body"><span class="deal-price-navy"><span><i>$</i>474<i><s>.</s>00</i></span></span><span class="deal-cell-caption">6 months</span></span></div><div class="deal-cell deal-cell-total" data-label="1-year total" data-j="First year"><span class="deal-cell-body"><span class="deal-price-total"><span><i>$</i>948<i><s>.</s>00</i></span></span><span class="deal-cell-caption">first year</span><span class="j-vs is-more">first year</span></span></div><div class="deal-cell deal-cell-savings" data-label="Savings"><span class="deal-cell-body"><span class="deal-cell-caption">—</span></span></div></div></div><div class="deal-group deal-group-offer"><div class="deal-offer-summary" data-label="Offer"><div class="deal-badge-note" data-badge-note="" hidden=""></div></div></div><div class="deal-group deal-group-action"><div class="deal-cell deal-cell-action"><a class="deal-link" href="https://www.activ8me.net.au/internet/nbn-plans/" target="_blank" rel="nofollow noopener" aria-label="View deal for Activ8me NBN 100/20" data-outbound="deal" data-provider="Activ8me" data-plan="NBN 100/20 (Premium 100)" data-tier="NBN 100/20" data-regular="79.00" data-promo="79.00" data-channel="direct" data-type="nbn" data-placement="primary_cta">View deal<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m9 6 6 6-6 6"></path></svg></a><button type="button" class="j-more" aria-label="Show details: Activ8me NBN 100/20 (Premium 100)"><span>Details</span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m9 6 6 6-6 6"></path></svg></button></div></div></div></article><article class="deal-entry j-on is-rise"><div class="deal-row"><label class="j-cmp"><input type="checkbox" data-j-cmp="TPG|NBN100 NBN 100/20|64.99|959.88"><span class="j-vh">Compare<span class="j-pn"> TPG NBN100 NBN 100/20</span></span></label><div class="deal-group deal-group-plan"><div class="deal-cell deal-cell-provider"><div class="deal-provider-head"><div class="deal-provider-identity"><img class="deal-provider-logo" src="/assets/logos/tpg.webp" alt="" width="20" height="20" loading="lazy" onerror="this.onerror=null;this.src='/assets/logos/_.webp'"><span class="deal-provider-name">TPG</span></div><span class="deal-tier-chip">NBN 100/20</span></div><span class="deal-plan-tier">NBN100 NBN 100/20</span><div class="deal-provider-badges" id="deal-offer-tpg-nbn-100-20-nbn100-2026-12-2-technical"><button type="button" class="deal-badge deal-badge-cgnat deal-badge--neutral" data-badge="cgnat" data-detail="Uses CGNAT on newer connections. Static IP available for $10/mo." data-source="https://www.tpg.com.au/terms_conditions/CIS/nbn" title="Uses CGNAT on newer connections. Static IP available for $10/mo.">CGNAT ($10 Static IP)</button><button type="button" class="deal-badge deal-badge-poi deal-badge--neutral" data-badge="poi" data-detail="Direct public Internet Exchange (IX) presence across: NSW, QLD, SA, VIC (6 exchanges)." data-source="https://bgp.he.net/AS7545" title="Direct public Internet Exchange (IX) presence across: NSW, QLD, SA, VIC (6 exchanges).">IX: NSW, QLD, SA, VIC</button><button type="button" class="deal-badge deal-badge--bundle" data-badge="bundle" data-detail="Save $5/mo off your monthly bill when bundling an eligible TPG NBN broadband plan with an eligible TPG mobile SIM plan. Reality check: TPG mobile operates on the Vodafone cellular network. Ensure Vodafone has strong mobile coverage where you live and work." data-source="https://www.tpg.com.au/terms_conditions/CIS/nbn" title="Save $5/mo bundled with TPG Mobile"><svg class="deal-badge-svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 16V8a2 2 0 0 0-1-1.73l-7-4a2 2 0 0 0-2 0l-7 4A2 2 0 0 0 3 8v8a2 2 0 0 0 1 1.73l7 4a2 2 0 0 0 2 0l7-4A2 2 0 0 0 21 16z"></path><polyline points="3.27 6.96 12 12.01 20.73 6.96"></polyline><line x1="12" y1="22.08" x2="12" y2="12"></line></svg> Save $5/mo with TPG Mobile</button></div><button type="button" class="deal-plan-notes-toggle" data-plan-notes-toggle="" aria-expanded="false" aria-controls="deal-offer-tpg-nbn-100-20-nbn100-2026-12-2-technical"><span>Technical details</span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m6 9 6 6 6-6"></path></svg></button><div class="deal-badge-note" data-badge-note="" hidden=""></div></div><div class="deal-cell deal-cell-speed" data-label="Speed &amp; Tech" data-was="Fibre and FTTN • Typical evening" title="~98 Mbps in the evening"><svg class="j-dial" viewBox="0 0 48 28" aria-hidden="true"><path d="M4 25a20 20 0 0 1 40 0" pathLength="100"></path><path d="M4 25a20 20 0 0 1 40 0" pathLength="100" stroke-dasharray="98 100"></path></svg><span class="deal-cell-body"><span class="deal-cell-value">98</span><span class="deal-cell-caption">Mbps</span></span></div></div><div class="deal-group deal-group-cost"><div class="deal-cost-primary"><div class="deal-cell deal-cell-promo" data-label="Intro" data-was="for 6 months" data-j="Now"><span class="deal-cell-body"><span class="deal-price-orange"><span><i>$</i>64<i><s>.</s>99</i></span><small>/mo</small></span><span class="deal-cell-caption" title="for 6 months">a month</span></span></div><div class="deal-cell deal-cell-after" data-label="Ongoing" data-was="ongoing"><span class="j-leaf" title="Price goes up after 6 months"><b>Jun</b><span aria-hidden="true">’27</span></span><span class="deal-cell-body"><span class="deal-price-navy"><span><i>$</i>94<i><s>.</s>99</i></span><small>/mo</small></span><span class="deal-cell-caption">a month</span></span></div></div><div class="deal-cost-totals"><div class="deal-cell deal-cell-sixmonth" data-label="6-mo total"><span class="deal-cell-body"><span class="deal-price-navy"><span><i>$</i>389<i><s>.</s>94</i></span></span><span class="deal-cell-caption">6 months</span></span></div><div class="deal-cell deal-cell-total" data-label="1-year total" data-j="First year"><span class="deal-cell-body"><span class="deal-price-total"><span><i>$</i>959<i><s>.</s>88</i></span></span><span class="deal-cell-caption">first year</span><span class="deal-essential-saving">Save $180 promo</span><span class="j-vs">Save $180</span></span></div><div class="deal-cell deal-cell-savings" data-label="Savings"><span class="deal-cell-body"><span class="deal-savings-amt">$180.00</span><span class="deal-savings-pct">Save 16%</span></span></div></div></div><div class="deal-group deal-group-offer"><div class="deal-offer-summary" data-label="Offer"><div class="deal-offer-facts"><button type="button" class="deal-offer-fact-text deal-offer-fact-text--warn" data-badge="notice" data-detail="Requires 30 days written notice before cancellation date." data-source="https://www.tpg.com.au/terms_conditions/CIS/nbn" title="Requires 30 days written notice before cancellation date.">30-day notice</button><span class="deal-offer-facts-sep" aria-hidden="true"> · </span><button type="button" class="deal-badge deal-badge--bundle" data-badge="bundle" data-detail="Save $5/mo off your monthly bill when bundling an eligible TPG NBN broadband plan with an eligible TPG mobile SIM plan. Reality check: TPG mobile operates on the Vodafone cellular network. Ensure Vodafone has strong mobile coverage where you live and work." data-source="https://www.tpg.com.au/terms_conditions/CIS/nbn" title="Save $5/mo bundled with TPG Mobile"><svg class="deal-badge-svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 16V8a2 2 0 0 0-1-1.73l-7-4a2 2 0 0 0-2 0l-7 4A2 2 0 0 0 3 8v8a2 2 0 0 0 1 1.73l7 4a2 2 0 0 0 2 0l7-4A2 2 0 0 0 21 16z"></path><polyline points="3.27 6.96 12 12.01 20.73 6.96"></polyline><line x1="12" y1="22.08" x2="12" y2="12"></line></svg> Save $5/mo with TPG Mobile</button></div><div class="deal-badge-note" data-badge-note="" hidden=""></div></div></div><div class="deal-group deal-group-action"><div class="deal-cell deal-cell-action"><a class="deal-link" href="https://www.tpg.com.au/nbn" target="_blank" rel="nofollow noopener" aria-label="View deal for TPG NBN 100/20" data-outbound="deal" data-provider="TPG" data-plan="NBN100 NBN 100/20" data-tier="NBN 100/20" data-regular="94.99" data-promo="64.99" data-channel="direct" data-type="nbn" data-placement="primary_cta">View deal<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m9 6 6 6-6 6"></path></svg></a><button type="button" class="deal-reminder-trigger" data-reminder-provider="TPG" data-reminder-tier="NBN 100/20" data-reminder-promo="64.99" data-reminder-regular="94.99" data-reminder-months="6" data-reminder-url="https://www.tpg.com.au/nbn" aria-label="Remind me before the price rises" title="Set a 6-month churn reminder before the price increases"><svg viewBox="0 0 256 256" fill="currentColor" aria-hidden="true"><path d="M221.8,175.9,208,160V104a80,80,0,0,0-72-79.6V16a8,8,0,0,0-16,0v8.4A80,80,0,0,0,48,104v56L34.2,175.9A16.1,16.1,0,0,0,46.1,200H88.6a40,40,0,0,0,78.8,0h42.5a16.1,16.1,0,0,0,11.9-24.1ZM128,216a24.1,24.1,0,0,1-22.6-16h45.2A24.1,24.1,0,0,1,128,216ZM48,184l11.4-13.3A8.2,8.2,0,0,0,61.1,165,8,8,0,0,0,64,160V104a64,64,0,0,1,128,0v56a8,8,0,0,0,2.9,5,8.2,8.2,0,0,0,1.7,5.7L208,184Z"></path></svg><span>Remind me</span></button><button type="button" class="j-more" aria-label="Show details: TPG NBN100 NBN 100/20"><span>Details</span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m9 6 6 6-6 6"></path></svg></button></div></div></div><div class="deal-bundle-box"><div class="deal-bundle-box-head"><svg class="deal-badge-svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 16V8a2 2 0 0 0-1-1.73l-7-4a2 2 0 0 0-2 0l-7 4A2 2 0 0 0 3 8v8a2 2 0 0 0 1 1.73l7 4a2 2 0 0 0 2 0l7-4A2 2 0 0 0 21 16z"></path><polyline points="3.27 6.96 12 12.01 20.73 6.96"></polyline><line x1="12" y1="22.08" x2="12" y2="12"></line></svg> <span>Save $5/mo bundled with TPG Mobile</span></div><p class="deal-bundle-box-desc">Save $5/mo off your monthly bill when bundling an eligible TPG NBN broadband plan with an eligible TPG mobile SIM plan.</p><div class="deal-bundle-box-math"><span>Standalone: <strong>$64.99/mo</strong></span><span>With Bundle: <strong>$59.99/mo</strong></span><span class="deal-bundle-save-tag">Save $60.00/yr</span></div><p class="deal-bundle-box-reality"><strong>Reality check:</strong> TPG mobile operates on the Vodafone cellular network. Ensure Vodafone has strong mobile coverage where you live and work.</p></div></article><article class="deal-entry j-on is-rise"><div class="deal-row"><label class="j-cmp"><input type="checkbox" data-j-cmp="Leaptel|Full Throttle NBN 100/20|80|960"><span class="j-vh">Compare<span class="j-pn"> Leaptel Full Throttle NBN 100/20</span></span></label><div class="deal-group deal-group-plan"><div class="deal-cell deal-cell-provider"><div class="deal-provider-head"><div class="deal-provider-identity"><img class="deal-provider-logo" src="/assets/logos/leaptel.webp" alt="" width="20" height="20" loading="lazy" onerror="this.onerror=null;this.src='/assets/logos/_.webp'"><span class="deal-provider-name">Leaptel</span></div><span class="deal-tier-chip">NBN 100/20</span></div><span class="deal-plan-tier">Full Throttle NBN 100/20</span><div class="deal-provider-badges" id="deal-offer-leaptel-nbn-100-20-full-throttle-2026-12-3-technical"><button type="button" class="deal-badge deal-badge-cgnat deal-badge--good" data-badge="cgnat" data-detail="Free opt-out of CGNAT for dynamic public IPv4 via customer portal or support." data-source="https://leaptel.com.au/wp-content/uploads/NBN-CIS-v25.6.pdf" title="Free opt-out of CGNAT for dynamic public IPv4 via customer portal or support.">Free CGNAT Opt-out</button><button type="button" class="deal-badge deal-badge-poi deal-badge--neutral" data-badge="poi" data-detail="Direct public Internet Exchange (IX) presence across: NSW, QLD, SA, VIC, WA (17 exchanges)." data-source="https://bgp.he.net/AS134090" title="Direct public Internet Exchange (IX) presence across: NSW, QLD, SA, VIC, WA (17 exchanges).">IX: NSW, QLD, SA, VIC, WA</button></div><button type="button" class="deal-plan-notes-toggle" data-plan-notes-toggle="" aria-expanded="false" aria-controls="deal-offer-leaptel-nbn-100-20-full-throttle-2026-12-3-technical"><span>Technical details</span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m6 9 6 6 6-6"></path></svg></button><div class="deal-badge-note" data-badge-note="" hidden=""></div></div><div class="deal-cell deal-cell-speed" data-label="Speed &amp; Tech" data-was="Fibre and FTTN • Typical evening" title="~100 Mbps in the evening"><svg class="j-dial" viewBox="0 0 48 28" aria-hidden="true"><path d="M4 25a20 20 0 0 1 40 0" pathLength="100"></path><path d="M4 25a20 20 0 0 1 40 0" pathLength="100" stroke-dasharray="100 100"></path></svg><span class="deal-cell-body"><span class="deal-cell-value">100</span><span class="deal-cell-caption">Mbps</span></span></div></div><div class="deal-group deal-group-cost"><div class="deal-cost-primary"><div class="deal-cell deal-cell-promo" data-label="Intro" data-was="for 12 months" data-j="Now"><span class="deal-cell-body"><span class="deal-price-orange"><span><i>$</i>80<i><s>.</s>00</i></span><small>/mo</small></span><span class="deal-cell-caption" title="for 12 months">a month</span></span></div><div class="deal-cell deal-cell-after" data-label="Ongoing" data-was="ongoing"><span class="j-leaf" title="Price goes up after 12 months"><b>Dec</b><span aria-hidden="true">’27</span></span><span class="deal-cell-body"><span class="deal-price-navy"><span><i>$</i>97<i><s>.</s>00</i></span><small>/mo</small></span><span class="deal-cell-caption">a month</span></span></div></div><div class="deal-cost-totals"><div class="deal-cell deal-cell-sixmonth" data-label="6-mo total"><span class="deal-cell-body"><span class="deal-price-navy"><span><i>$</i>480<i><s>.</s>00</i></span></span><span class="deal-cell-caption">6 months</span></span></div><div class="deal-cell deal-cell-total" data-label="1-year total" data-j="First year"><span class="deal-cell-body"><span class="deal-price-total"><span><i>$</i>960<i><s>.</s>00</i></span></span><span class="deal-cell-caption">first year</span><span class="deal-essential-saving">Save $204 promo</span><span class="j-vs">Save $204</span></span></div><div class="deal-cell deal-cell-savings" data-label="Savings"><span class="deal-cell-body"><span class="deal-savings-amt">$204.00</span><span class="deal-savings-pct">Save 18%</span></span></div></div></div><div class="deal-group deal-group-offer"><div class="deal-offer-summary" data-label="Offer"><div class="deal-badge-note" data-badge-note="" hidden=""></div></div></div><div class="deal-group deal-group-action"><div class="deal-cell deal-cell-action"><a class="deal-link" href="https://leaptel.com.au/plans/" target="_blank" rel="nofollow noopener" aria-label="View deal for Leaptel NBN 100/20" data-outbound="deal" data-provider="Leaptel" data-plan="Full Throttle NBN 100/20" data-tier="NBN 100/20" data-regular="97.00" data-promo="80.00" data-channel="direct" data-type="nbn" data-placement="primary_cta">View deal<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m9 6 6 6-6 6"></path></svg></a><button type="button" class="deal-reminder-trigger" data-reminder-provider="Leaptel" data-reminder-tier="NBN 100/20" data-reminder-promo="80.00" data-reminder-regular="97.00" data-reminder-months="12" data-reminder-url="https://leaptel.com.au/plans/" aria-label="Remind me before the price rises" title="Set a 12-month churn reminder before the price increases"><svg viewBox="0 0 256 256" fill="currentColor" aria-hidden="true"><path d="M221.8,175.9,208,160V104a80,80,0,0,0-72-79.6V16a8,8,0,0,0-16,0v8.4A80,80,0,0,0,48,104v56L34.2,175.9A16.1,16.1,0,0,0,46.1,200H88.6a40,40,0,0,0,78.8,0h42.5a16.1,16.1,0,0,0,11.9-24.1ZM128,216a24.1,24.1,0,0,1-22.6-16h45.2A24.1,24.1,0,0,1,128,216ZM48,184l11.4-13.3A8.2,8.2,0,0,0,61.1,165,8,8,0,0,0,64,160V104a64,64,0,0,1,128,0v56a8,8,0,0,0,2.9,5,8.2,8.2,0,0,0,1.7,5.7L208,184Z"></path></svg><span>Remind me</span></button><button type="button" class="j-more" aria-label="Show details: Leaptel Full Throttle NBN 100/20"><span>Details</span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m9 6 6 6-6 6"></path></svg></button></div></div></div></article><article class="deal-entry j-on is-rise"><div class="deal-row"><label class="j-cmp"><input type="checkbox" data-j-cmp="Telstra|Premium NBN 100|69|1008"><span class="j-vh">Compare<span class="j-pn"> Telstra Premium NBN 100</span></span></label><div class="deal-group deal-group-plan"><div class="deal-cell deal-cell-provider"><div class="deal-provider-head"><div class="deal-provider-identity"><img class="deal-provider-logo" src="/assets/logos/telstra.webp" alt="" width="20" height="20" loading="lazy" onerror="this.onerror=null;this.src='/assets/logos/_.webp'"><span class="deal-provider-name">Telstra</span></div><span class="deal-tier-chip">NBN 100</span></div><span class="deal-plan-tier">Premium NBN 100</span><div class="deal-provider-badges" id="deal-offer-telstra-nbn-100-premium-2026-12-4-technical"><button type="button" class="deal-badge deal-badge-cgnat deal-badge--good" data-badge="cgnat" data-detail="Telstra assigns dynamic public IPv4 addresses by default to home broadband." data-source="https://www.telstra.com.au/help/critical-information-summaries" title="Telstra assigns dynamic public IPv4 addresses by default to home broadband.">Dynamic Public IP</button></div><button type="button" class="deal-plan-notes-toggle" data-plan-notes-toggle="" aria-expanded="false" aria-controls="deal-offer-telstra-nbn-100-premium-2026-12-4-technical"><span>Technical details</span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m6 9 6 6 6-6"></path></svg></button><div class="deal-badge-note" data-badge-note="" hidden=""></div></div><div class="deal-cell deal-cell-speed" data-label="Speed &amp; Tech" data-was="Fibre and FTTN • Typical evening" title="~100 Mbps in the evening"><svg class="j-dial" viewBox="0 0 48 28" aria-hidden="true"><path d="M4 25a20 20 0 0 1 40 0" pathLength="100"></path><path d="M4 25a20 20 0 0 1 40 0" pathLength="100" stroke-dasharray="100 100"></path></svg><span class="deal-cell-body"><span class="deal-cell-value">100</span><span class="deal-cell-caption">Mbps</span></span></div></div><div class="deal-group deal-group-cost"><div class="deal-cost-primary"><div class="deal-cell deal-cell-promo" data-label="Intro" data-was="for 6 months" data-j="Now"><span class="deal-cell-body"><span class="deal-price-orange"><span><i>$</i>69<i><s>.</s>00</i></span><small>/mo</small></span><span class="deal-cell-caption" title="for 6 months">a month</span></span></div><div class="deal-cell deal-cell-after" data-label="Ongoing" data-was="ongoing"><span class="j-leaf" title="Price goes up after 6 months"><b>Jun</b><span aria-hidden="true">’27</span></span><span class="deal-cell-body"><span class="deal-price-navy"><span><i>$</i>99<i><s>.</s>00</i></span><small>/mo</small></span><span class="deal-cell-caption">a month</span></span></div></div><div class="deal-cost-totals"><div class="deal-cell deal-cell-sixmonth" data-label="6-mo total"><span class="deal-cell-body"><span class="deal-price-navy"><span><i>$</i>414<i><s>.</s>00</i></span></span><span class="deal-cell-caption">6 months</span></span></div><div class="deal-cell deal-cell-total" data-label="1-year total" data-j="First year"><span class="deal-cell-body"><span class="deal-price-total"><span><i>$</i>1,008<i><s>.</s>00</i></span></span><span class="deal-cell-caption">first year</span><span class="deal-essential-saving">Save $180 promo</span><span class="j-vs">Save $180</span></span></div><div class="deal-cell deal-cell-savings" data-label="Savings"><span class="deal-cell-body"><span class="deal-savings-amt">$180.00</span><span class="deal-savings-pct">Save 15%</span></span></div></div></div><div class="deal-group deal-group-offer"><div class="deal-offer-summary" data-label="Offer"><div class="deal-badge-note" data-badge-note="" hidden=""></div></div></div><div class="deal-group deal-group-action"><div class="deal-cell deal-cell-action"><a class="deal-link" href="https://www.telstra.com.au/internet/nbn" target="_blank" rel="nofollow noopener" aria-label="View deal for Telstra NBN 100" data-outbound="deal" data-provider="Telstra" data-plan="Premium NBN 100" data-tier="NBN 100" data-regular="99.00" data-promo="69.00" data-channel="direct" data-type="nbn" data-placement="primary_cta">View deal<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m9 6 6 6-6 6"></path></svg></a><button type="button" class="deal-reminder-trigger" data-reminder-provider="Telstra" data-reminder-tier="NBN 100" data-reminder-promo="69.00" data-reminder-regular="99.00" data-reminder-months="6" data-reminder-url="https://www.telstra.com.au/internet/nbn" aria-label="Remind me before the price rises" title="Set a 6-month churn reminder before the price increases"><svg viewBox="0 0 256 256" fill="currentColor" aria-hidden="true"><path d="M221.8,175.9,208,160V104a80,80,0,0,0-72-79.6V16a8,8,0,0,0-16,0v8.4A80,80,0,0,0,48,104v56L34.2,175.9A16.1,16.1,0,0,0,46.1,200H88.6a40,40,0,0,0,78.8,0h42.5a16.1,16.1,0,0,0,11.9-24.1ZM128,216a24.1,24.1,0,0,1-22.6-16h45.2A24.1,24.1,0,0,1,128,216ZM48,184l11.4-13.3A8.2,8.2,0,0,0,61.1,165,8,8,0,0,0,64,160V104a64,64,0,0,1,128,0v56a8,8,0,0,0,2.9,5,8.2,8.2,0,0,0,1.7,5.7L208,184Z"></path></svg><span>Remind me</span></button><button type="button" class="j-more" aria-label="Show details: Telstra Premium NBN 100"><span>Details</span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m9 6 6 6-6 6"></path></svg></button></div></div></div></article><article class="deal-entry j-on is-flat"><div class="deal-row"><label class="j-cmp"><input type="checkbox" data-j-cmp="Carbon Comms|Carbon Home Fast 100/20 NBN 100/20|84|1008"><span class="j-vh">Compare<span class="j-pn"> Carbon Comms Carbon Home Fast 100/20 NBN 100/20</span></span></label><div class="deal-group deal-group-plan"><div class="deal-cell deal-cell-provider"><div class="deal-provider-head"><div class="deal-provider-identity"><img class="deal-provider-logo" src="/assets/logos/carbon-comms.webp" alt="" width="20" height="20" loading="lazy" onerror="this.onerror=null;this.src='/assets/logos/_.webp'"><span class="deal-provider-name">Carbon Comms</span></div><span class="deal-tier-chip">NBN 100/20</span></div><span class="deal-plan-tier">Carbon Home Fast 100/20 NBN 100/20</span><div class="deal-provider-badges" id="deal-offer-carbon-comms-nbn-100-20-carbon-home-fast-100-20-nbn-2026-12-5-technical"><button type="button" class="deal-badge deal-badge-cgnat deal-badge--good" data-badge="cgnat" data-detail="Static IPv4 address included by default with no CGNAT. Free public IP on all plans." data-source="https://carboncomms.com.au/pages/critical-information-summary-nbn-residential" title="Static IPv4 address included by default with no CGNAT. Free public IP on all plans.">Static IP Included</button></div><button type="button" class="deal-plan-notes-toggle" data-plan-notes-toggle="" aria-expanded="false" aria-controls="deal-offer-carbon-comms-nbn-100-20-carbon-home-fast-100-20-nbn-2026-12-5-technical"><span>Technical details</span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m6 9 6 6 6-6"></path></svg></button><div class="deal-badge-note" data-badge-note="" hidden=""></div></div><div class="deal-cell deal-cell-speed" data-label="Speed &amp; Tech" data-was="Fixed Line • Typical evening" title="~100 Mbps in the evening"><svg class="j-dial" viewBox="0 0 48 28" aria-hidden="true"><path d="M4 25a20 20 0 0 1 40 0" pathLength="100"></path><path d="M4 25a20 20 0 0 1 40 0" pathLength="100" stroke-dasharray="100 100"></path></svg><span class="deal-cell-body"><span class="deal-cell-value">100</span><span class="deal-cell-caption">Mbps</span></span></div></div><div class="deal-group deal-group-cost"><div class="deal-cost-primary"><div class="deal-cell deal-cell-promo" data-label="Intro" data-was="introductory" data-j="Now"><span class="deal-cell-body"><span class="deal-price-orange"><span><i>$</i>84<i><s>.</s>00</i></span><small>/mo</small></span><span class="deal-cell-caption" title="introductory">a month</span></span></div><div class="deal-cell deal-cell-after" data-label="Ongoing" data-was="ongoing"><span class="j-leaf"><svg viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 9h12M4 15h16M17 12l3 3-3 3"></path></svg></span><span class="deal-cell-body"><span class="deal-price-navy"><span><i>$</i>84<i><s>.</s>00</i></span><small>/mo</small></span><span class="deal-cell-caption">a month</span></span></div></div><div class="deal-cost-totals"><div class="deal-cell deal-cell-sixmonth" data-label="6-mo total"><span class="deal-cell-body"><span class="deal-price-navy"><span><i>$</i>504<i><s>.</s>00</i></span></span><span class="deal-cell-caption">6 months</span></span></div><div class="deal-cell deal-cell-total" data-label="1-year total" data-j="First year"><span class="deal-cell-body"><span class="deal-price-total"><span><i>$</i>1,008<i><s>.</s>00</i></span></span><span class="deal-cell-caption">first year</span><span class="j-vs is-more">first year</span></span></div><div class="deal-cell deal-cell-savings" data-label="Savings"><span class="deal-cell-body"><span class="deal-cell-caption">—</span></span></div></div></div><div class="deal-group deal-group-offer"><div class="deal-offer-summary" data-label="Offer"><div class="deal-badge-note" data-badge-note="" hidden=""></div></div></div><div class="deal-group deal-group-action"><div class="deal-cell deal-cell-action"><a class="deal-link" href="https://carboncomms.com.au/pages/carbon-comms-nbn-plans" target="_blank" rel="nofollow noopener" aria-label="View deal for Carbon Comms NBN 100/20" data-outbound="deal" data-provider="Carbon Comms" data-plan="Carbon Home Fast 100/20 NBN NBN 100/20" data-tier="NBN 100/20" data-regular="84.00" data-promo="84.00" data-channel="direct" data-type="nbn" data-placement="primary_cta">View deal<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m9 6 6 6-6 6"></path></svg></a><button type="button" class="j-more" aria-label="Show details: Carbon Comms Carbon Home Fast 100/20 NBN 100/20"><span>Details</span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m9 6 6 6-6 6"></path></svg></button></div></div></div></article><article class="deal-entry j-on is-rise"><div class="deal-row"><label class="j-cmp"><input type="checkbox" data-j-cmp="Leaptel|Full Boost NBN 100/40|85|1020"><span class="j-vh">Compare<span class="j-pn"> Leaptel Full Boost NBN 100/40</span></span></label><div class="deal-group deal-group-plan"><div class="deal-cell deal-cell-provider"><div class="deal-provider-head"><div class="deal-provider-identity"><img class="deal-provider-logo" src="/assets/logos/leaptel.webp" alt="" width="20" height="20" loading="lazy" onerror="this.onerror=null;this.src='/assets/logos/_.webp'"><span class="deal-provider-name">Leaptel</span></div><span class="deal-tier-chip">NBN 100/40</span></div><span class="deal-plan-tier">Full Boost NBN 100/40</span><div class="deal-provider-badges" id="deal-offer-leaptel-nbn-100-40-full-boost-2026-12-6-technical"><button type="button" class="deal-badge deal-badge-upload" data-badge="upload" title="Fast upload speed (40+ Mbps)">Fast Upload</button><button type="button" class="deal-badge deal-badge-cgnat deal-badge--good" data-badge="cgnat" data-detail="Free opt-out of CGNAT for dynamic public IPv4 via customer portal or support." data-source="https://leaptel.com.au/wp-content/uploads/NBN-CIS-v25.6.pdf" title="Free opt-out of CGNAT for dynamic public IPv4 via customer portal or support.">Free CGNAT Opt-out</button><button type="button" class="deal-badge deal-badge-poi deal-badge--neutral" data-badge="poi" data-detail="Direct public Internet Exchange (IX) presence across: NSW, QLD, SA, VIC, WA (17 exchanges)." data-source="https://bgp.he.net/AS134090" title="Direct public Internet Exchange (IX) presence across: NSW, QLD, SA, VIC, WA (17 exchanges).">IX: NSW, QLD, SA, VIC, WA</button></div><button type="button" class="deal-plan-notes-toggle" data-plan-notes-toggle="" aria-expanded="false" aria-controls="deal-offer-leaptel-nbn-100-40-full-boost-2026-12-6-technical"><span>Technical details</span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m6 9 6 6 6-6"></path></svg></button><div class="deal-badge-note" data-badge-note="" hidden=""></div></div><div class="deal-cell deal-cell-speed" data-label="Speed &amp; Tech" data-was="Fibre and FTTN • Typical evening" title="~100 Mbps in the evening"><svg class="j-dial" viewBox="0 0 48 28" aria-hidden="true"><path d="M4 25a20 20 0 0 1 40 0" pathLength="100"></path><path d="M4 25a20 20 0 0 1 40 0" pathLength="100" stroke-dasharray="100 100"></path></svg><span class="deal-cell-body"><span class="deal-cell-value">100</span><span class="deal-cell-caption">Mbps</span></span></div></div><div class="deal-group deal-group-cost"><div class="deal-cost-primary"><div class="deal-cell deal-cell-promo" data-label="Intro" data-was="for 12 months" data-j="Now"><span class="deal-cell-body"><span class="deal-price-orange"><span><i>$</i>85<i><s>.</s>00</i></span><small>/mo</small></span><span class="deal-cell-caption" title="for 12 months">a month</span></span></div><div class="deal-cell deal-cell-after" data-label="Ongoing" data-was="ongoing"><span class="j-leaf" title="Price goes up after 12 months"><b>Dec</b><span aria-hidden="true">’27</span></span><span class="deal-cell-body"><span class="deal-price-navy"><span><i>$</i>104<i><s>.</s>00</i></span><small>/mo</small></span><span class="deal-cell-caption">a month</span></span></div></div><div class="deal-cost-totals"><div class="deal-cell deal-cell-sixmonth" data-label="6-mo total"><span class="deal-cell-body"><span class="deal-price-navy"><span><i>$</i>510<i><s>.</s>00</i></span></span><span class="deal-cell-caption">6 months</span></span></div><div class="deal-cell deal-cell-total" data-label="1-year total" data-j="First year"><span class="deal-cell-body"><span class="deal-price-total"><span><i>$</i>1,020<i><s>.</s>00</i></span></span><span class="deal-cell-caption">first year</span><span class="deal-essential-saving">Save $228 promo</span><span class="j-vs">Save $228</span></span></div><div class="deal-cell deal-cell-savings" data-label="Savings"><span class="deal-cell-body"><span class="deal-savings-amt">$228.00</span><span class="deal-savings-pct">Save 18%</span></span></div></div></div><div class="deal-group deal-group-offer"><div class="deal-offer-summary" data-label="Offer"><div class="deal-badge-note" data-badge-note="" hidden=""></div></div></div><div class="deal-group deal-group-action"><div class="deal-cell deal-cell-action"><a class="deal-link" href="https://leaptel.com.au/plans/" target="_blank" rel="nofollow noopener" aria-label="View deal for Leaptel NBN 100/40" data-outbound="deal" data-provider="Leaptel" data-plan="Full Boost NBN 100/40" data-tier="NBN 100/40" data-regular="104.00" data-promo="85.00" data-channel="direct" data-type="nbn" data-placement="primary_cta">View deal<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m9 6 6 6-6 6"></path></svg></a><button type="button" class="deal-reminder-trigger" data-reminder-provider="Leaptel" data-reminder-tier="NBN 100/40" data-reminder-promo="85.00" data-reminder-regular="104.00" data-reminder-months="12" data-reminder-url="https://leaptel.com.au/plans/" aria-label="Remind me before the price rises" title="Set a 12-month churn reminder before the price increases"><svg viewBox="0 0 256 256" fill="currentColor" aria-hidden="true"><path d="M221.8,175.9,208,160V104a80,80,0,0,0-72-79.6V16a8,8,0,0,0-16,0v8.4A80,80,0,0,0,48,104v56L34.2,175.9A16.1,16.1,0,0,0,46.1,200H88.6a40,40,0,0,0,78.8,0h42.5a16.1,16.1,0,0,0,11.9-24.1ZM128,216a24.1,24.1,0,0,1-22.6-16h45.2A24.1,24.1,0,0,1,128,216ZM48,184l11.4-13.3A8.2,8.2,0,0,0,61.1,165,8,8,0,0,0,64,160V104a64,64,0,0,1,128,0v56a8,8,0,0,0,2.9,5,8.2,8.2,0,0,0,1.7,5.7L208,184Z"></path></svg><span>Remind me</span></button><button type="button" class="j-more" aria-label="Show details: Leaptel Full Boost NBN 100/40"><span>Details</span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m9 6 6 6-6 6"></path></svg></button></div></div></div></article><article class="deal-entry j-on is-rise"><div class="deal-row"><label class="j-cmp"><input type="checkbox" data-j-cmp="amaysim|NBN 100 NBN 100/20|80|1020"><span class="j-vh">Compare<span class="j-pn"> amaysim NBN 100 NBN 100/20</span></span></label><div class="deal-group deal-group-plan"><div class="deal-cell deal-cell-provider"><div class="deal-provider-head"><div class="deal-provider-identity"><img class="deal-provider-logo" src="/assets/logos/amaysim.webp" alt="" width="20" height="20" loading="lazy" onerror="this.onerror=null;this.src='/assets/logos/_.webp'"><span class="deal-provider-name">amaysim</span></div><span class="deal-tier-chip">NBN 100/20</span></div><span class="deal-plan-tier">NBN 100 NBN 100/20</span><div class="deal-provider-badges" id="deal-offer-amaysim-nbn-100-20-2026-12-7-technical"><button type="button" class="deal-badge deal-badge-cgnat deal-badge--good" data-badge="cgnat" data-detail="amaysim assigns dynamic public IPv4 addresses by default (no CGNAT)." data-source="https://www.amaysim.com.au/terms-policies/critical-information-summaries" title="amaysim assigns dynamic public IPv4 addresses by default (no CGNAT).">Dynamic Public IP</button><button type="button" class="deal-badge deal-badge--bundle" data-badge="bundle" data-detail="Save on your broadband bill when maintaining active amaysim mobile or energy services. Reality check: amaysim mobile uses the Optus network. Energy rates vary by state distributor; verify your actual kWh supply rates on Energy Made Easy before switching." data-source="https://www.amaysim.com.au/terms-conditions/" title="Save up to $10/mo bundling Energy or Mobile"><svg class="deal-badge-svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 16V8a2 2 0 0 0-1-1.73l-7-4a2 2 0 0 0-2 0l-7 4A2 2 0 0 0 3 8v8a2 2 0 0 0 1 1.73l7 4a2 2 0 0 0 2 0l7-4A2 2 0 0 0 21 16z"></path><polyline points="3.27 6.96 12 12.01 20.73 6.96"></polyline><line x1="12" y1="22.08" x2="12" y2="12"></line></svg> Save $10/mo with Energy</button></div><button type="button" class="deal-plan-notes-toggle" data-plan-notes-toggle="" aria-expanded="false" aria-controls="deal-offer-amaysim-nbn-100-20-2026-12-7-technical"><span>Technical details</span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m6 9 6 6 6-6"></path></svg></button><div class="deal-badge-note" data-badge-note="" hidden=""></div></div><div class="deal-cell deal-cell-speed" data-label="Speed &amp; Tech" data-was="Fibre and FTTN • Typical evening" title="~100 Mbps in the evening"><svg class="j-dial" viewBox="0 0 48 28" aria-hidden="true"><path d="M4 25a20 20 0 0 1 40 0" pathLength="100"></path><path d="M4 25a20 20 0 0 1 40 0" pathLength="100" stroke-dasharray="100 100"></path></svg><span class="deal-cell-body"><span class="deal-cell-value">100</span><span class="deal-cell-caption">Mbps</span></span></div></div><div class="deal-group deal-group-cost"><div class="deal-cost-primary"><div class="deal-cell deal-cell-promo" data-label="Intro" data-was="for 6 months" data-j="Now"><span class="deal-cell-body"><span class="deal-price-orange"><span><i>$</i>80<i><s>.</s>00</i></span><small>/mo</small></span><span class="deal-cell-caption" title="for 6 months">a month</span></span></div><div class="deal-cell deal-cell-after" data-label="Ongoing" data-was="ongoing"><span class="j-leaf" title="Price goes up after 6 months"><b>Jun</b><span aria-hidden="true">’27</span></span><span class="deal-cell-body"><span class="deal-price-navy"><span><i>$</i>90<i><s>.</s>00</i></span><small>/mo</small></span><span class="deal-cell-caption">a month</span></span></div></div><div class="deal-cost-totals"><div class="deal-cell deal-cell-sixmonth" data-label="6-mo total"><span class="deal-cell-body"><span class="deal-price-navy"><span><i>$</i>480<i><s>.</s>00</i></span></span><span class="deal-cell-caption">6 months</span></span></div><div class="deal-cell deal-cell-total" data-label="1-year total" data-j="First year"><span class="deal-cell-body"><span class="deal-price-total"><span><i>$</i>1,020<i><s>.</s>00</i></span></span><span class="deal-cell-caption">first year</span><span class="deal-essential-saving">Save $60 promo</span><span class="j-vs">Save $60</span></span></div><div class="deal-cell deal-cell-savings" data-label="Savings"><span class="deal-cell-body"><span class="deal-savings-amt">$60.00</span><span class="deal-savings-pct">Save 6%</span></span></div></div></div><div class="deal-group deal-group-offer"><div class="deal-offer-summary" data-label="Offer"><div class="deal-offer-facts"><button type="button" class="deal-badge deal-badge--bundle" data-badge="bundle" data-detail="Save on your broadband bill when maintaining active amaysim mobile or energy services. Reality check: amaysim mobile uses the Optus network. Energy rates vary by state distributor; verify your actual kWh supply rates on Energy Made Easy before switching." data-source="https://www.amaysim.com.au/terms-conditions/" title="Save up to $10/mo bundling Energy or Mobile"><svg class="deal-badge-svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 16V8a2 2 0 0 0-1-1.73l-7-4a2 2 0 0 0-2 0l-7 4A2 2 0 0 0 3 8v8a2 2 0 0 0 1 1.73l7 4a2 2 0 0 0 2 0l7-4A2 2 0 0 0 21 16z"></path><polyline points="3.27 6.96 12 12.01 20.73 6.96"></polyline><line x1="12" y1="22.08" x2="12" y2="12"></line></svg> Save $10/mo with Energy</button></div><div class="deal-badge-note" data-badge-note="" hidden=""></div></div></div><div class="deal-group deal-group-action"><div class="deal-cell deal-cell-action"><a class="deal-link" href="https://www.amaysim.com.au/nbn" target="_blank" rel="nofollow noopener" aria-label="View deal for amaysim NBN 100/20" data-outbound="deal" data-provider="amaysim" data-plan="NBN 100 NBN 100/20" data-tier="NBN 100/20" data-regular="90.00" data-promo="80.00" data-channel="direct" data-type="nbn" data-placement="primary_cta">View deal<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m9 6 6 6-6 6"></path></svg></a><button type="button" class="deal-reminder-trigger" data-reminder-provider="amaysim" data-reminder-tier="NBN 100/20" data-reminder-promo="80.00" data-reminder-regular="90.00" data-reminder-months="6" data-reminder-url="https://www.amaysim.com.au/nbn" aria-label="Remind me before the price rises" title="Set a 6-month churn reminder before the price increases"><svg viewBox="0 0 256 256" fill="currentColor" aria-hidden="true"><path d="M221.8,175.9,208,160V104a80,80,0,0,0-72-79.6V16a8,8,0,0,0-16,0v8.4A80,80,0,0,0,48,104v56L34.2,175.9A16.1,16.1,0,0,0,46.1,200H88.6a40,40,0,0,0,78.8,0h42.5a16.1,16.1,0,0,0,11.9-24.1ZM128,216a24.1,24.1,0,0,1-22.6-16h45.2A24.1,24.1,0,0,1,128,216ZM48,184l11.4-13.3A8.2,8.2,0,0,0,61.1,165,8,8,0,0,0,64,160V104a64,64,0,0,1,128,0v56a8,8,0,0,0,2.9,5,8.2,8.2,0,0,0,1.7,5.7L208,184Z"></path></svg><span>Remind me</span></button><button type="button" class="j-more" aria-label="Show details: amaysim NBN 100 NBN 100/20"><span>Details</span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m9 6 6 6-6 6"></path></svg></button></div></div></div><div class="deal-bundle-box"><div class="deal-bundle-box-head"><svg class="deal-badge-svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 16V8a2 2 0 0 0-1-1.73l-7-4a2 2 0 0 0-2 0l-7 4A2 2 0 0 0 3 8v8a2 2 0 0 0 1 1.73l7 4a2 2 0 0 0 2 0l7-4A2 2 0 0 0 21 16z"></path><polyline points="3.27 6.96 12 12.01 20.73 6.96"></polyline><line x1="12" y1="22.08" x2="12" y2="12"></line></svg> <span>Save up to $10/mo bundling Energy or Mobile</span></div><p class="deal-bundle-box-desc">Save on your broadband bill when maintaining active amaysim mobile or energy services.</p><div class="deal-bundle-box-math"><span>Standalone: <strong>$80.00/mo</strong></span><span>With Bundle: <strong>$70.00/mo</strong></span><span class="deal-bundle-save-tag">Save $120.00/yr</span></div><p class="deal-bundle-box-reality"><strong>Reality check:</strong> amaysim mobile uses the Optus network. Energy rates vary by state distributor; verify your actual kWh supply rates on Energy Made Easy before switching.</p></div></article></div><!-- PRERENDER:GRID:END -->
+        <div class="deals-empty" data-empty hidden><p>No plans match. Try a different provider or clear a filter.</p></div>
+        <button class="deals-more" data-more type="button" hidden><b>View more plans</b><span data-more-note></span></button>
+      </div>
+      <div class="j-notes">
+        <p><svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m5 13 4 4L19 7"/></svg><strong>Last updated <!-- PRERENDER:UPDATED:START --><time data-updated="" datetime="2026-12-23">23 December 2026</time><!-- PRERENDER:UPDATED:END -->.</strong> <span>Comparing <!-- PRERENDER:HEROSTATS:START --><strong>267</strong><span class="deals-hero-longform"> NBN, OptiComm, mobile, satellite and bundle plans from </span><span class="deals-hero-compact"> plans</span><span class="deals-hero-dot"> &bull; </span><strong>38</strong><span class="deals-hero-longform"> Australian providers</span><span class="deals-hero-compact"> providers</span><!-- PRERENDER:HEROSTATS:END -->.</span></p>
+        <details><summary>Where the numbers come from</summary>
+          <p>Prices include the first-year total and ongoing rate. Typical evening peak speeds (7pm&ndash;11pm) are published by providers under ACCC guidelines, alongside connection technology. Pricing verified from official Critical Information Summaries (CIS).</p>
+          <!-- PRERENDER:CHANGELOG:START --><div class="deals-changelog" data-changelog-wrap="">
+          <p class="deals-changelog-label">Recent pricing updates</p>
+          <ul class="deals-changelog-list" data-changelog-list=""><li class="deals-changelog-item" style="animation-delay:0ms"><span class="deals-changelog-icon" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="10"></circle><line x1="12" y1="8" x2="12" y2="16"></line><line x1="8" y1="12" x2="16" y2="12"></line></svg></span><span><strong>Dec 23</strong>: Added Kogan Mobile 250GB plan</span></li><li class="deals-changelog-item" style="animation-delay:70ms"><span class="deals-changelog-icon" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="10"></circle><line x1="12" y1="8" x2="12" y2="16"></line><line x1="8" y1="12" x2="16" y2="12"></line></svg></span><span><strong>Dec 23</strong>: Added Kogan Mobile 280GB plan</span></li></ul>
+        </div><!-- PRERENDER:CHANGELOG:END -->
+        </details>
       </div>
     </section>
 
-    <section class="w-section deals-table-section">
-      <h2 class="sr-only">Live Australian plan comparison</h2>
-      <div class="deals-table-viewbar">
-        <span>Show</span>
-        <div class="deals-view-switch" role="group" aria-label="Table detail level">
-          <button type="button" data-table-view="compact" aria-pressed="true">Essentials</button>
-          <button type="button" data-table-view="detailed" aria-pressed="false">Full details</button>
-        </div>
-      </div>
-      <div class="deals-table-wrap">
-        <div class="deals-table-head">
-          <span class="deals-table-head-group deals-table-head-plan"><strong>Plan</strong><small data-th-connection>Provider, speed &amp; technology</small></span>
-          <span class="deals-table-head-group deals-table-head-cost"><strong>Cost</strong><small>Intro, ongoing and first year</small></span>
-          <span class="deals-table-head-group deals-table-head-offer"><strong>Offer</strong><small>How to get this plan</small></span>
-          <span class="deals-table-head-group deals-table-head-action"><strong>Action</strong><small>Next steps</small></span>
-        </div>
-        <!-- PRERENDER:GRID:START --><div class="deals-table-body is-compact" data-grid=""><article class="deal-entry deal-entry--top"><div class="deal-top-badge">Lowest 1st-year cost</div><div class="deal-row"><div class="deal-group deal-group-plan"><div class="deal-cell deal-cell-provider"><div class="deal-provider-head"><div class="deal-provider-identity"><img class="deal-provider-logo" src="https://www.google.com/s2/favicons?sz=64&amp;domain=www.activ8me.net.au" alt="" width="20" height="20" loading="lazy" onerror="this.remove()"><span class="deal-provider-name">Activ8me</span></div><span class="deal-tier-chip">NBN 25/5</span></div><span class="deal-plan-tier">NBN 25/5 (Premium 25)</span><div class="deal-provider-badges" id="deal-offer-activ8me-nbn-25-5-nbn-25-5-premium-25-2026-12-0-technical"></div><div class="deal-badge-note" data-badge-note="" hidden=""></div></div><div class="deal-cell deal-cell-speed" data-label="Speed &amp; Tech"><span class="deal-cell-body"><span class="deal-cell-value">~21 Mbps</span><span class="deal-cell-caption">Typical evening</span></span></div></div><div class="deal-group deal-group-cost"><div class="deal-cost-primary"><div class="deal-cell deal-cell-promo" data-label="Intro"><span class="deal-cell-body"><span class="deal-price-orange">$39.00<small>/mo</small></span><span class="deal-cell-caption">introductory</span></span></div><div class="deal-cell deal-cell-after" data-label="Ongoing"><span class="deal-cell-body"><span class="deal-price-navy">$39.00<small>/mo</small></span><span class="deal-cell-caption">ongoing</span></span></div></div><div class="deal-cost-totals"><div class="deal-cell deal-cell-sixmonth" data-label="6-mo total"><span class="deal-cell-body"><span class="deal-price-navy">$234.00</span><span class="deal-cell-caption">6 months</span></span></div><div class="deal-cell deal-cell-total" data-label="1-year total"><span class="deal-cell-body"><span class="deal-price-total">$468.00</span><span class="deal-cell-caption">first year</span></span></div><div class="deal-cell deal-cell-savings" data-label="Savings"><span class="deal-cell-body"><span class="deal-cell-caption">—</span></span></div></div></div><div class="deal-group deal-group-offer"><div class="deal-offer-summary" data-label="Offer"><div class="deal-badge-note" data-badge-note="" hidden=""></div></div></div><div class="deal-group deal-group-action"><div class="deal-cell deal-cell-action"><a class="deal-link" href="https://www.activ8me.net.au/internet/nbn-plans/" target="_blank" rel="nofollow noopener" aria-label="View deal for Activ8me NBN 25/5" data-outbound="deal" data-provider="Activ8me" data-plan="NBN 25/5 (Premium 25)" data-tier="NBN 25/5" data-regular="39.00" data-promo="39.00" data-channel="direct" data-type="nbn" data-placement="primary_cta">View deal<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m9 6 6 6-6 6"></path></svg></a></div></div></div></article><article class="deal-entry"><div class="deal-row"><div class="deal-group deal-group-plan"><div class="deal-cell deal-cell-provider"><div class="deal-provider-head"><div class="deal-provider-identity"><img class="deal-provider-logo" src="https://www.google.com/s2/favicons?sz=64&amp;domain=www.koganinternet.com.au" alt="" width="20" height="20" loading="lazy" onerror="this.remove()"><span class="deal-provider-name">Kogan Internet</span></div><span class="deal-tier-chip">NBN 25</span></div><span class="deal-plan-tier">Bronze NBN 25</span><div class="deal-provider-badges" id="deal-offer-kogan-internet-nbn-25-bronze-nbn-25-2026-12-1-technical"><button type="button" class="deal-badge deal-badge-cgnat deal-badge--neutral" data-badge="cgnat" data-detail="Uses Vodafone wholesale CGNAT by default; static public IPv4 available upon request." data-source="https://www.koganinternet.com.au/plans/" title="Uses Vodafone wholesale CGNAT by default; static public IPv4 available upon request.">CGNAT ($5 Static IP)</button></div><button type="button" class="deal-plan-notes-toggle" data-plan-notes-toggle="" aria-expanded="false" aria-controls="deal-offer-kogan-internet-nbn-25-bronze-nbn-25-2026-12-1-technical"><span>Technical details</span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m6 9 6 6 6-6"></path></svg></button><div class="deal-badge-note" data-badge-note="" hidden=""></div></div><div class="deal-cell deal-cell-speed" data-label="Speed &amp; Tech"><span class="deal-cell-body"><span class="deal-cell-value">~25 Mbps</span><span class="deal-cell-caption">Typical evening</span></span></div></div><div class="deal-group deal-group-cost"><div class="deal-cost-primary"><div class="deal-cell deal-cell-promo" data-label="Intro"><span class="deal-cell-body"><span class="deal-price-orange">$47.90<small>/mo</small></span><span class="deal-cell-caption">for 12 months</span></span></div><div class="deal-cell deal-cell-after" data-label="Ongoing"><span class="deal-cell-body"><span class="deal-price-navy">$70.90<small>/mo</small></span><span class="deal-cell-caption">ongoing</span></span></div></div><div class="deal-cost-totals"><div class="deal-cell deal-cell-sixmonth" data-label="6-mo total"><span class="deal-cell-body"><span class="deal-price-navy">$287.40</span><span class="deal-cell-caption">6 months</span></span></div><div class="deal-cell deal-cell-total" data-label="1-year total"><span class="deal-cell-body"><span class="deal-price-total">$574.80</span><span class="deal-cell-caption">first year</span><span class="deal-essential-saving">Save $276.00 promo</span></span></div><div class="deal-cell deal-cell-savings" data-label="Savings"><span class="deal-cell-body"><span class="deal-savings-amt">$276.00</span><span class="deal-savings-pct">Save 32%</span></span></div></div></div><div class="deal-group deal-group-offer"><div class="deal-offer-summary" data-label="Offer"><div class="deal-badge-note" data-badge-note="" hidden=""></div></div></div><div class="deal-group deal-group-action"><div class="deal-cell deal-cell-action"><a class="deal-link" href="https://www.koganinternet.com.au/plans/" target="_blank" rel="nofollow noopener" aria-label="View deal for Kogan Internet NBN 25" data-outbound="deal" data-provider="Kogan Internet" data-plan="Bronze NBN 25" data-tier="NBN 25" data-regular="70.90" data-promo="47.90" data-channel="direct" data-type="nbn" data-placement="primary_cta">View deal<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m9 6 6 6-6 6"></path></svg></a><button type="button" class="deal-reminder-trigger" data-reminder-provider="Kogan Internet" data-reminder-tier="NBN 25" data-reminder-promo="47.90" data-reminder-regular="70.90" data-reminder-months="12" data-reminder-url="https://www.koganinternet.com.au/plans/" aria-label="Remind me before the price rises" title="Set a 12-month churn reminder before the price increases"><svg viewBox="0 0 256 256" fill="currentColor" aria-hidden="true"><path d="M221.8,175.9,208,160V104a80,80,0,0,0-72-79.6V16a8,8,0,0,0-16,0v8.4A80,80,0,0,0,48,104v56L34.2,175.9A16.1,16.1,0,0,0,46.1,200H88.6a40,40,0,0,0,78.8,0h42.5a16.1,16.1,0,0,0,11.9-24.1ZM128,216a24.1,24.1,0,0,1-22.6-16h45.2A24.1,24.1,0,0,1,128,216ZM48,184l11.4-13.3A8.2,8.2,0,0,0,61.1,165,8,8,0,0,0,64,160V104a64,64,0,0,1,128,0v56a8,8,0,0,0,2.9,5,8.2,8.2,0,0,0,1.7,5.7L208,184Z"></path></svg><span>Remind me</span></button></div></div></div></article><article class="deal-entry"><div class="deal-row"><div class="deal-group deal-group-plan"><div class="deal-cell deal-cell-provider"><div class="deal-provider-head"><div class="deal-provider-identity"><img class="deal-provider-logo" src="https://www.google.com/s2/favicons?sz=64&amp;domain=flipconnect.com.au" alt="" width="20" height="20" loading="lazy" onerror="this.remove()"><span class="deal-provider-name">Flip</span></div><span class="deal-tier-chip">NBN 25/10</span></div><span class="deal-plan-tier">Premium NBN 25/10</span><div class="deal-provider-badges" id="deal-offer-flip-nbn-25-10-premium-2026-12-2-technical"><button type="button" class="deal-badge deal-badge-cgnat deal-badge--neutral" data-badge="cgnat" data-detail="Uses CGNAT. Static public IPv4 available for $5/mo." data-source="https://flipconnect.com.au/storage/pdf/nbn/Flip_NBN_CIS-Promo.pdf" title="Uses CGNAT. Static public IPv4 available for $5/mo.">CGNAT ($5 Static IP)</button><button type="button" class="deal-badge deal-badge-poi deal-badge--neutral" data-badge="poi" data-detail="Direct public Internet Exchange (IX) presence across: NSW, VIC (4 exchanges)." data-source="https://bgp.he.net/AS133898" title="Direct public Internet Exchange (IX) presence across: NSW, VIC (4 exchanges).">IX: NSW, VIC</button><button type="button" class="deal-badge deal-badge--bundle" data-badge="bundle" data-detail="Save on your monthly broadband bill when you link an active Flip Mobile SIM card on the same account. Reality check: Flip mobile operates on the Optus network. Ensure you check mobile coverage and included data allowance against your needs." data-source="https://www.flipconnect.com.au/critical-information-summary" title="Save $5/mo bundling Flip Mobile with NBN"><svg class="deal-badge-svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 16V8a2 2 0 0 0-1-1.73l-7-4a2 2 0 0 0-2 0l-7 4A2 2 0 0 0 3 8v8a2 2 0 0 0 1 1.73l7 4a2 2 0 0 0 2 0l7-4A2 2 0 0 0 21 16z"></path><polyline points="3.27 6.96 12 12.01 20.73 6.96"></polyline><line x1="12" y1="22.08" x2="12" y2="12"></line></svg> Save $5/mo with Mobile</button></div><button type="button" class="deal-plan-notes-toggle" data-plan-notes-toggle="" aria-expanded="false" aria-controls="deal-offer-flip-nbn-25-10-premium-2026-12-2-technical"><span>Technical details</span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m6 9 6 6 6-6"></path></svg></button><div class="deal-badge-note" data-badge-note="" hidden=""></div></div><div class="deal-cell deal-cell-speed" data-label="Speed &amp; Tech"><span class="deal-cell-body"><span class="deal-cell-value">~25 Mbps</span><span class="deal-cell-caption">Typical evening</span></span></div></div><div class="deal-group deal-group-cost"><div class="deal-cost-primary"><div class="deal-cell deal-cell-promo" data-label="Intro"><span class="deal-cell-body"><span class="deal-price-orange">$48.00<small>/mo</small></span><span class="deal-cell-caption">for 12 months</span></span></div><div class="deal-cell deal-cell-after" data-label="Ongoing"><span class="deal-cell-body"><span class="deal-price-navy">$65.90<small>/mo</small></span><span class="deal-cell-caption">ongoing</span></span></div></div><div class="deal-cost-totals"><div class="deal-cell deal-cell-sixmonth" data-label="6-mo total"><span class="deal-cell-body"><span class="deal-price-navy">$288.00</span><span class="deal-cell-caption">6 months</span></span></div><div class="deal-cell deal-cell-total" data-label="1-year total"><span class="deal-cell-body"><span class="deal-price-total">$576.00</span><span class="deal-cell-caption">first year</span><span class="deal-essential-saving">Save $214.80 promo</span></span></div><div class="deal-cell deal-cell-savings" data-label="Savings"><span class="deal-cell-body"><span class="deal-savings-amt">$214.80</span><span class="deal-savings-pct">Save 27%</span></span></div></div></div><div class="deal-group deal-group-offer"><div class="deal-offer-summary" data-label="Offer"><div class="deal-offer-facts"><button type="button" class="deal-badge deal-badge--bundle" data-badge="bundle" data-detail="Save on your monthly broadband bill when you link an active Flip Mobile SIM card on the same account. Reality check: Flip mobile operates on the Optus network. Ensure you check mobile coverage and included data allowance against your needs." data-source="https://www.flipconnect.com.au/critical-information-summary" title="Save $5/mo bundling Flip Mobile with NBN"><svg class="deal-badge-svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 16V8a2 2 0 0 0-1-1.73l-7-4a2 2 0 0 0-2 0l-7 4A2 2 0 0 0 3 8v8a2 2 0 0 0 1 1.73l7 4a2 2 0 0 0 2 0l7-4A2 2 0 0 0 21 16z"></path><polyline points="3.27 6.96 12 12.01 20.73 6.96"></polyline><line x1="12" y1="22.08" x2="12" y2="12"></line></svg> Save $5/mo with Mobile</button></div><div class="deal-badge-note" data-badge-note="" hidden=""></div></div></div><div class="deal-group deal-group-action"><div class="deal-cell deal-cell-action"><a class="deal-link" href="https://flipconnect.com.au/cheap-nbn-plans" target="_blank" rel="nofollow noopener" aria-label="View deal for Flip NBN 25/10" data-outbound="deal" data-provider="Flip" data-plan="Premium NBN 25/10" data-tier="NBN 25/10" data-regular="65.90" data-promo="48.00" data-channel="direct" data-type="nbn" data-placement="primary_cta">View deal<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m9 6 6 6-6 6"></path></svg></a><button type="button" class="deal-reminder-trigger" data-reminder-provider="Flip" data-reminder-tier="NBN 25/10" data-reminder-promo="48.00" data-reminder-regular="65.90" data-reminder-months="12" data-reminder-url="https://flipconnect.com.au/cheap-nbn-plans" aria-label="Remind me before the price rises" title="Set a 12-month churn reminder before the price increases"><svg viewBox="0 0 256 256" fill="currentColor" aria-hidden="true"><path d="M221.8,175.9,208,160V104a80,80,0,0,0-72-79.6V16a8,8,0,0,0-16,0v8.4A80,80,0,0,0,48,104v56L34.2,175.9A16.1,16.1,0,0,0,46.1,200H88.6a40,40,0,0,0,78.8,0h42.5a16.1,16.1,0,0,0,11.9-24.1ZM128,216a24.1,24.1,0,0,1-22.6-16h45.2A24.1,24.1,0,0,1,128,216ZM48,184l11.4-13.3A8.2,8.2,0,0,0,61.1,165,8,8,0,0,0,64,160V104a64,64,0,0,1,128,0v56a8,8,0,0,0,2.9,5,8.2,8.2,0,0,0,1.7,5.7L208,184Z"></path></svg><span>Remind me</span></button></div></div></div><div class="deal-bundle-box"><div class="deal-bundle-box-head"><svg class="deal-badge-svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 16V8a2 2 0 0 0-1-1.73l-7-4a2 2 0 0 0-2 0l-7 4A2 2 0 0 0 3 8v8a2 2 0 0 0 1 1.73l7 4a2 2 0 0 0 2 0l7-4A2 2 0 0 0 21 16z"></path><polyline points="3.27 6.96 12 12.01 20.73 6.96"></polyline><line x1="12" y1="22.08" x2="12" y2="12"></line></svg> <span>Save $5/mo bundling Flip Mobile with NBN</span></div><p class="deal-bundle-box-desc">Save on your monthly broadband bill when you link an active Flip Mobile SIM card on the same account.</p><div class="deal-bundle-box-math"><span>Standalone: <strong>$48.00/mo</strong></span><span>With Bundle: <strong>$43.00/mo</strong></span><span class="deal-bundle-save-tag">Save $60.00/yr</span></div><p class="deal-bundle-box-reality"><strong>Reality check:</strong> Flip mobile operates on the Optus network. Ensure you check mobile coverage and included data allowance against your needs.</p></div></article><article class="deal-entry"><div class="deal-row"><div class="deal-group deal-group-plan"><div class="deal-cell deal-cell-provider"><div class="deal-provider-head"><div class="deal-provider-identity"><img class="deal-provider-logo" src="https://www.google.com/s2/favicons?sz=64&amp;domain=arctel.com.au" alt="" width="20" height="20" loading="lazy" onerror="this.remove()"><span class="deal-provider-name">Arctel</span></div><span class="deal-tier-chip">NBN 25/10</span></div><span class="deal-plan-tier">Cruisy Lite NBN 25/10</span><div class="deal-provider-badges" id="deal-offer-arctel-nbn-25-10-cruisy-lite-2026-12-3-technical"><button type="button" class="deal-badge deal-badge-cgnat deal-badge--neutral" data-badge="cgnat" data-detail="Uses CGNAT by default. Static public IPv4 available for $5/mo." data-source="https://arctel.com.au/wp-content/uploads/2026/01/Critical-Information-Summary-Arctel-01.06.2026.pdf" title="Uses CGNAT by default. Static public IPv4 available for $5/mo.">CGNAT ($5 Static IP)</button></div><button type="button" class="deal-plan-notes-toggle" data-plan-notes-toggle="" aria-expanded="false" aria-controls="deal-offer-arctel-nbn-25-10-cruisy-lite-2026-12-3-technical"><span>Technical details</span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m6 9 6 6 6-6"></path></svg></button><div class="deal-badge-note" data-badge-note="" hidden=""></div></div><div class="deal-cell deal-cell-speed" data-label="Speed &amp; Tech"><span class="deal-cell-body"><span class="deal-cell-value">25/10 Mbps</span><span class="deal-cell-caption">Speed tier</span></span></div></div><div class="deal-group deal-group-cost"><div class="deal-cost-primary"><div class="deal-cell deal-cell-promo" data-label="Intro"><span class="deal-cell-body"><span class="deal-price-orange">$45.99<small>/mo</small></span><span class="deal-cell-caption">for 6 months</span></span></div><div class="deal-cell deal-cell-after" data-label="Ongoing"><span class="deal-cell-body"><span class="deal-price-navy">$51.99<small>/mo</small></span><span class="deal-cell-caption">ongoing</span></span></div></div><div class="deal-cost-totals"><div class="deal-cell deal-cell-sixmonth" data-label="6-mo total"><span class="deal-cell-body"><span class="deal-price-navy">$275.94</span><span class="deal-cell-caption">6 months</span></span></div><div class="deal-cell deal-cell-total" data-label="1-year total"><span class="deal-cell-body"><span class="deal-price-total">$587.88</span><span class="deal-cell-caption">first year</span><span class="deal-essential-saving">Save $36 promo</span></span></div><div class="deal-cell deal-cell-savings" data-label="Savings"><span class="deal-cell-body"><span class="deal-savings-amt">$36.00</span><span class="deal-savings-pct">Save 6%</span></span></div></div></div><div class="deal-group deal-group-offer"><div class="deal-offer-summary" data-label="Offer"><div class="deal-badge-note" data-badge-note="" hidden=""></div></div></div><div class="deal-group deal-group-action"><div class="deal-cell deal-cell-action"><a class="deal-link" href="https://arctel.com.au/" target="_blank" rel="nofollow noopener" aria-label="View deal for Arctel NBN 25/10" data-outbound="deal" data-provider="Arctel" data-plan="Cruisy Lite NBN 25/10" data-tier="NBN 25/10" data-regular="51.99" data-promo="45.99" data-channel="direct" data-type="nbn" data-placement="primary_cta">View deal<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m9 6 6 6-6 6"></path></svg></a><button type="button" class="deal-reminder-trigger" data-reminder-provider="Arctel" data-reminder-tier="NBN 25/10" data-reminder-promo="45.99" data-reminder-regular="51.99" data-reminder-months="6" data-reminder-url="https://arctel.com.au/" aria-label="Remind me before the price rises" title="Set a 6-month churn reminder before the price increases"><svg viewBox="0 0 256 256" fill="currentColor" aria-hidden="true"><path d="M221.8,175.9,208,160V104a80,80,0,0,0-72-79.6V16a8,8,0,0,0-16,0v8.4A80,80,0,0,0,48,104v56L34.2,175.9A16.1,16.1,0,0,0,46.1,200H88.6a40,40,0,0,0,78.8,0h42.5a16.1,16.1,0,0,0,11.9-24.1ZM128,216a24.1,24.1,0,0,1-22.6-16h45.2A24.1,24.1,0,0,1,128,216ZM48,184l11.4-13.3A8.2,8.2,0,0,0,61.1,165,8,8,0,0,0,64,160V104a64,64,0,0,1,128,0v56a8,8,0,0,0,2.9,5,8.2,8.2,0,0,0,1.7,5.7L208,184Z"></path></svg><span>Remind me</span></button></div></div></div></article><article class="deal-entry"><div class="deal-row"><div class="deal-group deal-group-plan"><div class="deal-cell deal-cell-provider"><div class="deal-provider-head"><div class="deal-provider-identity"><img class="deal-provider-logo" src="https://www.google.com/s2/favicons?sz=64&amp;domain=www.activ8me.net.au" alt="" width="20" height="20" loading="lazy" onerror="this.remove()"><span class="deal-provider-name">Activ8me</span></div><span class="deal-tier-chip">NBN 50/20</span></div><span class="deal-plan-tier">NBN 50/20 (Premium 50)</span><div class="deal-provider-badges" id="deal-offer-activ8me-nbn-50-20-nbn-50-20-premium-50-2026-12-4-technical"></div><div class="deal-badge-note" data-badge-note="" hidden=""></div></div><div class="deal-cell deal-cell-speed" data-label="Speed &amp; Tech"><span class="deal-cell-body"><span class="deal-cell-value">~38 Mbps</span><span class="deal-cell-caption">Typical evening</span></span></div></div><div class="deal-group deal-group-cost"><div class="deal-cost-primary"><div class="deal-cell deal-cell-promo" data-label="Intro"><span class="deal-cell-body"><span class="deal-price-orange">$54.00<small>/mo</small></span><span class="deal-cell-caption">introductory</span></span></div><div class="deal-cell deal-cell-after" data-label="Ongoing"><span class="deal-cell-body"><span class="deal-price-navy">$54.00<small>/mo</small></span><span class="deal-cell-caption">ongoing</span></span></div></div><div class="deal-cost-totals"><div class="deal-cell deal-cell-sixmonth" data-label="6-mo total"><span class="deal-cell-body"><span class="deal-price-navy">$324.00</span><span class="deal-cell-caption">6 months</span></span></div><div class="deal-cell deal-cell-total" data-label="1-year total"><span class="deal-cell-body"><span class="deal-price-total">$648.00</span><span class="deal-cell-caption">first year</span></span></div><div class="deal-cell deal-cell-savings" data-label="Savings"><span class="deal-cell-body"><span class="deal-cell-caption">—</span></span></div></div></div><div class="deal-group deal-group-offer"><div class="deal-offer-summary" data-label="Offer"><div class="deal-badge-note" data-badge-note="" hidden=""></div></div></div><div class="deal-group deal-group-action"><div class="deal-cell deal-cell-action"><a class="deal-link" href="https://www.activ8me.net.au/internet/nbn-plans/" target="_blank" rel="nofollow noopener" aria-label="View deal for Activ8me NBN 50/20" data-outbound="deal" data-provider="Activ8me" data-plan="NBN 50/20 (Premium 50)" data-tier="NBN 50/20" data-regular="54.00" data-promo="54.00" data-channel="direct" data-type="nbn" data-placement="primary_cta">View deal<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m9 6 6 6-6 6"></path></svg></a></div></div></div></article><article class="deal-entry"><div class="deal-row"><div class="deal-group deal-group-plan"><div class="deal-cell deal-cell-provider"><div class="deal-provider-head"><div class="deal-provider-identity"><img class="deal-provider-logo" src="https://www.google.com/s2/favicons?sz=64&amp;domain=futurebroadband.com.au" alt="" width="20" height="20" loading="lazy" onerror="this.remove()"><span class="deal-provider-name">Future Broadband</span></div><span class="deal-tier-chip">NBN 12/1</span></div><span class="deal-plan-tier">Lite NBN 12/1</span><div class="deal-provider-badges" id="deal-offer-future-broadband-nbn-12-1-lite-nbn-12-1-2026-12-5-technical"><button type="button" class="deal-badge deal-badge-cgnat deal-badge--good" data-badge="cgnat" data-detail="Includes a dedicated /30 Static IP Block by default on all plans (no CGNAT)." data-source="https://futurebroadband.com.au/residential/" title="Includes a dedicated /30 Static IP Block by default on all plans (no CGNAT).">Static IP Included</button><button type="button" class="deal-badge deal-badge-poi deal-badge--neutral" data-badge="poi" data-detail="Direct public Internet Exchange (IX) presence across: NSW, QLD, WA (4 exchanges)." data-source="https://bgp.he.net/AS139084" title="Direct public Internet Exchange (IX) presence across: NSW, QLD, WA (4 exchanges).">IX: NSW, QLD, WA</button></div><button type="button" class="deal-plan-notes-toggle" data-plan-notes-toggle="" aria-expanded="false" aria-controls="deal-offer-future-broadband-nbn-12-1-lite-nbn-12-1-2026-12-5-technical"><span>Technical details</span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m6 9 6 6 6-6"></path></svg></button><div class="deal-badge-note" data-badge-note="" hidden=""></div></div><div class="deal-cell deal-cell-speed" data-label="Speed &amp; Tech"><span class="deal-cell-body"><span class="deal-cell-value">~12 Mbps</span><span class="deal-cell-caption">Fibre and FTTN • Typical evening</span></span></div></div><div class="deal-group deal-group-cost"><div class="deal-cost-primary"><div class="deal-cell deal-cell-promo" data-label="Intro"><span class="deal-cell-body"><span class="deal-price-orange">$55.00<small>/mo</small></span><span class="deal-cell-caption">introductory</span></span></div><div class="deal-cell deal-cell-after" data-label="Ongoing"><span class="deal-cell-body"><span class="deal-price-navy">$55.00<small>/mo</small></span><span class="deal-cell-caption">ongoing</span></span></div></div><div class="deal-cost-totals"><div class="deal-cell deal-cell-sixmonth" data-label="6-mo total"><span class="deal-cell-body"><span class="deal-price-navy">$330.00</span><span class="deal-cell-caption">6 months</span></span></div><div class="deal-cell deal-cell-total" data-label="1-year total"><span class="deal-cell-body"><span class="deal-price-total">$660.00</span><span class="deal-cell-caption">first year</span></span></div><div class="deal-cell deal-cell-savings" data-label="Savings"><span class="deal-cell-body"><span class="deal-cell-caption">—</span></span></div></div></div><div class="deal-group deal-group-offer"><div class="deal-offer-summary" data-label="Offer"><div class="deal-badge-note" data-badge-note="" hidden=""></div></div></div><div class="deal-group deal-group-action"><div class="deal-cell deal-cell-action"><a class="deal-link" href="https://futurebroadband.com.au/residential/" target="_blank" rel="nofollow noopener" aria-label="View deal for Future Broadband NBN 12/1" data-outbound="deal" data-provider="Future Broadband" data-plan="Lite NBN 12/1" data-tier="NBN 12/1" data-regular="55.00" data-promo="55.00" data-channel="direct" data-type="nbn" data-placement="primary_cta">View deal<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m9 6 6 6-6 6"></path></svg></a></div></div></div></article><article class="deal-entry"><div class="deal-row"><div class="deal-group deal-group-plan"><div class="deal-cell deal-cell-provider"><div class="deal-provider-head"><div class="deal-provider-identity"><img class="deal-provider-logo" src="https://www.google.com/s2/favicons?sz=64&amp;domain=www.spintel.net.au" alt="" width="20" height="20" loading="lazy" onerror="this.remove()"><span class="deal-provider-name">SpinTel</span></div><span class="deal-tier-chip">NBN 25/10</span></div><span class="deal-plan-tier">NBN 25/10</span><div class="deal-provider-badges" id="deal-offer-spintel-nbn-25-10-2026-10-6-technical"><button type="button" class="deal-badge deal-badge-cgnat deal-badge--neutral" data-badge="cgnat" data-detail="Uses CGNAT. Static public IPv4 available for $5/mo." data-source="https://www.spintel.net.au/storage/files/shares/CIS/NBN_CIS_v2.07.pdf" title="Uses CGNAT. Static public IPv4 available for $5/mo.">CGNAT ($5 Static IP)</button><button type="button" class="deal-badge deal-badge-poi deal-badge--neutral" data-badge="poi" data-detail="Direct public Internet Exchange (IX) presence across: NSW, QLD, SA, VIC, WA (17 exchanges)." data-source="https://bgp.he.net/AS18390" title="Direct public Internet Exchange (IX) presence across: NSW, QLD, SA, VIC, WA (17 exchanges).">IX: NSW, QLD, SA, VIC, WA</button><button type="button" class="deal-badge deal-badge--bundle" data-badge="bundle" data-detail="Discounted monthly mobile SIM pricing (e.g. $15/mo instead of $18/mo) when bundled with active SpinTel broadband. Reality check: SpinTel mobile operates on the Optus network. Also note SpinTel NBN requires 30 days written notice to cancel." data-source="https://www.spintel.net.au/storage/files/shares/CIS/NBN_CIS_v2.07.pdf" title="Save $3 to $5/mo with SpinTel Mobile Bundle"><svg class="deal-badge-svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 16V8a2 2 0 0 0-1-1.73l-7-4a2 2 0 0 0-2 0l-7 4A2 2 0 0 0 3 8v8a2 2 0 0 0 1 1.73l7 4a2 2 0 0 0 2 0l7-4A2 2 0 0 0 21 16z"></path><polyline points="3.27 6.96 12 12.01 20.73 6.96"></polyline><line x1="12" y1="22.08" x2="12" y2="12"></line></svg> Save $3–$5/mo with Mobile</button></div><button type="button" class="deal-plan-notes-toggle" data-plan-notes-toggle="" aria-expanded="false" aria-controls="deal-offer-spintel-nbn-25-10-2026-10-6-technical"><span>Technical details</span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m6 9 6 6 6-6"></path></svg></button><div class="deal-badge-note" data-badge-note="" hidden=""></div></div><div class="deal-cell deal-cell-speed" data-label="Speed &amp; Tech"><span class="deal-cell-body"><span class="deal-cell-value">~25 Mbps</span><span class="deal-cell-caption">Typical evening</span></span></div></div><div class="deal-group deal-group-cost"><div class="deal-cost-primary"><div class="deal-cell deal-cell-promo" data-label="Intro"><span class="deal-cell-body"><span class="deal-price-orange">$41.00<small>/mo</small></span><span class="deal-cell-caption">for 6 months</span><span class="deal-direct-price"><span>Provider direct $44.00/mo</span><strong>$18.00 cheaper first year</strong></span></span></div><div class="deal-cell deal-cell-after" data-label="Ongoing"><span class="deal-cell-body"><span class="deal-price-navy">$69.95<small>/mo</small></span><span class="deal-cell-caption">ongoing</span></span></div></div><div class="deal-cost-totals"><div class="deal-cell deal-cell-sixmonth" data-label="6-mo total"><span class="deal-cell-body"><span class="deal-price-navy">$246.00</span><span class="deal-cell-caption">6 months</span></span></div><div class="deal-cell deal-cell-total" data-label="1-year total"><span class="deal-cell-body"><span class="deal-price-total">$665.70</span><span class="deal-cell-caption">first year</span><span class="deal-essential-saving">Save $173.70 promo</span></span></div><div class="deal-cell deal-cell-savings" data-label="Savings"><span class="deal-cell-body"><span class="deal-savings-amt">$173.70</span><span class="deal-savings-pct">Save 21%</span></span></div></div></div><div class="deal-group deal-group-offer"><div class="deal-offer-summary" data-label="Offer"><div class="deal-offer-facts"><span class="deal-offer-fact-text"><span class="deal-channel deal-channel--partner-exclusive">WhistleOut Special</span></span><span class="deal-offer-facts-sep" aria-hidden="true"> · </span><button type="button" class="deal-offer-fact-text deal-offer-fact-text--warn" data-badge="notice" data-detail="Requires 30 days written notice to cancel or churn." data-source="https://www.spintel.net.au/storage/files/shares/CIS/NBN_CIS_v2.07.pdf" title="Requires 30 days written notice to cancel or churn.">30-day notice</button><span class="deal-offer-facts-sep" aria-hidden="true"> · </span><button type="button" class="deal-badge deal-badge--bundle" data-badge="bundle" data-detail="Discounted monthly mobile SIM pricing (e.g. $15/mo instead of $18/mo) when bundled with active SpinTel broadband. Reality check: SpinTel mobile operates on the Optus network. Also note SpinTel NBN requires 30 days written notice to cancel." data-source="https://www.spintel.net.au/storage/files/shares/CIS/NBN_CIS_v2.07.pdf" title="Save $3 to $5/mo with SpinTel Mobile Bundle"><svg class="deal-badge-svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 16V8a2 2 0 0 0-1-1.73l-7-4a2 2 0 0 0-2 0l-7 4A2 2 0 0 0 3 8v8a2 2 0 0 0 1 1.73l7 4a2 2 0 0 0 2 0l7-4A2 2 0 0 0 21 16z"></path><polyline points="3.27 6.96 12 12.01 20.73 6.96"></polyline><line x1="12" y1="22.08" x2="12" y2="12"></line></svg> Save $3–$5/mo with Mobile</button></div><button type="button" class="deal-offer-toggle" data-offer-toggle="" aria-expanded="false" aria-controls="deal-offer-spintel-nbn-25-10-2026-10-6"><span>Terms</span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m6 9 6 6 6-6"></path></svg></button><div class="deal-badge-note" data-badge-note="" hidden=""></div></div></div><div class="deal-group deal-group-action"><div class="deal-cell deal-cell-action"><a class="deal-link" href="https://www.spintel.net.au/lp/home/nbn-wo" target="_blank" rel="nofollow noopener" aria-label="Get this price for SpinTel NBN 25/10" data-outbound="deal" data-provider="SpinTel" data-plan="NBN 25/10" data-tier="NBN 25/10" data-regular="69.95" data-promo="41.00" data-channel="partner_exclusive" data-type="nbn" data-placement="primary_cta">Get this price<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m9 6 6 6-6 6"></path></svg></a><button type="button" class="deal-reminder-trigger" data-reminder-provider="SpinTel" data-reminder-tier="NBN 25/10" data-reminder-promo="41.00" data-reminder-regular="69.95" data-reminder-months="6" data-reminder-url="https://www.spintel.net.au/lp/home/nbn-wo" aria-label="Remind me before the price rises" title="Set a 6-month churn reminder before the price increases"><svg viewBox="0 0 256 256" fill="currentColor" aria-hidden="true"><path d="M221.8,175.9,208,160V104a80,80,0,0,0-72-79.6V16a8,8,0,0,0-16,0v8.4A80,80,0,0,0,48,104v56L34.2,175.9A16.1,16.1,0,0,0,46.1,200H88.6a40,40,0,0,0,78.8,0h42.5a16.1,16.1,0,0,0,11.9-24.1ZM128,216a24.1,24.1,0,0,1-22.6-16h45.2A24.1,24.1,0,0,1,128,216ZM48,184l11.4-13.3A8.2,8.2,0,0,0,61.1,165,8,8,0,0,0,64,160V104a64,64,0,0,1,128,0v56a8,8,0,0,0,2.9,5,8.2,8.2,0,0,0,1.7,5.7L208,184Z"></path></svg><span>Remind me</span></button></div></div></div><div class="deal-bundle-box"><div class="deal-bundle-box-head"><svg class="deal-badge-svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 16V8a2 2 0 0 0-1-1.73l-7-4a2 2 0 0 0-2 0l-7 4A2 2 0 0 0 3 8v8a2 2 0 0 0 1 1.73l7 4a2 2 0 0 0 2 0l7-4A2 2 0 0 0 21 16z"></path><polyline points="3.27 6.96 12 12.01 20.73 6.96"></polyline><line x1="12" y1="22.08" x2="12" y2="12"></line></svg> <span>Save $3 to $5/mo with SpinTel Mobile Bundle</span></div><p class="deal-bundle-box-desc">Discounted monthly mobile SIM pricing (e.g. $15/mo instead of $18/mo) when bundled with active SpinTel broadband.</p><div class="deal-bundle-box-math"><span>Standalone: <strong>$41.00/mo</strong></span><span>With Bundle: <strong>$38.00/mo</strong></span><span class="deal-bundle-save-tag">Save $36.00/yr</span></div><p class="deal-bundle-box-reality"><strong>Reality check:</strong> SpinTel mobile operates on the Optus network. Also note SpinTel NBN requires 30 days written notice to cancel.</p></div><div class="deal-offer-details" id="deal-offer-spintel-nbn-25-10-2026-10-6" data-offer-details="" hidden=""><div class="deal-offer-details-copy"><span class="deal-offer-kicker">How to get this price</span><p>Discounted via SpinTel's WhistleOut partner campaign. Saves an extra $3/mo for 6 months ($18 total) compared to the direct website.</p></div><dl class="deal-offer-price-check"><div><dt>Lowest verified route</dt><dd>$41.00/mo</dd></div><div><dt>Provider direct</dt><dd>$44.00/mo</dd></div><p>Difference: $18.00 first year. Last verified Oct 11.</p></dl><div class="deal-offer-links"><span class="deal-offer-kicker">Where you’ll go</span><a href="https://www.spintel.net.au/lp/home/nbn-wo" target="_blank" rel="nofollow noopener" data-outbound="deal" data-provider="SpinTel" data-plan="NBN 25/10" data-tier="NBN 25/10" data-regular="69.95" data-promo="41.00" data-channel="partner_exclusive" data-type="nbn" data-placement="offer_details">Open WhistleOut Special</a><a class="deal-direct-link" href="https://www.spintel.net.au/nbn" target="_blank" rel="nofollow noopener" data-outbound="deal" data-provider="SpinTel" data-plan="NBN 25/10" data-tier="NBN 25/10" data-regular="69.95" data-promo="44.00" data-channel="direct" data-type="nbn" data-placement="direct_alternative">Go to the provider directly</a></div></div></article><article class="deal-entry"><div class="deal-row"><div class="deal-group deal-group-plan"><div class="deal-cell deal-cell-provider"><div class="deal-provider-head"><div class="deal-provider-identity"><img class="deal-provider-logo" src="https://www.google.com/s2/favicons?sz=64&amp;domain=www.tangerinetelecom.com.au" alt="" width="20" height="20" loading="lazy" onerror="this.remove()"><span class="deal-provider-name">Tangerine</span></div><span class="deal-tier-chip">NBN 25/10</span></div><span class="deal-plan-tier">Value NBN 25/10</span><div class="deal-provider-badges" id="deal-offer-tangerine-nbn-25-10-value-2026-12-7-technical"><button type="button" class="deal-badge deal-badge-cgnat deal-badge--good" data-badge="cgnat" data-detail="Free dynamic public IPv4 available on request via support ticket or live chat." data-source="https://www.tangerine.com.au/help/where-can-i-find-the-critical-information-summary-for-my-plan" title="Free dynamic public IPv4 available on request via support ticket or live chat.">Free CGNAT Opt-out</button><button type="button" class="deal-badge deal-badge-poi deal-badge--neutral" data-badge="poi" data-detail="Direct public Internet Exchange (IX) presence across: NSW, NT, QLD, SA, VIC, WA (20 exchanges). Delivered via Aussie Broadband’s network." data-source="https://bgp.he.net/AS4764" title="Direct public Internet Exchange (IX) presence across: NSW, NT, QLD, SA, VIC, WA (20 exchanges). Delivered via Aussie Broadband’s network.">IX: NSW, NT, QLD, SA, VIC, WA</button><button type="button" class="deal-badge deal-badge--bundle" data-badge="bundle" data-detail="Commonwealth Bank customers get 30% off Tangerine NBN for the first 12 months, followed by an ongoing 10% discount, when paying via a CBA credit card, debit card, or account. Reality check: Requires maintaining CBA as your payment method. If you churn away from Commonwealth Bank, the pricing reverts to standard retail rates." data-source="https://www.tangerine.com.au/help/where-can-i-find-the-critical-information-summary-for-my-plan" title="30% off for 12 months with CommBank"><svg class="deal-badge-svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 16V8a2 2 0 0 0-1-1.73l-7-4a2 2 0 0 0-2 0l-7 4A2 2 0 0 0 3 8v8a2 2 0 0 0 1 1.73l7 4a2 2 0 0 0 2 0l7-4A2 2 0 0 0 21 16z"></path><polyline points="3.27 6.96 12 12.01 20.73 6.96"></polyline><line x1="12" y1="22.08" x2="12" y2="12"></line></svg> 30% off with CommBank</button></div><button type="button" class="deal-plan-notes-toggle" data-plan-notes-toggle="" aria-expanded="false" aria-controls="deal-offer-tangerine-nbn-25-10-value-2026-12-7-technical"><span>Technical details</span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m6 9 6 6 6-6"></path></svg></button><div class="deal-badge-note" data-badge-note="" hidden=""></div></div><div class="deal-cell deal-cell-speed" data-label="Speed &amp; Tech"><span class="deal-cell-body"><span class="deal-cell-value">~25 Mbps</span><span class="deal-cell-caption">Typical evening</span></span></div></div><div class="deal-group deal-group-cost"><div class="deal-cost-primary"><div class="deal-cell deal-cell-promo" data-label="Intro"><span class="deal-cell-body"><span class="deal-price-orange">$39.90<small>/mo</small></span><span class="deal-cell-caption">for 6 months</span></span></div><div class="deal-cell deal-cell-after" data-label="Ongoing"><span class="deal-cell-body"><span class="deal-price-navy">$72.90<small>/mo</small></span><span class="deal-cell-caption">ongoing</span></span></div></div><div class="deal-cost-totals"><div class="deal-cell deal-cell-sixmonth" data-label="6-mo total"><span class="deal-cell-body"><span class="deal-price-navy">$239.40</span><span class="deal-cell-caption">6 months</span></span></div><div class="deal-cell deal-cell-total" data-label="1-year total"><span class="deal-cell-body"><span class="deal-price-total">$676.80</span><span class="deal-cell-caption">first year</span><span class="deal-essential-saving">Save $198.00 promo</span></span></div><div class="deal-cell deal-cell-savings" data-label="Savings"><span class="deal-cell-body"><span class="deal-savings-amt">$198.00</span><span class="deal-savings-pct">Save 23%</span></span></div></div></div><div class="deal-group deal-group-offer"><div class="deal-offer-summary" data-label="Offer"><div class="deal-offer-facts"><button type="button" class="deal-badge deal-badge--bundle" data-badge="bundle" data-detail="Commonwealth Bank customers get 30% off Tangerine NBN for the first 12 months, followed by an ongoing 10% discount, when paying via a CBA credit card, debit card, or account. Reality check: Requires maintaining CBA as your payment method. If you churn away from Commonwealth Bank, the pricing reverts to standard retail rates." data-source="https://www.tangerine.com.au/help/where-can-i-find-the-critical-information-summary-for-my-plan" title="30% off for 12 months with CommBank"><svg class="deal-badge-svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 16V8a2 2 0 0 0-1-1.73l-7-4a2 2 0 0 0-2 0l-7 4A2 2 0 0 0 3 8v8a2 2 0 0 0 1 1.73l7 4a2 2 0 0 0 2 0l7-4A2 2 0 0 0 21 16z"></path><polyline points="3.27 6.96 12 12.01 20.73 6.96"></polyline><line x1="12" y1="22.08" x2="12" y2="12"></line></svg> 30% off with CommBank</button></div><div class="deal-badge-note" data-badge-note="" hidden=""></div></div></div><div class="deal-group deal-group-action"><div class="deal-cell deal-cell-action"><a class="deal-link" href="https://www.tangerinetelecom.com.au/nbn/nbn-broadband" target="_blank" rel="nofollow noopener" aria-label="View deal for Tangerine NBN 25/10" data-outbound="deal" data-provider="Tangerine" data-plan="Value NBN 25/10" data-tier="NBN 25/10" data-regular="72.90" data-promo="39.90" data-channel="direct" data-type="nbn" data-placement="primary_cta">View deal<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m9 6 6 6-6 6"></path></svg></a><button type="button" class="deal-reminder-trigger" data-reminder-provider="Tangerine" data-reminder-tier="NBN 25/10" data-reminder-promo="39.90" data-reminder-regular="72.90" data-reminder-months="6" data-reminder-url="https://www.tangerinetelecom.com.au/nbn/nbn-broadband" aria-label="Remind me before the price rises" title="Set a 6-month churn reminder before the price increases"><svg viewBox="0 0 256 256" fill="currentColor" aria-hidden="true"><path d="M221.8,175.9,208,160V104a80,80,0,0,0-72-79.6V16a8,8,0,0,0-16,0v8.4A80,80,0,0,0,48,104v56L34.2,175.9A16.1,16.1,0,0,0,46.1,200H88.6a40,40,0,0,0,78.8,0h42.5a16.1,16.1,0,0,0,11.9-24.1ZM128,216a24.1,24.1,0,0,1-22.6-16h45.2A24.1,24.1,0,0,1,128,216ZM48,184l11.4-13.3A8.2,8.2,0,0,0,61.1,165,8,8,0,0,0,64,160V104a64,64,0,0,1,128,0v56a8,8,0,0,0,2.9,5,8.2,8.2,0,0,0,1.7,5.7L208,184Z"></path></svg><span>Remind me</span></button></div></div></div><div class="deal-bundle-box"><div class="deal-bundle-box-head"><svg class="deal-badge-svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 16V8a2 2 0 0 0-1-1.73l-7-4a2 2 0 0 0-2 0l-7 4A2 2 0 0 0 3 8v8a2 2 0 0 0 1 1.73l7 4a2 2 0 0 0 2 0l7-4A2 2 0 0 0 21 16z"></path><polyline points="3.27 6.96 12 12.01 20.73 6.96"></polyline><line x1="12" y1="22.08" x2="12" y2="12"></line></svg> <span>30% off for 12 months with CommBank</span></div><p class="deal-bundle-box-desc">Commonwealth Bank customers get 30% off Tangerine NBN for the first 12 months, followed by an ongoing 10% discount, when paying via a CBA credit card, debit card, or account.</p><div class="deal-bundle-box-math"><span>Standalone: <strong>$39.90/mo</strong></span><span>With Bundle: <strong>$14.40/mo</strong></span><span class="deal-bundle-save-tag">Save $306.00/yr</span></div><p class="deal-bundle-box-reality"><strong>Reality check:</strong> Requires maintaining CBA as your payment method. If you churn away from Commonwealth Bank, the pricing reverts to standard retail rates.</p></div></article></div><!-- PRERENDER:GRID:END -->
-      </div>
+    <!-- A live example of "same plan, different signup price", filled by renderHeroMoat(). -->
+    <section class="j-chk j-band" data-hero-moat hidden aria-label="Price check example"></section>
 
-      <div class="deals-empty" data-empty hidden>
-        <p>No deals match your filters. Try a different provider.</p>
+    <section class="j-stt" data-speed-pick aria-labelledby="speed-title">
+      <div class="j-fibs" aria-hidden="true"><i data-n="1"></i><i data-n="3"></i><i data-n="6" class="on"></i><i data-n="16"></i><i data-n="33"></i><i data-n="50"></i><i data-n="66"></i><i data-n="133"></i></div>
+      <div class="j-w j-sx">
+        <h2 id="speed-title">What speed do you need?<br>Count your TVs.</h2>
+        <div class="j-sts" role="group" aria-label="NBN speed"><button type="button" data-st="25" aria-pressed="false">25</button><button type="button" data-st="50" aria-pressed="false">50</button><button type="button" data-st="100" aria-pressed="true">100</button><button type="button" data-st="250" aria-pressed="false">250</button><button type="button" data-st="500" aria-pressed="false">500</button><button type="button" data-st="750" aria-pressed="false">750</button><button type="button" data-st="1000" aria-pressed="false">1000</button><button type="button" data-st="2000" aria-pressed="false">2000</button></div>
+        <div class="j-stn" aria-live="polite"><p><b data-st-n>6</b><span><span data-st-t>4K TVs at once</span>,<br>one glowing strand each</span></p><p><svg viewBox="0 0 24 24" width="28" height="28" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M8 8h8a5 5 0 0 1 5 5v1a3 3 0 0 1-5.500 1.600L15 15H9l-.5.600A3 3 0 0 1 3 14v-1a5 5 0 0 1 5-5zM8 10.500v3M6.500 12h3M16 12h.01"/></svg><span>50 GB game in<br><strong data-st-g>1 h 7 min</strong></span></p></div>
       </div>
-
-      <button class="deals-more" data-more type="button" hidden>
-        View more plans
-        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg>
-      </button>
+      <div class="j-stf"><div class="j-w"><p><strong data-st-l>Fast (100 Mbps)</strong> <span data-st-p></span></p><p><a class="j-go j-go--soft" data-st-go href="/deals/?speed=100#plans">See NBN 100 plans</a><a class="j-tx" data-st-u href="/deals/nbn-100/">NBN 100 guide</a></p><p class="src">One strand is one 4K TV at 15 Mbps, the speed <a href="https://help.netflix.com/node/306" target="_blank" rel="noopener">Netflix recommends</a>. At full plan speed.</p></div></div>
     </section>
 
-    <section class="w-section deals-support-section" aria-label="Support independent plan comparison" style="margin-top: 24px;">
-      <div class="deals-support-card">
-        <div class="deals-support-content">
-          <div class="deals-support-badge">
-            <svg class="deals-support-badge-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M18 8h1a4 4 0 0 1 0 8h-1"/><path d="M2 8h16v9a4 4 0 0 1-4 4H6a4 4 0 0 1-4-4V8z"/><line x1="6" y1="1" x2="6" y2="4"/><line x1="10" y1="1" x2="10" y2="4"/><line x1="14" y1="1" x2="14" y2="4"/></svg>
-            <span>Community Supported</span>
-          </div>
-          <h2 class="deals-support-title">Keep Australian plan comparison independent &amp; ad-free.</h2>
-          <p class="deals-support-desc">
-            JRS Digital doesn't sell sponsored placements or run invasive ads. Some links pay us a referral fee. It never changes the order. If this comparison helped you save on your internet or mobile bill, consider supporting our ongoing scraper hosting and development on Ko-fi.
-          </p>
-        </div>
-        <div class="deals-support-action">
-          <a class="deals-kofi-btn" href="https://ko-fi.com/jrsnet" target="_blank" rel="noopener">
-            <svg class="deals-kofi-btn-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M18 8h1a4 4 0 0 1 0 8h-1"/><path d="M2 8h16v9a4 4 0 0 1-4 4H6a4 4 0 0 1-4-4V8z"/><line x1="6" y1="1" x2="6" y2="4"/><line x1="10" y1="1" x2="10" y2="4"/><line x1="14" y1="1" x2="14" y2="4"/></svg>
-            <span>Support on Ko-fi</span>
-          </a>
-        </div>
+    <section class="j-pm">
+      <div class="j-w j-3">
+        <div><h2>Know when the promo price ends.</h2><ul><li><svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 16V11a6 6 0 0 1 12 0v5l1.500 2h-15z"/><path d="M10 21h4"/></svg>Track promo expiry dates</li><li><svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 16V11a6 6 0 0 1 12 0v5l1.500 2h-15z"/><path d="M10 21h4"/></svg>Get a reminder before the price changes</li><li><svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="5" y="11" width="14" height="10" rx="1.5"/><path d="M8 11V7.500a4 4 0 0 1 8 0V11"/></svg>No account. Data stays on your device.</li></ul><p><a class="j-go j-go--soft" href="https://play.google.com/store/apps/details?id=au.com.priceminder.app" target="_blank" rel="noopener">Get PriceMinder on Google Play</a><span>Free to use</span></p></div>
+        <img src="/assets/jrs/calendar.webp" width="1080" height="929" loading="lazy" alt="A tear-off desk calendar on 17 June: time to compare, 14 days to go">
+        <dl><div><dt>17 June</dt><dd><strong>Time to compare.</strong> Your 6-month promo ends in 14 days.</dd></div><div><dt>1 July</dt><dd><strong>The price goes up</strong> for anyone who joined in January.</dd></div></dl>
+      </div>
+    </section>
+    <i class="j-torn" aria-hidden="true"></i>
+    <section class="j-kf">
+      <div class="j-w j-2">
+        <img src="/assets/jrs/coffee.webp" width="1360" height="766" loading="lazy" alt="A flat white with a price tag that says: coffee for JRS, up to you">
+        <div><h2>Keep Australian plan comparison independent &amp; ad-free.</h2><p data-kofi>If this comparison helped you save on your internet or mobile bill, consider supporting our ongoing scraper hosting and development.</p><a class="j-go j-go--ink" href="https://ko-fi.com/jrsnet" target="_blank" rel="noopener">Support on Ko-fi</a></div>
       </div>
     </section>
 
-    <section class="w-section" style="padding-top: 16px; padding-bottom: 40px;">
-      <div class="deals-priceminder-banner">
-        <div class="pm-banner-left">
-          <div class="pm-bell-badge">
-            <img src="/assets/img/icon-bell.webp" alt="" width="52" height="52">
-          </div>
-          <div>
-            <h2>Know when the promo price ends.</h2>
-            <p>PriceMinder keeps the promo end date with your plan and reminds you
-              before the regular price starts.</p>
-          </div>
-        </div>
-
-        <div class="pm-banner-benefits">
-          <div class="pm-benefit">
-            <span class="pm-benefit-icon">
-              <img src="/assets/img/icon-calendar-bell.webp" alt="" width="34" height="34">
-            </span>
-            <span>Track promo expiry dates</span>
-          </div>
-          <div class="pm-benefit">
-            <span class="pm-benefit-icon">
-              <img src="/assets/img/icon-bell.webp" alt="" width="34" height="34">
-            </span>
-            <span>Get a reminder before the price changes</span>
-          </div>
-          <div class="pm-benefit">
-            <span class="pm-benefit-icon">
-              <img src="/assets/img/icon-lock.webp" alt="" width="34" height="34">
-            </span>
-            <span>No account. Data stays on your device.</span>
-          </div>
-        </div>
-
-        <div class="pm-banner-cta">
-          <a class="pm-cta-badge" href="https://play.google.com/store/apps/details?id=au.com.priceminder.app" target="_blank" rel="noopener">
-            <img src="/assets/img/google-play-badge.png" alt="Get it on Google Play" width="646" height="250">
-          </a>
-          <span class="pm-cta-note">Free to use. No account required.</span>
-        </div>
+    <section class="j-guides">
+      <div class="j-w">
+        <div class="j-gh"><h2>Compare by speed</h2></div>
+        <div class="j-links" role="navigation" aria-label="NBN speed tier and mobile plan guides"><a href="/deals/nbn-25/"><b>NBN 25</b> Basic</a><a href="/deals/nbn-50/"><b>NBN 50</b> Standard</a><a href="/deals/nbn-100/"><b>NBN 100</b> Fast</a><a href="/deals/nbn-250/"><b>NBN 250</b> Superfast</a><a href="/deals/nbn-500/"><b>NBN 500</b> Home Fast</a><a href="/deals/nbn-750/"><b>NBN 750</b> Home Superfast</a><a href="/deals/nbn-1000/"><b>NBN 1000</b> Gigabit</a><a href="/deals/nbn-2000/"><b>NBN 2000</b> Multi-gig</a><a href="/deals/mobile-plans/"><b>Mobile plans</b> SIM only (4G/5G)</a></div>
+        <div class="j-gh"><h2>Compare by provider</h2><a href="/deals/providers/">See every provider side by side</a></div>
+        <div class="j-prov"><!-- PRERENDER:PROVIDERLINKS:START --><div class="provider-link-list"><a href="/deals/providers/activ8me/">Activ8me</a><a href="/deals/providers/aldimobile/">ALDImobile</a><a href="/deals/providers/amaysim/">amaysim</a><a href="/deals/providers/arctel/">Arctel</a><a href="/deals/providers/aussie-broadband/">Aussie Broadband</a><a href="/deals/providers/belong/">Belong</a><a href="/deals/providers/boost-mobile/">Boost Mobile</a><a href="/deals/providers/buddy-telco/">Buddy Telco</a><a href="/deals/providers/carbon-comms/">Carbon Comms</a><a href="/deals/providers/dodo/">Dodo</a><a href="/deals/providers/exetel/">Exetel</a><a href="/deals/providers/felix/">Felix</a><a href="/deals/providers/flip/">Flip</a><a href="/deals/providers/future-broadband/">Future Broadband</a><a href="/deals/providers/iinet/">iiNet</a><a href="/deals/providers/kogan-internet/">Kogan Internet</a><a href="/deals/providers/kogan-mobile/">Kogan Mobile</a><a href="/deals/providers/launtel/">Launtel</a><a href="/deals/providers/leaptel/">Leaptel</a><a href="/deals/providers/lyca-mobile/">Lyca Mobile</a><a href="/deals/providers/mate/">Mate</a><a href="/deals/providers/mint-telecom/">Mint Telecom</a><a href="/deals/providers/moose-mobile/">Moose Mobile</a><a href="/deals/providers/more-telecom/">More Telecom</a><a href="/deals/providers/neptune-internet/">Neptune Internet</a><a href="/deals/providers/optus/">Optus</a><a href="/deals/providers/pentanet/">Pentanet</a><a href="/deals/providers/purple-connect/">Purple Connect</a><a href="/deals/providers/skymesh/">SkyMesh</a><a href="/deals/providers/southern-phone/">Southern Phone</a><a href="/deals/providers/spintel/">SpinTel</a><a href="/deals/providers/starlink/">Starlink</a><a href="/deals/providers/superloop/">Superloop</a><a href="/deals/providers/swoop/">Swoop</a><a href="/deals/providers/tangerine/">Tangerine</a><a href="/deals/providers/telstra/">Telstra</a><a href="/deals/providers/tpg/">TPG</a><a href="/deals/providers/vodafone/">Vodafone</a></div><!-- PRERENDER:PROVIDERLINKS:END --></div>
       </div>
     </section>
 
-    <!-- Speed Tier Guides Hub -->
-    <section class="w-section deals-speed-hub-section" aria-label="NBN speed tier comparison guides">
-      <div class="deals-speed-hub-card">
-        <div class="deals-speed-hub-copy">
-          <p class="deals-eyebrow">Speed Tier Guides</p>
-          <h2 class="deals-speed-hub-title">Compare plans by speed tier</h2>
-          <p class="deals-speed-hub-desc">
-            Not sure what speed you actually need? We break down real evening speeds, which plans trigger a free FTTP upgrade, and what happens once the 6-month promo price ends:
-          </p>
-        </div>
-        <div class="deals-speed-hub-pills" role="navigation" aria-label="NBN speed tier and mobile plan guides">
-          <a href="/deals/nbn-25/" class="deals-speed-pill">
-            <span>NBN 25</span>
-            <span class="speed-pill-tag">Basic (25 Mbps)</span>
-          </a>
-          <a href="/deals/nbn-50/" class="deals-speed-pill">
-            <span>NBN 50</span>
-            <span class="speed-pill-tag">Standard (50 Mbps)</span>
-          </a>
-          <a href="/deals/nbn-100/" class="deals-speed-pill">
-            <span>NBN 100</span>
-            <span class="speed-pill-tag">Fast (100 Mbps)</span>
-          </a>
-          <a href="/deals/nbn-250/" class="deals-speed-pill">
-            <span>NBN 250</span>
-            <span class="speed-pill-tag">Superfast (250 Mbps)</span>
-          </a>
-          <a href="/deals/nbn-500/" class="deals-speed-pill">
-            <span>NBN 500</span>
-            <span class="speed-pill-tag">Home Fast (500 Mbps)</span>
-          </a>
-          <a href="/deals/nbn-750/" class="deals-speed-pill">
-            <span>NBN 750</span>
-            <span class="speed-pill-tag">Home Superfast (750 Mbps)</span>
-          </a>
-          <a href="/deals/nbn-1000/" class="deals-speed-pill">
-            <span>NBN 1000</span>
-            <span class="speed-pill-tag">Gigabit (1000 Mbps)</span>
-          </a>
-          <a href="/deals/nbn-2000/" class="deals-speed-pill">
-            <span>NBN 2000</span>
-            <span class="speed-pill-tag">Multi-gig (2000 Mbps)</span>
-          </a>
-          <a href="/deals/mobile-plans/" class="deals-speed-pill">
-            <span>Best mobile plans</span>
-            <span class="speed-pill-tag">SIM only (4G/5G)</span>
-          </a>
-        </div>
-      </div>
-    </section>
-
-    <section class="w-section deals-provider-hub" aria-labelledby="provider-hub-title">
-      <p class="deals-eyebrow">Provider guides</p>
-      <h2 class="deals-speed-hub-title" id="provider-hub-title">Compare plans by provider</h2>
-      <!-- PRERENDER:PROVIDERLINKS:START --><div class="provider-link-list"><a href="/deals/providers/activ8me/">Activ8me</a><a href="/deals/providers/aldimobile/">ALDImobile</a><a href="/deals/providers/amaysim/">amaysim</a><a href="/deals/providers/arctel/">Arctel</a><a href="/deals/providers/aussie-broadband/">Aussie Broadband</a><a href="/deals/providers/belong/">Belong</a><a href="/deals/providers/boost-mobile/">Boost Mobile</a><a href="/deals/providers/buddy-telco/">Buddy Telco</a><a href="/deals/providers/carbon-comms/">Carbon Comms</a><a href="/deals/providers/dodo/">Dodo</a><a href="/deals/providers/exetel/">Exetel</a><a href="/deals/providers/felix/">Felix</a><a href="/deals/providers/flip/">Flip</a><a href="/deals/providers/future-broadband/">Future Broadband</a><a href="/deals/providers/iinet/">iiNet</a><a href="/deals/providers/kogan-internet/">Kogan Internet</a><a href="/deals/providers/kogan-mobile/">Kogan Mobile</a><a href="/deals/providers/launtel/">Launtel</a><a href="/deals/providers/leaptel/">Leaptel</a><a href="/deals/providers/lyca-mobile/">Lyca Mobile</a><a href="/deals/providers/mate/">Mate</a><a href="/deals/providers/mint-telecom/">Mint Telecom</a><a href="/deals/providers/moose-mobile/">Moose Mobile</a><a href="/deals/providers/more-telecom/">More Telecom</a><a href="/deals/providers/neptune-internet/">Neptune Internet</a><a href="/deals/providers/optus/">Optus</a><a href="/deals/providers/pentanet/">Pentanet</a><a href="/deals/providers/purple-connect/">Purple Connect</a><a href="/deals/providers/skymesh/">SkyMesh</a><a href="/deals/providers/southern-phone/">Southern Phone</a><a href="/deals/providers/spintel/">SpinTel</a><a href="/deals/providers/starlink/">Starlink</a><a href="/deals/providers/superloop/">Superloop</a><a href="/deals/providers/swoop/">Swoop</a><a href="/deals/providers/tangerine/">Tangerine</a><a href="/deals/providers/telstra/">Telstra</a><a href="/deals/providers/tpg/">TPG</a><a href="/deals/providers/vodafone/">Vodafone</a></div><!-- PRERENDER:PROVIDERLINKS:END -->
-      <p class="provider-hub-all"><a href="/deals/providers/">See every provider side by side &rarr;</a></p>
-    </section>
-
-    <section class="w-section deals-guide-section">
-      <div class="deals-guide-header">
-        <h2>Frequently Asked Questions &amp; Consumer Guide</h2>
-        <p>A few details that can change the real cost of an NBN or mobile plan. If coverage is the problem, <a href="/tools/wifi-heatmap/">plan your router and mesh placement with the Wi-Fi heatmap</a>.</p>
-      </div>
-
-      <div class="deals-faq-grid">
-        <details class="deals-faq-item" open>
+    <section class="j-fq">
+      <div class="j-w">
+        <div class="j-gh"><h2>Questions</h2><button type="button" class="j-tx" data-faq-all>Open all</button><a href="/tools/wifi-heatmap/">Coverage problem? Plan your router with the Wi-Fi heatmap</a></div>
+        <div class="deals-faq-grid">
+        <details class="deals-faq-item">
           <summary class="deals-faq-question">
             <span>Which Australian NBN providers offer free CGNAT opt-out?</span>
             <svg class="deals-faq-chevron" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg>
@@ -761,35 +591,23 @@
           </div>
         </details>
       </div>
+      </div>
     </section>
 
     <footer class="w-footer">
-      <div class="w-footer-brand">
-        <span>&copy; 2026 JRS Digital. All rights reserved.</span>
-        <span>Independent Australian plan tracker. Pricing verified from official Critical Information Summaries (CIS).</span>
+      <div class="j-f1">
+        <div>
+          <div class="j-name" role="img" aria-label="JRS Digital"></div>
+          <p><strong>Independent Australian plan tracker.</strong> Pricing verified from official Critical Information Summaries (CIS).</p>
+          <p class="j-fl"><a href="mailto:dev@jrsdigital.net">dev@jrsdigital.net</a><a href="https://ko-fi.com/jrsnet" target="_blank" rel="noopener">Support on Ko-fi</a></p>
+        </div>
+        <nav class="j-fn" aria-label="Footer">
+          <div class="j-n8"><h2>NBN by speed</h2><a href="/deals/nbn-25/">NBN 25</a><a href="/deals/nbn-50/">NBN 50</a><a href="/deals/nbn-100/">NBN 100</a><a href="/deals/nbn-250/">NBN 250</a><a href="/deals/nbn-500/">NBN 500</a><a href="/deals/nbn-750/">NBN 750</a><a href="/deals/nbn-1000/">NBN 1000</a><a href="/deals/nbn-2000/">NBN 2000</a></div>
+          <div><h2>Compare</h2><a href="/deals/mobile-plans/">Mobile SIMs</a><a href="/deals/providers/">Providers</a><a href="/deals/price-changes/">Price changes</a><a href="/how-we-compare/">How we compare</a></div>
+          <div><h2>JRS Digital</h2><a href="/about.html">About</a><a href="/priceminder/privacy.html">Privacy</a><a href="/contact.html">Contact</a><a href="/work.html">Studio work</a></div>
+        </nav>
       </div>
-      <div class="w-footer-social">
-        <a href="mailto:dev@jrsdigital.net" aria-label="Email"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="m4 7 8 6 8-6"/></svg></a>
-        <a href="https://ko-fi.com/jrsnet" target="_blank" rel="noopener" aria-label="Support on Ko-fi"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M18 8h1a4 4 0 0 1 0 8h-1"/><path d="M2 8h16v9a4 4 0 0 1-4 4H6a4 4 0 0 1-4-4V8z"/><line x1="6" y1="1" x2="6" y2="4"/><line x1="10" y1="1" x2="10" y2="4"/><line x1="14" y1="1" x2="14" y2="4"/></svg></a>
-      </div>
-      <div class="w-footer-links">
-        <a href="/deals/nbn-25/">NBN 25</a>
-        <a href="/deals/nbn-50/">NBN 50</a>
-        <a href="/deals/nbn-100/">NBN 100</a>
-        <a href="/deals/nbn-250/">NBN 250</a>
-        <a href="/deals/nbn-500/">NBN 500</a>
-        <a href="/deals/nbn-750/">NBN 750</a>
-        <a href="/deals/nbn-1000/">NBN 1000</a>
-        <a href="/deals/nbn-2000/">NBN 2000</a>
-        <a href="/deals/mobile-plans/">Mobile SIMs</a>
-        <a href="/deals/providers/">Providers</a>
-        <a href="/how-we-compare/">How we compare</a>
-        <a href="/about.html">About</a>
-        <a href="/priceminder/privacy.html">Privacy</a>
-        <a href="/contact.html">Contact</a>
-        <a href="/work.html">Studio work</a>
-        <a href="https://ko-fi.com/jrsnet" target="_blank" rel="noopener">Support on Ko-fi</a>
-      </div>
+      <div class="j-f2"><p>&copy; 2026 JRS Digital. All rights reserved.</p><p>JRS Digital doesn't sell sponsored placements or run invasive ads. Some links pay us a referral fee. It never changes the order. This is general information, not financial advice: check the provider's Critical Information Summary before you sign up.</p></div>
     </footer>
 
     </main>
@@ -1758,7 +1576,8 @@
 
   var deals = [];
   var activeTab = 'nbn';
-  var activeTier = null; // null means "All"
+  var DEFAULT_TIER = 'NBN 100'; // what a visit with no link state opens on
+  var activeTier = DEFAULT_TIER; // null means "All"
   var activeUpload = null; // null means "All" -- upload-speed sub-filter within activeTier
   var activeNetwork = null; // 'telstra' | 'optus' | 'vodafone' | null
   var activeExpiry = null; // 'long' | 'monthly' | null
@@ -1995,11 +1814,13 @@
     try {
       if (!window.location.search) return;
       var params = new URLSearchParams(window.location.search);
+      // Links made before the default existed carry no speed and mean "All".
+      if (['service', 'tab', 'speed', 'speeds', 'tier', 'providers', 'provider', 'sort', 'upload', 'cgnat', 'staticip', 'static', 'publicip', 'nonotice', 'notice', 'bundle', 'bundles', 'network', 'net', 'expiry', 'cycle', 'bundle_type'].some(function (k) { return params.has(k); })) activeTier = null;
       var tab = params.get('service') || params.get('tab');
       if (tab === 'mobile' || tab === 'nbn' || tab === 'satellite' || tab === 'opticomm' || tab === 'bundle') activeTab = tab;
 
       var speed = params.get('speed') || params.get('speeds') || params.get('tier');
-      if (speed) {
+      if (speed && !/^all$/i.test(speed)) {
         speed = decodeURIComponent(speed).trim();
         if (activeTab === 'nbn' && !/^nbn/i.test(speed) && /^\d+$/.test(speed)) {
           activeTier = 'NBN ' + speed;
@@ -2100,6 +1921,10 @@
         params.set('expiry', activeExpiry);
       }
 
+      if (activeTab === 'nbn') {
+        if (activeTier === DEFAULT_TIER && params.toString() === 'speed=100') params.delete('speed');
+        if (!activeTier && !params.toString()) params.set('speed', 'all');
+      }
       var qs = params.toString();
       var newUrl = window.location.pathname + (qs ? '?' + qs : '');
       if (window.location.search !== (qs ? '?' + qs : '')) {
@@ -2745,20 +2570,10 @@
     }
   }
 
-  // Every deal's url/direct_url point at the provider's own domain (never an
-  // affiliate/aggregator domain), so that domain's favicon doubles as a
-  // lightweight provider logo without us having to source or host artwork
-  // for 30+ providers. Resolved via Google's favicon service rather than
-  // fetching each provider's /favicon.ico directly -- many providers (TPG,
-  // iiNet, Telstra, Dodo, amaysim...) don't serve one at that path.
+  // Logos live in /assets/logos as <provider-slug>.webp. A provider without one
+  // gets the neutral tile through the image's onerror.
   function providerLogoUrl(deal) {
-    var raw = deal.url || offerField(deal, 'directUrl', 'direct_url');
-    try {
-      var host = new URL(raw).hostname;
-      return 'https://www.google.com/s2/favicons?sz=64&domain=' + host;
-    } catch (e) {
-      return '';
-    }
+    return '/assets/logos/' + String(deal.provider || '').toLowerCase().replace(/[^a-z0-9]+/g, '-').replace(/^-|-$/g, '') + '.webp';
   }
 
   function applyTableView(nextView) {
@@ -2850,7 +2665,7 @@
             '<div class="deal-group deal-group-plan">' +
               '<div class="deal-cell deal-cell-provider">' +
                 '<div class="deal-provider-head">' +
-                  '<img class="deal-provider-logo" src="' + escAttr(providerLogoUrl(d)) + '" alt="" width="20" height="20" loading="lazy" onerror="this.remove()">' +
+                  '<img class="deal-provider-logo" src="' + escAttr(providerLogoUrl(d)) + '" alt="" width="20" height="20" loading="lazy" onerror="this.onerror=null;this.src=\'/assets/logos/_.webp\'">' +
                   '<span class="deal-provider-name">' + esc(d.provider) + '</span>' +
                 '</div>' +
                 '<span class="deal-plan-tier">' + esc(d.title) + '</span>' +
@@ -2956,6 +2771,7 @@
 
       gridBody.innerHTML = bHtml;
       moreBtn.hidden = filtered.length <= visibleCount;
+      updateMoreNote(filtered);
       return;
     }
 
@@ -3331,7 +3147,7 @@
             '<div class="deal-cell deal-cell-provider">' +
               '<div class="deal-provider-head">' +
                 '<div class="deal-provider-identity">' +
-                  '<img class="deal-provider-logo" src="' + escAttr(providerLogoUrl(d)) + '" alt="" width="20" height="20" loading="lazy" onerror="this.remove()">' +
+                  '<img class="deal-provider-logo" src="' + escAttr(providerLogoUrl(d)) + '" alt="" width="20" height="20" loading="lazy" onerror="this.onerror=null;this.src=\'/assets/logos/_.webp\'">' +
                   '<span class="deal-provider-name">' + esc(d.provider) + '</span>' +
                 '</div>' +
                 tierChipHtml +
@@ -3433,6 +3249,7 @@
 
     gridBody.innerHTML = html;
     moreBtn.hidden = filtered.length <= visibleCount;
+    updateMoreNote(filtered);
   }
 
   function updateTableHeader() {
@@ -3453,7 +3270,158 @@
     }
   }
 
+  // --- The answer at the top: "I pay $X a month for NBN Y" ---
+  // Uses the same first-year maths, deals and filters as the table below it.
+  var answerPick = 'cheap';
+  var answerTier = DEFAULT_TIER; // follows the table while the NBN tab is open
+  var answerPlan = {};
+  var TAG_SPOTS = [['10.74%', '80.96%', 4], ['31.18%', '76.67%', -3.5], ['49.63%', '79.38%', 2.5], ['70%', '75.58%', -4.5], ['88.23%', '78.3%', 3]];
+
+  function priceHtml(n) {
+    var p = n.toFixed(2).split('.');
+    return '<i>$</i>' + p[0].replace(/\B(?=(\d{3})+(?!\d))/g, ',') + '<i><s>.</s>' + p[1] + '</i>';
+  }
+
+  function planName(d) {
+    return (d.title || d.tier || '').replace(/NBN\s+NBN/gi, 'NBN').trim();
+  }
+
+  function risesTo(d) {
+    var a = parsePrice(d.promoPrice), b = parsePrice(d.regularPrice);
+    return b > a + 0.004 ? b : 0;
+  }
+
+  function byFirstYear(a, b) { return totalFirstYear(a) - totalFirstYear(b); }
+
+  function renderAnswer() {
+    var box = document.querySelector('[data-answer]');
+    var rack = document.querySelector('[data-rack]');
+    if (!box || !rack || !deals.length) return;
+    if (activeTab === 'nbn') answerTier = activeTier;
+    var tierSelect = document.querySelector('[data-answer-tier]');
+    if (tierSelect) tierSelect.value = answerTier || '';
+
+    var nbn = deals.filter(function (d) { return d.serviceType === 'nbn'; }).sort(byFirstYear);
+    var here = nbn.filter(function (d) { return !answerTier || baseBucketKey(d.tier) === answerTier; });
+    var yearNow = (myMonthlyPrice || 0) * 12;
+    var best = {
+      cheap: here[0],
+      flat: here.filter(function (d) { return !risesTo(d); })[0],
+      quick: yearNow ? nbn.filter(function (d) { return totalFirstYear(d) <= yearNow && d.typicalEveningSpeed; }).sort(function (a, b) { return b.typicalEveningSpeed - a.typicalEveningSpeed || byFirstYear(a, b); })[0] : null,
+      pub: here.filter(function (d) { var m = PROVIDER_METADATA[d.provider]; return m && (m.cgnat === 'none' || m.cgnat === 'free_optout'); })[0]
+    };
+    answerPlan = best;
+
+    var seen = {};
+    rack.innerHTML = here.filter(function (d) { return seen[d.provider] ? false : (seen[d.provider] = true); }).slice(0, 5).map(function (d, i) {
+      var spot = TAG_SPOTS[i];
+      return '<button type="button" class="j-tk" style="left:' + spot[0] + ';top:' + spot[1] + ';transform:translate(-50%,-50%) rotate(' + spot[2] + 'deg)" data-plan-key="' + deals.indexOf(d) + '" aria-label="' + escAttr(d.provider + ', $' + totalFirstYear(d).toFixed(2) + ' for the first year. Open details') + '">' +
+        '<img src="' + escAttr(providerLogoUrl(d)) + '" alt="" width="28" height="28" onerror="this.onerror=null;this.src=\'/assets/logos/_.webp\'"><span class="j-pr">' + priceHtml(totalFirstYear(d)) + '</span><span>first year</span></button>';
+    }).join('');
+
+    if (!here.length) { box.innerHTML = ''; return; }
+    var pick = best[answerPick] ? answerPick : 'cheap';
+    var d = best[pick];
+    var fy = totalFirstYear(d), gap = Math.abs(fy - yearNow), stay = yearNow && fy > yearNow;
+    var scope = answerTier ? answerTier + ' plan' : 'NBN plan';
+    var why = { cheap: 'Cheapest ' + scope, flat: 'Cheapest with no price rise listed', quick: 'Fastest for what you pay now', pub: 'Cheapest without CGNAT' }[pick];
+    var up = risesTo(d), end = '';
+    if (up && d.promoMonths) { var t = new Date(); t.setDate(1); t.setMonth(t.getMonth() + parseInt(d.promoMonths, 10)); end = '<span class="j-leaf"><b>' + MONTH_NAMES[t.getMonth()].slice(0, 3) + '</b><span>’' + String(t.getFullYear()).slice(2) + '</span></span>'; }
+    var button = function (key, icon, label) {
+      return '<button type="button" data-pick="' + key + '" aria-pressed="' + (pick === key) + '"' + (best[key] ? '' : ' disabled') + (key === 'quick' && !yearNow ? ' title="Enter what you pay now first"' : '') + '>' + icon + label + '</button>';
+    };
+    var icon = function (path) { return '<svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">' + path + '</svg>'; };
+
+    box.innerHTML = '<div class="am"><div class="big"><p class="lab">' + (stay ? 'Stay put' : yearNow ? 'You’d save' : 'You’d pay') + '</p>' +
+        '<p class="j-pr">' + priceHtml(yearNow ? gap : fy) + '</p><p>' + (stay ? 'more a year if you switched' : yearNow ? 'in the first year' : 'in the first year, price rises included') + '</p>' +
+        '<p class="fee">Some links pay us a referral fee. It never changes the order.</p></div>' +
+      '<div class="who"><p class="lab">' + esc(why) + '</p><div class="nl"><img src="' + escAttr(providerLogoUrl(d)) + '" alt="" width="44" height="44" onerror="this.onerror=null;this.src=\'/assets/logos/_.webp\'"><h2>' + esc(d.provider) + '</h2><p>' + esc(planName(d)) + '</p></div>' +
+        '<div class="pth"><div><span class="j-pr">' + priceHtml(parsePrice(d.promoPrice)) + '</span><span>a month</span></div>' +
+          (up ? '<div class="up">' + end + '<span><span class="j-pr">' + priceHtml(up) + '</span><span>' + (end ? 'a month' : 'after the intro') + '</span></span></div>' : '<div class="no">No rise<br>listed</div>') + '</div>' +
+        '<p class="ab"><a class="j-go" href="' + escAttr(d.url || '') + '" target="_blank" rel="nofollow noopener" data-outbound="deal" data-provider="' + escAttr(d.provider) + '" data-plan="' + escAttr(d.title || d.tier || '') + '" data-tier="' + escAttr(d.tier || '') + '" data-regular="' + parsePrice(d.regularPrice).toFixed(2) + '" data-promo="' + parsePrice(d.promoPrice).toFixed(2) + '" data-channel="' + escAttr(offerChannel(d)) + '" data-type="nbn" data-placement="answer" aria-label="' + escAttr('View deal: ' + d.provider + ' ' + planName(d)) + '">' + (offerChannel(d) === 'direct' ? 'View deal' : 'Get this price') + '</a><button type="button" class="j-tx" data-plan-key="' + deals.indexOf(d) + '">Details</button></p></div></div>' +
+      '<div class="pk" role="group" aria-label="Pick by">' +
+        button('cheap', icon('<path d="M3 4v7l9.500 9.500 7.500-7.500L10.500 3.500H3.500z"/><circle cx="7.500" cy="8" r="1"/>'), 'Cheapest') +
+        button('flat', icon('<path d="M4 9h12M4 15h16M17 12l3 3-3 3"/>'), 'No price rise') +
+        button('quick', icon('<path d="M4 18a9 9 0 1 1 16 0M12 15l4-5"/>'), 'Fastest') +
+        button('pub', icon('<path d="M12 21s7-6.500 7-12a7 7 0 0 0-14 0c0 5.500 7 12 7 12z"/><circle cx="12" cy="9" r="2.500"/>'), 'No CGNAT') + '</div>';
+
+    var kofi = document.querySelector('[data-kofi]');
+    if (kofi && yearNow && !stay) kofi.textContent = 'You could save $' + gap.toFixed(2) + ' this year. Shout us a coffee?';
+  }
+
+  // Shows one plan in the details panel, bringing it into the table if needed.
+  function openPlan(d, from) {
+    if (activeTab !== 'nbn') { var nbnTab = document.querySelector('[data-tab="nbn"]'); if (nbnTab) nbnTab.click(); }
+    var bucket = baseBucketKey(d.tier);
+    if (activeTier && activeTier !== bucket) activeTier = bucket;
+    selectedProviders = []; highUploadOnly = cgnatOnly = noNoticeOnly = bundleOnly = false; activeUpload = null;
+    var list = deals.filter(function (x) { return x.serviceType === 'nbn' && (!activeTier || baseBucketKey(x.tier) === activeTier); }).sort(byFirstYear);
+    if (activeSort !== 'totalfirstyear') { activeSort = 'totalfirstyear'; if (sortSelect) sortSelect.value = activeSort; }
+    var at = list.indexOf(d);
+    while (visibleCount <= at) visibleCount += VISIBLE_STEP;
+    syncUrlState();
+    fullRender();
+    setTimeout(function () { var row = gridBody.children[at]; if (row && window.JRS) window.JRS.openRow(row, from && from.isConnected ? from : document.querySelector('[data-answer] .j-tx')); }, 0);
+  }
+
+  function setupAnswer() {
+    document.addEventListener('click', function (e) {
+      var p = e.target.closest('[data-pick]');
+      if (p) { answerPick = p.getAttribute('data-pick'); renderAnswer(); var again = document.querySelector('[data-pick="' + answerPick + '"]'); if (again) again.focus({ preventScroll: true }); return; }
+      var k = e.target.closest('[data-plan-key]');
+      if (k && deals.length) { var d = deals[+k.getAttribute('data-plan-key')]; if (d) openPlan(d, k); }
+    });
+    var tierSelect = document.querySelector('[data-answer-tier]');
+    if (tierSelect) tierSelect.addEventListener('change', function () { showTier(tierSelect.value || null); });
+  }
+
+  function showTier(tier) {
+    if (activeTab !== 'nbn') { var nbnTab = document.querySelector('[data-tab="nbn"]'); if (nbnTab) nbnTab.click(); }
+    activeTier = tier;
+    activeUpload = null;
+    resetVisible();
+    syncUrlState();
+    fullRender();
+  }
+
+  function updateMoreNote(list) {
+    var note = document.querySelector('[data-more-note]');
+    if (!note) return;
+    var left = list.length - visibleCount;
+    note.textContent = left > 0 ? 'Showing ' + visibleCount + ' of ' + list.length : '';
+  }
+
+  // --- "Count your TVs": one lit strand per 4K stream at 15 Mbps ---
+  var SPEED_NAMES = { 25: 'Basic', 50: 'Standard', 100: 'Fast', 250: 'Superfast', 500: 'Home Fast', 750: 'Home Superfast', 1000: 'Gigabit', 2000: 'Multi-gig' };
+  function setupSpeedPick() {
+    var root = document.querySelector('[data-speed-pick]');
+    if (!root) return;
+    var q = function (s) { return root.querySelector(s); }, now = 100;
+    function draw() {
+      var n = Math.floor(now / 15), sec = 400000 / now, m = Math.floor(sec / 60);
+      root.querySelectorAll('[data-st]').forEach(function (b) { b.setAttribute('aria-pressed', String(+b.getAttribute('data-st') === now)); });
+      root.querySelectorAll('.j-fibs i').forEach(function (i) { i.classList.toggle('on', +i.getAttribute('data-n') === n); });
+      q('[data-st-n]').textContent = n;
+      q('[data-st-t]').textContent = n === 1 ? '4K TV at once' : '4K TVs at once';
+      q('[data-st-g]').textContent = sec >= 3600 ? Math.floor(sec / 3600) + ' h ' + Math.round(sec % 3600 / 60) + ' min' : m + ' min' + (Math.round(sec % 60) ? ' ' + Math.round(sec % 60) + ' s' : '');
+      q('[data-st-l]').textContent = SPEED_NAMES[now] + ' (' + now + ' Mbps)';
+      var at = deals.filter(function (d) { return d.serviceType === 'nbn' && baseBucketKey(d.tier) === 'NBN ' + now; });
+      q('[data-st-p]').textContent = at.length ? at.length + (at.length === 1 ? ' plan' : ' plans') + ' from $' + Math.min.apply(null, at.map(totalFirstYear)).toFixed(2) + ' a year' : '';
+      q('[data-st-go]').textContent = 'See NBN ' + now + ' plans';
+      q('[data-st-go]').href = '/deals/?speed=' + now + '#plans';
+      q('[data-st-u]').textContent = 'NBN ' + now + ' guide';
+      q('[data-st-u]').href = '/deals/nbn-' + now + '/';
+    }
+    root.addEventListener('click', function (e) {
+      var b = e.target.closest('[data-st]');
+      if (b) { now = +b.getAttribute('data-st'); draw(); return; }
+      if (e.target.closest('[data-st-go]')) { e.preventDefault(); showTier('NBN ' + now); document.getElementById('plans').scrollIntoView(); }
+    });
+    window.addEventListener('jrs:deals', draw);
+  }
+
   function fullRender() {
+    renderAnswer();
     updateTableHeader();
     renderProviderDropdown();
     renderTierTabs();
@@ -3504,11 +3472,6 @@
     var moat = document.querySelector('[data-hero-moat]');
     if (!moat) return;
 
-    // Clear legacy global dismissal so desktop is never erroneously hidden
-    try {
-      localStorage.removeItem('jrs_hero_moat_dismissed');
-    } catch (e) {}
-
     var candidate = null;
     for (var i = 0; i < deals.length; i++) {
       var cd = deals[i];
@@ -3530,51 +3493,16 @@
     var thisPrice = parsePrice(candidate.promoPrice);
     var diff = (directPrice - thisPrice) * candidate.promoMonths;
     var routeLabel = offerField(candidate, 'dealChannelLabel', 'deal_channel_label') || 'Partner offer';
-    var firstYear = totalFirstYear(candidate);
 
     var today = new Date();
     var todayStr = today.getFullYear() + '-' + String(today.getMonth() + 1).padStart(2, '0') + '-' + String(today.getDate()).padStart(2, '0');
     var verifiedText = candidate.postedAt === todayStr ? 'Today' : formatShortDate(candidate.postedAt);
 
-    // Apply mobile-only dismissal class if previously closed on mobile
-    var isMobileDismissed = false;
-    try {
-      isMobileDismissed = localStorage.getItem('jrs_hero_moat_mobile_dismissed') === 'true';
-    } catch (e) {}
-
-    if (isMobileDismissed) {
-      moat.classList.add('is-mobile-dismissed');
-    } else {
-      moat.classList.remove('is-mobile-dismissed');
-    }
-
     moat.innerHTML =
-      '<div class="deals-hero-moat-header">' +
-        '<span class="deals-hero-moat-icon" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="11" cy="11" r="7"/><path d="m21 21-4.3-4.3"/></svg></span>' +
-        '<div class="deals-hero-moat-header-text">' +
-          '<p class="deals-hero-moat-kicker">We check more than the provider price.<br><span class="deals-hero-moat-example-title">Example: ' + esc(candidate.provider) + ' ' + esc(candidate.tier || candidate.title || '') + '</span></p>' +
-        '</div>' +
-        '<button type="button" class="deals-hero-moat-close" data-hero-moat-close aria-label="Dismiss floating card">' +
-          '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M18 6 6 18M6 6l12 12"/></svg>' +
-        '</button>' +
-      '</div>' +
-      '<dl class="deals-hero-moat-routes">' +
-        '<div><dt>Provider direct</dt><dd>$' + directPrice.toFixed(2) + '/mo</dd></div>' +
-        '<div class="is-lowest"><dt>' + esc(routeLabel) + '</dt><dd>$' + thisPrice.toFixed(2) + '/mo <span class="deals-hero-moat-flag">lowest found</span></dd></div>' +
-      '</dl>' +
-      '<p class="deals-hero-moat-total">First-year total <strong>$' + firstYear.toFixed(2) + '</strong></p>' +
-      '<p class="deals-hero-moat-verified">$' + diff.toFixed(2) + ' cheaper than provider direct &middot; Last verified ' + esc(verifiedText) + '</p>' +
-      '<p class="deals-hero-moat-tagline">Same plan. Different signup price. We find the lowest verified route.</p>';
-
-    var closeBtn = moat.querySelector('[data-hero-moat-close]');
-    if (closeBtn) {
-      closeBtn.addEventListener('click', function () {
-        moat.classList.add('is-mobile-dismissed');
-        try {
-          localStorage.setItem('jrs_hero_moat_mobile_dismissed', 'true');
-        } catch (e) {}
-      });
-    }
+      '<div class="j-w j-3"><h2>We check more than the provider price.</h2>' +
+      '<div class="j-pair"><div class="p0"><span>Provider direct</span><span class="j-pr">' + priceHtml(directPrice) + '</span></div>' +
+      '<div class="p1"><span>' + esc(routeLabel) + '</span><span class="j-pr">' + priceHtml(thisPrice) + '</span></div></div>' +
+      '<div class="cp"><p>Same plan. <strong>$' + (diff % 1 ? diff.toFixed(2) : diff.toFixed(0)) + ' cheaper.</strong></p><p class="sm">' + esc(candidate.provider) + ' ' + esc(candidate.tier || candidate.title || '') + ', ' + (verifiedText === 'Today' ? 'verified today' : 'last verified ' + esc(verifiedText)) + '</p><p><a href="/how-we-compare/">How we compare</a></p></div></div>';
 
     moat.hidden = false;
   }
@@ -3869,6 +3797,7 @@
       myMonthlyPrice = isFinite(n) && n > 0 ? n : null;
       saveMyMonthlyPrice();
       if (mineClearBtn) mineClearBtn.hidden = !myMonthlyPrice;
+      renderAnswer();
       renderList();
     });
 
@@ -3877,6 +3806,7 @@
         myMonthlyPrice = null;
         saveMyMonthlyPrice();
         syncMineBarUi();
+        renderAnswer();
         renderList();
       });
     }
@@ -4416,6 +4346,8 @@
   setupTableView();
   loadMyMonthlyPrice();
   setupMineBar();
+  setupAnswer();
+  setupSpeedPick();
   readUrlState();
   syncQuickProviderBar();
 
@@ -4435,6 +4367,7 @@
       updateLastUpdated();
       renderHeroMoat();
       fullRender();
+      window.dispatchEvent(new Event('jrs:deals'));
       window.__DEALS_RENDERED__ = true;
     })
     .catch(function () {

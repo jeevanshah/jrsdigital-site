@@ -26,6 +26,7 @@ from prerender import (  # noqa: E402
     build_deal_schema,
     render_mobile_page_grid,
     render_speed_page_grid,
+    logo_path,
     splice,
 )
 
@@ -185,15 +186,16 @@ def page(parts: dict, *, title: str, description: str, path: str, robots: str,
 <title>{esc(title)}</title>
 <meta name="description" content="{esc(description)}">
 <meta name="robots" content="{robots}">
-<meta name="theme-color" content="#FFFFFF">
+<meta name="theme-color" content="#FEDECD">
 <link rel="canonical" href="{url}">
-<link rel="preload" href="/assets/fonts/plus-jakarta-sans-700.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="preload" href="/assets/fonts/plus-jakarta-sans-400.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="/assets/fonts/besley-600.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="/assets/fonts/overpass-400.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="stylesheet" href="/assets/site.css">
 <link rel="stylesheet" href="/assets/site-wide.css">
 <link rel="stylesheet" href="/assets/site-deals.css">
-<link rel="stylesheet" href="/assets/site-providers.css">
+<link rel="stylesheet" href="/assets/jrs.css">
 <script src="/assets/site-nav.js" defer></script>
+<script src="/assets/jrs.js" defer></script>
 <link rel="icon" href="/assets/img/favicon.ico" sizes="32x32">
 <link rel="icon" type="image/png" sizes="32x32" href="/assets/img/favicon-32.png">
 <link rel="apple-touch-icon" href="/assets/img/apple-touch-icon.png">
@@ -425,7 +427,7 @@ def build_provider(parts, provider, deals, policy, network, history, meta, peers
       <section class="deals-speed-hero provider-hero">
         <div class="deals-hero-copy">
           <p class="deals-eyebrow">Provider guide</p>
-          <h1 class="deals-h1"><span class="deals-h1-accent">{esc(provider)}</span> plans compared.</h1>
+          <div class="j-ph1"><img src="{logo_path(provider)}" alt="" width="64" height="64"><h1 class="deals-h1"><span class="deals-h1-accent">{esc(provider)}</span> plans compared.</h1></div>
           <p class="deals-hero-sub">{'. '.join(sub_bits)}.</p>
           {fresh}
         </div>
@@ -452,10 +454,10 @@ def build_index(parts, rows, today):
     for r in sorted(rows, key=lambda r: r["provider"].lower()):
         pol = r["policy"] or {}
         body.append(
-            f'<tr><th scope="row"><a href="/deals/providers/{r["slug"]}/">{esc(r["provider"])}</a></th>'
+            f'<tr><th scope="row"><a href="/deals/providers/{r["slug"]}/"><img src="{logo_path(r["provider"])}" alt="" width="36" height="36" loading="lazy">{esc(r["provider"])}</a></th>'
             f'<td>{r["plans"]}</td>'
-            f'<td>{money(first_year(r["bb"])) if r["bb"] else "&ndash;"}</td>'
-            f'<td>{money(first_year(r["mob"])) if r["mob"] else "&ndash;"}</td>'
+            f'<td class="money">{money(first_year(r["bb"])) if r["bb"] else "&ndash;"}</td>'
+            f'<td class="money">{money(first_year(r["mob"])) if r["mob"] else "&ndash;"}</td>'
             f'<td>{ {"opt_out_free": "Free", "paid_only": "Paid only"}.get(pol.get("cgnat"), "&ndash;") }</td>'
             f'<td>{ {"30_days": "30 days", "none": "None"}.get(pol.get("notice"), "&ndash;") }</td></tr>')
     main = f"""{crumbs}
@@ -469,7 +471,7 @@ def build_index(parts, rows, today):
       </section>
 
       <section class="w-section provider-section">
-        <div class="provider-table-wrap"><table class="provider-table provider-table--index">
+        <div class="provider-table-wrap"><table class="provider-table provider-table--index" data-find="provider">
           <thead><tr><th scope="col">Provider</th><th scope="col">Plans</th><th scope="col">Cheapest broadband, year one</th><th scope="col">Cheapest SIM, year one</th><th scope="col">CGNAT opt-out</th><th scope="col">Notice to cancel</th></tr></thead>
           <tbody>{''.join(body)}</tbody>
         </table></div>
@@ -608,7 +610,7 @@ def change_rows(events: list[dict]) -> str:
             f'<div class="home-change">'
             f'<time datetime="{e["date"]}" class="home-change-date">{date_fmt}</time>'
             f'<div class="home-change-plan">'
-            f'<a href="/deals/providers/{prov_slug}/" class="home-change-provider"><strong>{prov}</strong></a>'
+            f'<a href="/deals/providers/{prov_slug}/" class="home-change-provider"><img src="{logo_path(e["provider"])}" alt="" width="36" height="36" loading="lazy"><strong>{prov}</strong></a>'
             f'<span class="home-change-dot">&middot;</span>'
             f'<span class="home-change-name">{title}</span>'
             f'</div>'
@@ -624,8 +626,8 @@ def build_home(deals, history, meta, rows, today):
     providers = {d["provider"] for d in deals if d.get("provider")}
     checks = [v.get("last_success") for v in meta.values() if v.get("last_success")]
     checked = fmt_date(max(checks)[:10]) if checks else fmt_date(today)
-    stats = (f"{len(deals)} plans &middot; {len(providers)} providers &middot; Prices checked {checked} "
-             f"from each provider's official plan pages")
+    stats = (f"{len(deals)} plans from {len(providers)} providers. Prices checked {checked} "
+             f"from each provider's official plan pages.")
 
     tiers, calc = [], {}
     for label, bucket, href in HOME_TIERS:
@@ -651,7 +653,7 @@ def build_home(deals, history, meta, rows, today):
         f'</div>'
         f'<div class="home-row-plan">'
         f'<div class="home-plan-head">'
-        f'<strong class="home-provider-name">{esc(t["provider"])}</strong>'
+        f'<img src="{logo_path(t["provider"])}" alt="" width="44" height="44" loading="lazy"><strong class="home-provider-name">{esc(t["provider"])}</strong>'
         f'<span class="home-plan-dot">&middot;</span>'
         f'<span class="home-plan-name">{esc(t["plan"])}</span>'
         f'</div>'
@@ -664,6 +666,14 @@ def build_home(deals, history, meta, rows, today):
         f'<div class="home-row-arrow" aria-hidden="true">&rarr;</div>'
         f'</a>' for t in tiers)
 
+    # five tags on the rail: the cheapest first year at the most-ordered speeds
+    spots = (("10.74%", "80.96%", 4), ("31.18%", "76.67%", -3.5), ("49.63%", "79.38%", 2.5), ("70%", "75.58%", -4.5), ("88.23%", "78.3%", 3))
+    tags = [calc[k] for k in ("nbn-25", "nbn-50", "nbn-100", "nbn-500", "nbn-1000") if k in calc]
+    rack = "".join(
+        f'<a class="j-tk" style="left:{x};top:{y};transform:translate(-50%,-50%) rotate({r}deg)" href="{t["href"]}">'
+        f'<b>{esc(t["label"])}</b><span class="j-pr"><i>$</i>{int(t["firstYear"]):,}<i><s>.</s>{round(t["firstYear"] % 1 * 100):02d}</i></span><span>first year</span></a>'
+        for t, (x, y, r) in zip(tags, spots))
+
     default = calc.get("nbn-50") or next(iter(calc.values()))
     options = "".join(f'<option value="{k}"{" selected" if v is default else ""}>{esc(v["label"])}</option>'
                       for k, v in calc.items())
@@ -671,7 +681,7 @@ def build_home(deals, history, meta, rows, today):
     save = (f'<p class="home-save">{money(diff)} less than you&rsquo;d pay this year</p>' if diff > 0.5 else
             f'<p class="home-save is-neutral">You already pay less than the cheapest {esc(default["label"])} plan we track.</p>')
     result = (f'<p class="home-label">Cheapest {esc(default["label"])} plan we track</p>'
-              f'<p class="home-plan"><strong>{esc(default["provider"])}</strong> &middot; {esc(default["plan"])}</p>'
+              f'<p class="home-plan"><strong>{esc(default["provider"])}</strong>, {esc(default["plan"])}</p>'
               f'<p class="home-price-line">{default["priceLine"]}</p>'
               f'<div class="home-figure"><p class="home-first-year">First year <strong>{money(default["firstYear"])}</strong></p>{save}</div>'
               f'<div class="home-calc-links">'
@@ -694,11 +704,24 @@ def build_home(deals, history, meta, rows, today):
     prov_links += f'<a class="home-link-strong" href="/deals/providers/">All {len(rows)} providers &rarr;</a>'
 
     h = HOME_HTML.read_text(encoding="utf-8")
-    for name, val in (("HOMESTATS", stats), ("HOMECALCOPTIONS", options), ("HOMECALCRESULT", result),
+    for name, val in (("HOMESTATS", stats), ("HOMERACK", rack), ("HOMECALCOPTIONS", options), ("HOMECALCRESULT", result),
                       ("HOMETIERS", tier_rows), ("HOMECHANGES", changes), ("HOMEPROVIDERS", prov_links),
                       ("HOMECALCDATA", calc_data)):
         h = splice(h, name, val)
     HOME_HTML.write_text(h, encoding="utf-8")
+
+
+def update_mobile_summary(deals):
+    """Keep the two "best rate" figures on the mobile page tied to the feed."""
+    page_path = REPO_ROOT / "deals" / "mobile-plans" / "index.html"
+    pool = [d for d in deals if d.get("serviceType") == "mobile"]
+    if not page_path.exists() or not pool:
+        return
+    annual = [d for d in pool if int(d.get("billingCycleDays") or 30) >= 360]
+    h = page_path.read_text(encoding="utf-8")
+    h = splice(h, "MOBILEBEST", f"${min(first_year(d) for d in pool) / 12:.2f}/mo")
+    h = splice(h, "MOBILEANNUAL", f"From ${min(first_year(d) for d in annual) / 12:.2f}/mo equivalent" if annual else "Paid once for the year")
+    page_path.write_text(h, encoding="utf-8")
 
 
 def build_changes_page(parts, history, today):
@@ -725,7 +748,7 @@ def build_changes_page(parts, history, today):
         </div>
       </section>
 
-      <section class="w-section provider-section home-rows">
+      <section class="w-section provider-section home-rows" data-find="change">
         {''.join(groups) or '<p>No price changes recorded yet.</p>'}
       </section>
 """
@@ -735,9 +758,7 @@ def build_changes_page(parts, history, today):
         description=f"Every Australian NBN and mobile plan price change we recorded in the last 90 days, "
                     f"including {rises} ongoing price rises. Updated daily.",
         path="/deals/price-changes/", robots="index, follow, max-snippet:-1",
-        main=main, schema=[crumbs_ld]).replace(
-        '<link rel="stylesheet" href="/assets/site-providers.css">',
-        '<link rel="stylesheet" href="/assets/site-providers.css">\n<link rel="stylesheet" href="/assets/site-home.css">'),
+        main=main, schema=[crumbs_ld]),
         encoding="utf-8")
 
 
@@ -860,6 +881,7 @@ def main():
     build_home(deals, history, meta, rows, today)
     build_changes_page(parts, history, today)
     build_hwc(deals, meta, today)
+    update_mobile_summary(deals)
     update_tier_best(deals)
     update_page_meta(deals, today)
     update_sitemap(indexable, today)

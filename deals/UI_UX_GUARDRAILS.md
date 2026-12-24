@@ -19,6 +19,8 @@ This document governs *visual and interaction design*. It does not replace or du
 
 ## Approved exceptions
 
+- **Whole-site redesign, December 2026 (approved by Jeevan).** The Ethernet cable rack with price tags, torn-paper edge, tear-off calendar, coffee photo, lit fibre and copper "g" are approved. Styles live in `assets/jrs.css` (loaded last on every page, tokens `--j-*`), behaviour in `assets/jrs.js`, pictures in `assets/jrs/`, provider logos in `assets/logos/<slug>.webp`. Headings use Besley, everything else Overpass, both self-hosted. `/deals/` opens on NBN 100; `?speed=all` shows every speed. Where this conflicts with a rule below, the redesign wins.
+
 A hard constraint can still be overridden by an explicit, informed product-owner decision — that's a deliberate call, not drift. Current standing exceptions:
 
 - **Page background illustration.** §1/§5 otherwise rule out decorative background art. The product owner explicitly requested a very-low-detail network-line background image (`assets/img/deals-bg-pattern-wide.webp` / `-tall.webp`) after being shown the tradeoff. It's scoped to sit behind the top of the page only (`background-size: contain`, no tiling, no fixed attachment) so it never competes with the comparison table's legibility. Don't remove this citing §1/§5 without checking with the user first — it's intentional, not an oversight.
