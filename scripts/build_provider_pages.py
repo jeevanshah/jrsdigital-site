@@ -142,7 +142,7 @@ def first_year(d: dict) -> float:
     if 360 <= days <= 370:
         return promo if promo > 0 else regular
     if 170 <= days <= 190:
-        return (promo if promo > 0 else regular) * 2
+        return (promo if promo > 0 else regular) + reg  # intro price on the first pack only
     if days == 28:
         n = min(months, 13)
         return promo * n + reg * (13 - n) if has_promo else reg * 13

@@ -570,7 +570,7 @@ def render_mobile_page_grid(mobile_deals: list[dict]) -> str:
             six_month = annual_cost / 2
         elif 170 <= days <= 190:
             cycle_label = "6 months"
-            annual_cost = (promo if promo > 0 else regular) * 2
+            annual_cost = (promo if promo > 0 else regular) + effective_reg
             reg_annual = effective_reg * 2
             six_month = promo if promo > 0 else regular
         elif days == 28:
@@ -633,6 +633,7 @@ def render_mobile_page_grid(mobile_deals: list[dict]) -> str:
         'Moose Mobile': {'network': 'Optus Network', 'code': 'optus'},
         'Dodo': {'network': 'Optus Network', 'code': 'optus'},
         'Aussie Broadband': {'network': 'Optus Network', 'code': 'optus'},
+        'E.Tel': {'network': 'Optus Network', 'code': 'optus'},
         'TPG': {'network': 'Vodafone Network', 'code': 'vodafone'},
         'Felix': {'network': 'Vodafone Network', 'code': 'vodafone'},
         'Kogan Mobile': {'network': 'Vodafone Network', 'code': 'vodafone'},
@@ -667,7 +668,7 @@ def render_mobile_page_grid(mobile_deals: list[dict]) -> str:
         if c['days'] == 28:
             offer_facts.append('<button type="button" class="deal-offer-fact-text deal-offer-fact-text--warn" title="28-day recharge cycle renews 13 times per year">28-day cycle (13x/yr)</button>')
         elif c['days'] >= 360:
-            offer_facts.append('<span class="deal-offer-fact-text" style="color:#059669;font-weight:600;">365-day upfront pack</span>')
+            offer_facts.append(f'<span class="deal-offer-fact-text" style="color:#059669;font-weight:600;">{c["days"]}-day upfront pack</span>')
 
         if c['has_promo'] and c['annual_savings'] > 0:
             offer_facts.append(f'<span class="deal-offer-fact-text">Save ${c["annual_savings"]:.0f} intro</span>')
@@ -682,7 +683,7 @@ def render_mobile_page_grid(mobile_deals: list[dict]) -> str:
 
         promo_display_price = c['promo'] if c['has_promo'] else c['regular']
         if c['days'] >= 360:
-            promo_caption = 'for 365 days'
+            promo_caption = f"for {c['days']} days"
             cycle_suffix = 'yr'
             ongoing_caption = f"${c['monthly_equiv']:.2f}/mo equiv"
             ongoing_display = c['monthly_equiv']
@@ -747,7 +748,7 @@ def render_mobile_page_grid(mobile_deals: list[dict]) -> str:
             f'</div>'
             f'<div class="deal-cell deal-cell-after" data-label="Ongoing / Mo">'
             f'<span class="deal-cell-body">'
-            f'<span class="deal-price-navy">${ongoing_display:.2f}<small>/mo</small></span>'
+            f'<span class="deal-price-navy">${ongoing_display:.2f}<small>{"/28 days" if c["days"] == 28 else "/mo"}</small></span>'
             f'<span class="deal-cell-caption">{esc(ongoing_caption)}</span>'
             f'</span>'
             f'</div>'

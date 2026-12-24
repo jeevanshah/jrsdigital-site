@@ -18,6 +18,7 @@
     'Moose Mobile': { network: 'Optus Network', popCoverage: '98.5%', code: 'optus', logoHost: 'moosemobile.com.au' },
     'Dodo': { network: 'Optus Network', popCoverage: '98.5%', code: 'optus', logoHost: 'www.dodo.com' },
     'Aussie Broadband': { network: 'Optus Network', popCoverage: '98.5%', code: 'optus', logoHost: 'www.aussiebroadband.com.au' },
+    'E.Tel': { network: 'Optus Network', popCoverage: '98.5%', code: 'optus', logoHost: 'etel.com.au' },
     'TPG': { network: 'Vodafone Network', popCoverage: '96.0%', code: 'vodafone', logoHost: 'www.tpg.com.au' },
     'Felix': { network: 'Vodafone Network', popCoverage: '96.0%', code: 'vodafone', logoHost: 'www.felixmobile.com.au' },
     'Kogan Mobile': { network: 'Vodafone Network', popCoverage: '96.0%', code: 'vodafone', logoHost: 'www.koganmobile.com.au' },
@@ -60,9 +61,9 @@
       regularAnnualCost = effectiveReg;
       sixMonthCost = annualCost / 2;
     } else if (days >= 170 && days <= 190) {
-      // Semi-annual: 2 recharges per year
+      // Semi-annual: 2 recharges per year, intro price on the first one only
       cycleLabel = '6 months';
-      annualCost = (promo > 0 ? promo : regular) * 2;
+      annualCost = (promo > 0 ? promo : regular) + effectiveReg;
       regularAnnualCost = effectiveReg * 2;
       sixMonthCost = promo > 0 ? promo : regular;
     } else if (days === 28) {
@@ -307,7 +308,7 @@
       if (c.days === 28) {
         offerFacts.push('<button type="button" class="deal-offer-fact-text deal-offer-fact-text--warn" title="28-day recharge cycle renews 13 times per year">28-day cycle (13x/yr)</button>');
       } else if (c.days >= 360) {
-        offerFacts.push('<span class="deal-offer-fact-text" style="color:#059669;font-weight:600;">365-day upfront pack</span>');
+        offerFacts.push('<span class="deal-offer-fact-text" style="color:#059669;font-weight:600;">' + c.days + '-day upfront pack</span>');
       }
 
       if (c.hasPromo && c.annualSavings > 0) {
@@ -319,7 +320,7 @@
       var promoDisplayPrice = c.hasPromo ? c.promo : c.regular;
       var promoCaption = '';
       if (c.days >= 360) {
-        promoCaption = 'for 365 days';
+        promoCaption = 'for ' + c.days + ' days';
       } else if (c.hasPromo) {
         promoCaption = 'for ' + c.promoMonths + ' mos';
       } else {
@@ -374,7 +375,7 @@
                 '</div>' +
                 '<div class="deal-cell deal-cell-after" data-label="Ongoing / Mo">' +
                   '<span class="deal-cell-body">' +
-                    '<span class="deal-price-navy">$' + (c.days >= 360 ? c.monthlyEquiv.toFixed(2) : ongoingDisplayPrice.toFixed(2)) + '<small>/mo</small></span>' +
+                    '<span class="deal-price-navy">$' + (c.days >= 360 ? c.monthlyEquiv.toFixed(2) : ongoingDisplayPrice.toFixed(2)) + '<small>' + (c.days === 28 ? '/28 days' : '/mo') + '</small></span>' +
                     '<span class="deal-cell-caption">' + esc(ongoingCaption) + '</span>' +
                     vsMineHtml(c.monthlyEquiv) +
                   '</span>' +
