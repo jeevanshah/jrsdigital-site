@@ -152,6 +152,11 @@ def first_year(d: dict) -> float:
     return promo * n + reg * (12 - n) if has_promo else reg * 12
 
 
+def mini_logo(provider: str) -> str:
+    """Small brand icon for the provider link lists. The name beside it is the label."""
+    return f'<img class="j-lg" src="{logo_path(provider)}" alt="" width="24" height="24" loading="lazy">'
+
+
 def per_cycle(d: dict) -> str:
     return billing_cycle_label(d.get("billingCycleDays")).replace("month", "mo")
 
@@ -450,7 +455,7 @@ def build_provider(parts, provider, deals, policy, network, history, meta, peers
     links = [f'<a class="deals-speed-pill" href="/deals/{SPEED_PAGES[t]}/"><span>{t} plans</span></a>' for t in tiers]
     if mob:
         links.append('<a class="deals-speed-pill" href="/deals/mobile-plans/"><span>All mobile plans</span></a>')
-    links += [f'<a class="deals-speed-pill" href="/deals/providers/{slugify(p)}/"><span>{esc(p)}</span></a>'
+    links += [f'<a class="deals-speed-pill" href="/deals/providers/{slugify(p)}/">{mini_logo(p)}<span>{esc(p)}</span></a>'
               for p in peers]
     if ip:
         links.append('<a class="deals-speed-pill" href="/deals/no-cgnat/"><span>NBN without CGNAT</span></a>')
@@ -532,7 +537,7 @@ def build_index(parts, rows, today):
 
 
 def update_hub(rows):
-    links = "".join(f'<a href="/deals/providers/{r["slug"]}/">{esc(r["provider"])}</a>'
+    links = "".join(f'<a href="/deals/providers/{r["slug"]}/">{mini_logo(r["provider"])}{esc(r["provider"])}</a>'
                     for r in sorted(rows, key=lambda r: r["provider"].lower()))
     h = HUB_HTML.read_text(encoding="utf-8")
     h = splice(h, "PROVIDERLINKS", f'<div class="provider-link-list">{links}</div>')
@@ -772,7 +777,7 @@ def build_home(deals, history, meta, rows, today):
     changes = change_rows(recent[:8])
 
     featured = sorted(rows, key=lambda r: -r["plans"])[:12]
-    prov_links = "".join(f'<a href="/deals/providers/{r["slug"]}/">{esc(r["provider"])}</a>'
+    prov_links = "".join(f'<a href="/deals/providers/{r["slug"]}/">{mini_logo(r["provider"])}{esc(r["provider"])}</a>'
                          for r in sorted(featured, key=lambda r: r["provider"].lower()))
     prov_links += f'<a class="home-link-strong" href="/deals/providers/">All {len(rows)} providers &rarr;</a>'
 
@@ -1140,7 +1145,7 @@ def update_tier_providers(deals):
         names = sorted({d["provider"] for d in nbn_pool(deals, tier)}, key=str.lower)
         if not path.exists() or not names:
             continue
-        links = "".join(f'<a href="/deals/providers/{slugify(p)}/">{esc(p)}</a>' for p in names)
+        links = "".join(f'<a href="/deals/providers/{slugify(p)}/">{mini_logo(p)}{esc(p)}</a>' for p in names)
         block = (f'<section class="w-section provider-section"><h2 class="w-h2">Providers with {tier} plans</h2>'
                  f'<div class="provider-link-list">{links}</div></section>')
         raw = path.read_bytes().decode("utf-8")
