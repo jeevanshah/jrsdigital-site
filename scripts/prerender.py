@@ -108,6 +108,19 @@ def splice(html: str, name: str, replacement: str) -> str:
 
 
 
+def drop_mislabelled(deals):
+    """The feed has filed satellite plans as fixed NBN before (Activ8me, Dec 2026).
+    Same provider, plan name and price as a satellite plan: drop it. The same
+    check runs in deals/index.html and assets/speed-tier.js."""
+    sats = [d for d in deals if d.get("serviceType") == "satellite"]
+
+    def copy_of_satellite(d):
+        return d.get("serviceType") == "nbn" and any(
+            s.get("provider") == d.get("provider") and s.get("regularPrice") == d.get("regularPrice")
+            and str(s.get("title") or "").split(" (")[0] in str(d.get("title") or "") for s in sats)
+    return [d for d in deals if not copy_of_satellite(d)]
+
+
 def load_render_data(filename, url, data_dir=None, required=False):
     """Pin one feed snapshot; published data takes priority over local caches."""
     if data_dir is None:
@@ -342,13 +355,13 @@ def render_speed_page_grid(tier_deals: list[dict], target_tier: str) -> str:
         'Tangerine': {'cgnat': 'opt_out_free', 'notice': 'none'},
         'More Telecom': {'cgnat': 'opt_out_free', 'notice': 'none'},
         'Neptune Internet': {'cgnat': 'opt_out_free', 'notice': 'none'},
-        'Telstra': {'cgnat': 'paid_only', 'notice': 'none'},
-        'Optus': {'cgnat': 'paid_only', 'notice': '30_days'},
-        'TPG': {'cgnat': 'paid_only', 'notice': '30_days'},
-        'iiNet': {'cgnat': 'paid_only', 'notice': '30_days'},
-        'Dodo': {'cgnat': 'paid_only', 'notice': '30_days'},
+        'Telstra': {'cgnat': 'none', 'notice': 'none'},
+        'Optus': {'cgnat': 'none', 'notice': '30_days'},
+        'TPG': {'cgnat': 'none', 'notice': '30_days'},
+        'iiNet': {'cgnat': 'none', 'notice': '30_days'},
+        'Dodo': {'cgnat': 'opt_out_free', 'notice': '30_days'},
         'SpinTel': {'cgnat': 'paid_only', 'notice': '30_days'},
-        'Exetel': {'cgnat': 'paid_only', 'notice': '30_days'},
+        'Exetel': {'cgnat': 'opt_out_free', 'notice': '30_days'},
         'Swoop': {'cgnat': 'opt_out_free', 'notice': '30_days'},
         'Flip': {'cgnat': 'paid_only', 'notice': 'none'},
     }
@@ -397,7 +410,9 @@ def render_speed_page_grid(tier_deals: list[dict], target_tier: str) -> str:
             speed_caption = f"{tech} • Speed tier" if tech else "Speed tier"
 
         badges_html = ''
-        if meta.get('cgnat') == 'opt_out_free':
+        if meta.get('cgnat') == 'none':
+            badges_html = '<button type="button" class="deal-badge deal-badge--good" title="Public IP by default, no CGNAT">No CGNAT</button>'
+        elif meta.get('cgnat') == 'opt_out_free':
             badges_html = '<button type="button" class="deal-badge deal-badge--good" title="Free dynamic public IPv4 available on request">Free CGNAT opt-out</button>'
 
         offer_facts = []
@@ -789,7 +804,7 @@ def main():
     parser.add_argument("--browser-executable", type=Path, help="Use an existing Chromium binary")
     args = parser.parse_args()
 
-    all_deals = load_render_data("deals.json", DEALS_JSON_URL, args.data_dir, required=True)
+    all_deals = drop_mislabelled(load_render_data("deals.json", DEALS_JSON_URL, args.data_dir, required=True))
     all_bundles = load_render_data("bundles.json", BUNDLES_JSON_URL, args.data_dir)
 
     server = None

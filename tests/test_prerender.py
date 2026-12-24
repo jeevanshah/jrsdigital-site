@@ -16,6 +16,12 @@ spec.loader.exec_module(prerender)
 
 
 class PrerenderTests(unittest.TestCase):
+    def test_satellite_plan_filed_as_nbn_is_dropped(self):
+        sat = {'provider': 'A', 'serviceType': 'satellite', 'title': 'Premium 25 (25/5) (Sky Muster)', 'regularPrice': 39.0}
+        copy = {'provider': 'A', 'serviceType': 'nbn', 'title': 'NBN 25/5 (Premium 25)', 'regularPrice': 39.0}
+        real = {'provider': 'A', 'serviceType': 'nbn', 'title': 'NBN 25/10', 'regularPrice': 75.0}
+        self.assertEqual(prerender.drop_mislabelled([sat, copy, real]), [sat, real])
+
     def test_published_feed_wins_over_older_implicit_local_cache(self):
         with tempfile.TemporaryDirectory() as temp:
             root = Path(temp)
