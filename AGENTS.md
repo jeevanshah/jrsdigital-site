@@ -80,6 +80,7 @@ The repository includes pre-packaged skills in `.agents/skills/`:
    Execute `python scripts/prerender.py` to regenerate static tables and Schema.org JSON-LD before committing deals updates.
 2. **`deals-catalog-management`** (`.agents/skills/deals-catalog-management/SKILL.md`):
    Manage provider metadata, CGNAT opt-out statuses, 30-day notice rules, 28-day vs 365-day annual SIM math, filters, and tables.
+   Notice rules live in `assets/notice-policy.json` with a source link each (`tests/test_notice_policy.py` checks the copies). Bundle rules are read off each provider's own page: keep `BUNDLE_RULES` here in step with `RULES` in `au-plans-scraper/scraper/bundles.py`, and never add one from memory.
 3. **`design-system-and-ui`** (`.agents/skills/design-system-and-ui/SKILL.md`):
    Maintain color tokens (`--w-bg`, `--w-ink`, `--w-accent`), typography (Playfair / Inter / Outfit), glassmorphism, responsive navigation, and OpenGraph/SEO tags.
 4. **`community-audit-webhook`** (`.agents/skills/community-audit-webhook/SKILL.md`):

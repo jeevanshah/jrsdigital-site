@@ -99,6 +99,17 @@ def ip_policy() -> dict:
     return json.loads((REPO_ROOT / "assets" / "ip-policy.json").read_text(encoding="utf-8"))
 
 
+def notice_policy() -> dict:
+    """Checked notice rules with a source link each. assets/notice-policy.json is
+    the one place to edit them. days: how much warning the provider asks for.
+    payTo: "month" if you still pay for the rest of it, "day" if you don't."""
+    return json.loads((REPO_ROOT / "assets" / "notice-policy.json").read_text(encoding="utf-8"))
+
+
+def notice_short(rule: dict) -> str:
+    return f"{rule['days']} days" if rule["days"] else "None"
+
+
 def js_meta() -> tuple[dict, dict]:
     """Provider policy + mobile network metadata, parsed from the JS files the
     live pages already use, so there is one place to edit them."""
@@ -354,8 +365,9 @@ def build_provider(parts, provider, deals, policy, network, history, meta, peers
     elif pol:
         facts.append(("CGNAT opt-out", {"opt_out_free": "Free on request", "paid_only": "Paid static IP only"}
                       .get(pol["cgnat"], "Unknown")))
-    if pol:
-        facts.append(("Notice to cancel", "30 days" if pol["notice"] == "30_days" else "No notice period"))
+    leave = notice_policy().get(provider) if bb else None
+    if leave:
+        facts.append(("Notice to cancel", notice_short(leave) + (", pay to month's end" if leave["payTo"] == "month" else "")))
     if net:
         facts.append(("Mobile network", f"{net['network']} ({net['coverage']} population coverage)"))
     facts_html = "".join(f"<div><dt>{esc(k)}</dt><dd>{esc(v)}</dd></div>" for k, v in facts)
@@ -409,11 +421,8 @@ def build_provider(parts, provider, deals, policy, network, history, meta, peers
         qa.append((f"Does {provider} let you opt out of CGNAT?",
                    f"Yes, {provider} gives customers a public IP address free on request." if pol["cgnat"] == "opt_out_free"
                    else f"Not for free. {provider} only offers a public IP through a paid static IP add-on."))
-    if pol:
-        qa.append((f"Do you need to give {provider} 30 days notice to cancel?",
-                   f"Yes. {provider} asks for 30 days notice, so you may pay for part of a month after you switch."
-                   if pol["notice"] == "30_days" else
-                   f"No. {provider} doesn't require a 30-day notice period to cancel."))
+    if leave:
+        qa.append((f"How much notice does {provider} need to cancel NBN?", leave["how"]))
     if net:
         qa.append((f"Which mobile network does {provider} use?",
                    f"{provider} runs on the {net['network']}, which covers about {net['coverage']} of Australians."))
@@ -476,6 +485,7 @@ def build_provider(parts, provider, deals, policy, network, history, meta, peers
 
 def build_index(parts, rows, today):
     ips = ip_policy()
+    leaving = notice_policy()
 
     def ip_cell(r):
         ip = ips.get(r["provider"]) if r["bb"] else None
@@ -486,14 +496,13 @@ def build_index(parts, rows, today):
     crumbs, crumbs_ld = breadcrumb([("Home", "/"), ("Deals", "/deals/"), ("Providers", None)])
     body = []
     for r in sorted(rows, key=lambda r: r["provider"].lower()):
-        pol = r["policy"] or {}
         body.append(
             f'<tr><th scope="row"><a href="/deals/providers/{r["slug"]}/"><img src="{logo_path(r["provider"])}" alt="" width="36" height="36" loading="lazy">{esc(r["provider"])}</a></th>'
             f'<td>{r["plans"]}</td>'
             f'<td class="money">{money(first_year(r["bb"])) + (" <small>satellite</small>" if r["bb"].get("serviceType") == "satellite" else "") if r["bb"] else "&ndash;"}</td>'
             f'<td class="money">{money(first_year(r["mob"])) if r["mob"] else "&ndash;"}</td>'
             f'<td>{ip_cell(r)}</td>'
-            f'<td>{ {"30_days": "30 days", "none": "None"}.get(pol.get("notice"), "&ndash;") }</td></tr>')
+            f'<td>{notice_short(leaving[r["provider"]]) if r["bb"] and r["provider"] in leaving else "&ndash;"}</td></tr>')
     main = f"""{crumbs}
 
       <section class="deals-speed-hero provider-hero">

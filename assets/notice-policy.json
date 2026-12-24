@@ -1,0 +1,152 @@
+{
+  "Superloop": {
+    "days": 30,
+    "payTo": null,
+    "how": "Superloop keeps charging for 30 days after you ask to leave, even if you've already moved.",
+    "source": "https://files.superloop.com/cis/residential/nbn/2026-07/SL_CIS_Residential_nbn.pdf"
+  },
+  "Exetel": {
+    "days": 30,
+    "payTo": null,
+    "how": "Exetel keeps charging for 30 days after you ask to leave, even if you've already moved.",
+    "source": "https://files.exetel.com.au/cis/nbn/2026-07/Exetel_CIS_NBN_Broadband.pdf"
+  },
+  "TPG": {
+    "days": 30,
+    "payTo": null,
+    "how": "TPG asks for 30 days' notice. There's no exit fee, but a modem you don't return can cost $200 in the first 36 months.",
+    "source": "https://www.tpg.com.au/sites/tpg/files/doc/CIS_NBN_M_Bundle.pdf"
+  },
+  "Flip": {
+    "days": 30,
+    "payTo": null,
+    "how": "Flip asks for at least 30 days' notice, and plan fees aren't refunded.",
+    "source": "https://flipconnect.com.au/storage/pdf/nbn/Flip_NBN_CIS-Promo.pdf"
+  },
+  "Swoop": {
+    "days": 30,
+    "payTo": null,
+    "how": "Swoop's terms ask for 30 days. Its plan summary only says to tell them before you go, so get your end date in writing.",
+    "source": "https://www.swoop.com.au/legal/terms-of-service/"
+  },
+  "Activ8me": {
+    "days": 30,
+    "payTo": null,
+    "how": "Activ8me asks for at least 30 days' notice.",
+    "source": "https://www.activ8me.net.au/wp-content/uploads/2026/07/Standard-Form-of-Agreement-Activ8me-Consumer-Services-2026-v6.3-effective-011026.pdf"
+  },
+  "Future Broadband": {
+    "days": 14,
+    "payTo": null,
+    "how": "Future Broadband asks for 14 days' notice. There's no exit fee.",
+    "source": "https://futurebroadband.com.au/wp-content/uploads/2026/09/CRITICAL-INFORMATION-SUMMARY-Residential-Plans.pdf"
+  },
+  "Purple Connect": {
+    "days": 5,
+    "payTo": null,
+    "how": "Purple Connect asks for 5 days' notice. There's no exit fee.",
+    "source": "https://btb-storefront-purpleconnect-otherassets.s3.ap-southeast-2.amazonaws.com/Purple_Connect_CIS_NBN_v4.pdf"
+  },
+  "Aussie Broadband": {
+    "days": 0,
+    "payTo": "day",
+    "how": "No set notice. Ask for a pro-rata closure and you only pay for the days you were connected.",
+    "source": "https://www.aussiebroadband.com.au/help-centre/accounts-and-billing/closing-your-account/"
+  },
+  "Leaptel": {
+    "days": 0,
+    "payTo": "day",
+    "how": "No set notice. After your first month you can ask for a credit for the unused days.",
+    "source": "https://leaptel.com.au/wp-content/uploads/NBN-CIS-v25.6.pdf"
+  },
+  "Neptune Internet": {
+    "days": 0,
+    "payTo": "day",
+    "how": "No set notice, and unused days are refunded. Leave in your first calendar month and $5.50 comes off the refund.",
+    "source": "https://www.neptune.net.au/critical-information-summary"
+  },
+  "Launtel": {
+    "days": 0,
+    "payTo": "day",
+    "how": "No notice. Launtel bills by the day, so you stop paying when you stop the service.",
+    "source": "https://www.launtel.net.au/residential"
+  },
+  "Tangerine": {
+    "days": 0,
+    "payTo": "month",
+    "how": "No notice, but you pay to the end of the billing month. Cancel by 5pm on its last day.",
+    "source": "https://www.tangerine.com.au/storage/CIS/Current%20CIS/nbn/2025.01.06-CIS-TangerineNBN.pdf"
+  },
+  "More Telecom": {
+    "days": 0,
+    "payTo": "month",
+    "how": "No notice, but you pay to the end of the billing month. Cancel by 5pm on its last day.",
+    "source": "https://www.more.com.au/storage/CIS/Personal/September2026/20260908-CIS-More-NBN.pdf"
+  },
+  "Mate": {
+    "days": 0,
+    "payTo": "month",
+    "how": "No notice, but you pay to the end of the billing month. Cancel before the next bill date.",
+    "source": "https://www.letsbemates.com.au/mate/faq/what-is-your-cancellation-policy/"
+  },
+  "Arctel": {
+    "days": 0,
+    "payTo": "month",
+    "how": "No notice, but you pay to the end of the calendar month. Cancel before its last day.",
+    "source": "https://arctel.com.au/legal/critical-information-summary/"
+  },
+  "Pentanet": {
+    "days": 0,
+    "payTo": "month",
+    "how": "No notice, but you pay to the end of the billing month.",
+    "source": "https://pentanet.com.au/additional-resources/df84c84f-fc06-4e5d-9ec2-897e700eebfc"
+  },
+  "SpinTel": {
+    "days": 0,
+    "payTo": "month",
+    "how": "No notice, but you pay to the end of the billing month.",
+    "source": "https://www.spintel.net.au/storage/files/shares/CIS/NBN_CIS_v2.07.pdf"
+  },
+  "Dodo": {
+    "days": 0,
+    "payTo": "month",
+    "how": "No notice, but you pay to the end of the billing month. If you're paying off a modem, the rest is due when you leave.",
+    "source": "https://www.dodo.com/sites/dodo/files/cis/Dodo_NBN_CIS.pdf"
+  },
+  "Optus": {
+    "days": 0,
+    "payTo": "month",
+    "how": "No notice, but you pay to the end of the billing month. Leave within 36 months and you may owe what's left on the modem.",
+    "source": "https://www.optus.com.au/content/dam/optus/documents/for-you/broadband-internet/CIS_Optus_Plus_Everyday_nbn.pdf"
+  },
+  "amaysim": {
+    "days": 0,
+    "payTo": "month",
+    "how": "No notice, but you pay to the end of the billing month.",
+    "source": "https://www.amaysim.com.au/content/dam/amaysim/documents/critical-information-summary/nbn/Critical-Info-Summary-amaysim-Home-Internet-Plans.pdf"
+  },
+  "Kogan Internet": {
+    "days": 0,
+    "payTo": "month",
+    "how": "No notice, but unused days you've paid for aren't refunded.",
+    "source": "https://help.koganinternet.com.au/hc/en-us/articles/360001446872-Leaving-Kogan-nbn"
+  },
+  "iiNet": {
+    "days": 0,
+    "payTo": null,
+    "how": "No set notice. If you took iiNet's modem and leave within 24 months, return it or pay $200.",
+    "source": "https://assets.iinet.net.au/website/about/legal/cis/cis-iinet-nbn-fibre-202602.pdf"
+  },
+  "Vodafone": {
+    "days": 0,
+    "payTo": null,
+    "how": "No set notice. If you took Vodafone's modem and leave within 24 months, you pay what's left on it.",
+    "source": "https://www.vodafone.com.au/support/home-internet/close"
+  },
+  "Telstra": {
+    "days": 0,
+    "payTo": null,
+    "how": "No set notice. If you took Telstra's modem and leave within 24 months, you may owe what's left on it.",
+    "source": "https://www.telstra.com.au/content/dam/tcom/personal/help/pdf/cis-personal/internet/personal-critical-information-summary-internet-plans.pdf"
+  }
+}
