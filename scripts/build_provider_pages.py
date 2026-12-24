@@ -490,6 +490,58 @@ def build_provider(parts, provider, deals, policy, network, history, meta, peers
                                    "mob": next((d for d in mob if not d.get("stale")), None), "policy": pol, "network": net}
 
 
+# Providers that stopped selling what we listed. Their old address keeps a short note,
+# because people still search for them and their customers still need answers.
+CLOSED = {
+    "Buddy Telco": {
+        "title": "Buddy Telco Has Closed: What Happened to Your NBN",
+        "description": "Tangerine bought Buddy Telco and moved its customers in March 2026. Who to call now, and how to compare your plan.",
+        "head": "is now part of Tangerine.",
+        "lede": "Tangerine bought Buddy Telco and moved its customers across in March 2026. You can't sign up to Buddy any more.",
+        "body": "<p>If you were with Buddy, Tangerine is your provider now. Call Tangerine on <a href=\"tel:1800211112\">1800 211 112</a> "
+                "about bills, faults or leaving.</p><p>It's a good time to check what you pay. "
+                "Tangerine's offers for new customers may cost less than the plan you were moved on.</p>",
+        "source": "https://www.tangerine.com.au/buddy", "source_name": "Tangerine's page for Buddy customers",
+        "links": [("/deals/providers/tangerine/", "Tangerine plans"), ("/deals/", "Compare all NBN plans"), ("/deals/nbn-notice-period/", "Notice to leave, every provider")],
+    },
+    "Southern Phone": {
+        "title": "Southern Phone NBN: New Plans on Hold",
+        "description": "Southern Phone isn't taking new NBN customers for now. What it means if you're already with them, and what to compare instead.",
+        "head": "has paused new NBN plans.",
+        "lede": "Southern Phone isn't taking new broadband customers for now. It hasn't said when that will change.",
+        "body": "<p>We've taken its NBN prices down, because you can't sign up to them. We'll list them again if sales start.</p>"
+                "<p>Already with Southern Phone? If you decide to leave, its terms ask for at least 30 days' notice.</p>",
+        "source": "https://www.southernphone.com.au/personal/broadband", "source_name": "Southern Phone's broadband page",
+        "links": [("/deals/", "Compare all NBN plans"), ("/deals/nbn-notice-period/", "Notice to leave, every provider"), ("/deals/no-cgnat/", "NBN without CGNAT")],
+    },
+}
+
+
+def build_closed(parts, provider, c):
+    slug = slugify(provider)
+    crumbs, crumbs_ld = breadcrumb([("Home", "/"), ("Deals", "/deals/"), ("Providers", "/deals/providers/"), (provider, None)])
+    links = "".join(f'<a class="deals-speed-pill" href="{h}"><span>{esc(t)}</span></a>' for h, t in c["links"])
+    main = f"""{crumbs}
+
+      <section class="deals-speed-hero provider-hero">
+        <div class="deals-hero-copy">
+          <p class="deals-eyebrow">Provider guide</p>
+          <div class="j-ph1"><img src="{logo_path(provider)}" alt="" width="64" height="64"><h1 class="deals-h1"><span class="deals-h1-accent">{esc(provider)}</span> {c["head"]}</h1></div>
+          <p class="deals-hero-sub">{c["lede"]}</p>
+          <p class="provider-checked">Checked 24 December 2026. Source: <a href="{esc(c["source"])}" rel="nofollow noopener" target="_blank">{esc(c["source_name"])}</a>.</p>
+        </div>
+      </section>
+
+      <section class="w-section provider-section">
+        <h2 class="w-h2">What to do now</h2>
+        {c["body"]}
+        <div style="margin-top:18px" class="deals-speed-hub-pills" role="navigation" aria-label="Related comparisons">{links}</div>
+      </section>
+"""
+    return slug, page(parts, title=c["title"], description=c["description"], path=f"/deals/providers/{slug}/",
+                      robots="index, follow, max-image-preview:large, max-snippet:-1, max-video-preview:-1", main=main, schema=[crumbs_ld])
+
+
 # ---------------------------------------------------------------- index + hub
 
 def build_index(parts, rows, today):
@@ -1265,6 +1317,13 @@ def main():
         (OUT_DIR / slug / "index.html").write_text(out, encoding="utf-8")
         rows.append(row)
         if index_it:
+            indexable.append(slug)
+
+    for provider, c in CLOSED.items():
+        if provider not in by_provider:
+            slug, out = build_closed(parts, provider, c)
+            (OUT_DIR / slug).mkdir(exist_ok=True)
+            (OUT_DIR / slug / "index.html").write_text(out, encoding="utf-8")
             indexable.append(slug)
 
     (OUT_DIR / "index.html").write_text(build_index(parts, rows, today), encoding="utf-8")

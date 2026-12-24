@@ -114,14 +114,6 @@
     "source": "https://www.whistleout.com.au/Broadband/Guides/what-is-CGNAT-and-how-to-opt-out",
     "official": false
   },
-  "Buddy Telco": {
-    "cgnat": "paid",
-    "price": "$5/mo",
-    "how": "No opt-out without a static IP. Add one in the Buddy app.",
-    "static": "$5/mo",
-    "source": "https://www.ozbargain.com.au/node/898521",
-    "official": false
-  },
   "Kogan Internet": {
     "cgnat": "no",
     "how": "No opt-out and no static IP offered.",
