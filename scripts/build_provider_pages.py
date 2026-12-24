@@ -467,8 +467,9 @@ def build_provider(parts, provider, deals, policy, network, history, meta, peers
     item_list["name"] = f"{provider} plans"
     schema = [crumbs_ld, item_list] + ([faq_ld] if faq_ld else [])
     out = page(parts, title=title, description=desc, path=path, robots=robots, main=main, schema=schema)
-    return slug, out, (not thin), {"provider": provider, "slug": slug, "plans": len(deals), "bb": cheapest_bb,
-                                   "mob": cheapest_mob, "policy": pol, "network": net}
+    return slug, out, (not thin), {"provider": provider, "slug": slug, "plans": len(deals),
+                                   "bb": next((d for d in bb if not d.get("stale")), None),
+                                   "mob": next((d for d in mob if not d.get("stale")), None), "policy": pol, "network": net}
 
 
 # ---------------------------------------------------------------- index + hub
@@ -823,7 +824,7 @@ def build_changes_page(parts, history, today):
 
 # ---------------------------------------------------------------- guides (searches the big comparison sites answer badly)
 
-GUIDE_PATHS = ("/deals/no-cgnat/", "/deals/no-price-rise/", "/deals/nbn-mobile-bundles/")
+GUIDE_PATHS = ("/deals/no-cgnat/", "/deals/no-price-rise/")
 GUIDE_TIERS = ("NBN 25", "NBN 50", "NBN 100", "NBN 250", "NBN 500", "NBN 750", "NBN 1000", "NBN 2000")
 YES, FREE, PAID, NONE_ = "none", "free", "paid", "no"
 
@@ -868,8 +869,7 @@ def plan_link(d: dict) -> str:
 def write_guide(parts, path, *, crumb, title, description, eyebrow, h1, sub, body, qa, today, note=""):
     crumbs, crumbs_ld = breadcrumb([("Home", "/"), ("Deals", "/deals/"), (crumb, None)])
     faq_html, faq_ld = faq_block("Common questions", qa)
-    others = {"/deals/no-cgnat/": "NBN without CGNAT", "/deals/no-price-rise/": "NBN with no price rise",
-              "/deals/nbn-mobile-bundles/": "NBN + mobile bundles"}
+    others = {"/deals/no-cgnat/": "NBN without CGNAT", "/deals/no-price-rise/": "NBN with no price rise"}
     links = "".join(f'<a class="deals-speed-pill" href="{p}"><span>{t}</span></a>' for p, t in others.items() if p != path)
     links += "".join(f'<a class="deals-speed-pill" href="/deals/{SPEED_PAGES[t]}/"><span>{t} plans</span></a>'
                      for t in ("NBN 50", "NBN 100", "NBN 500", "NBN 1000"))
@@ -1004,70 +1004,14 @@ def guide_flat(parts, deals, today, month):
                 body=body, qa=qa, today=today)
 
 
-def sim_gb(text: str):
-    m = re.match(r"\s*(?:1x\s*)?(\d+(?:\.\d+)?)\s*GB", str(text or ""), re.I)
-    return float(m.group(1)) if m else None
-
-
-def guide_bundles(parts, deals, bundles, today, month):
-    pool = [b for b in bundles if b.get("secondaryType") == "mobile" and sim_gb(b.get("secondaryName"))]
-    if not pool:
-        return
-    sims = [(sim_gb(d.get("tier")), d) for d in deals if d.get("serviceType") == "mobile"
-            and 28 <= int(d.get("billingCycleDays") or 30) <= 31 and sim_gb(d.get("tier"))]
-    rows, wins, n, best_gap, blocks = [], 0, 0, None, ""
-    for t in GUIDE_TIERS:
-        here = sorted((b for b in pool if base_bucket_key(b.get("tier")) == t), key=lambda b: float(b["totalFirstYear"]))
-        nbn = nbn_pool(deals, t)
-        if not here or not nbn:
-            continue
-        b = here[0]
-        gb = sim_gb(b["secondaryName"])
-        fits = [d for g, d in sims if g >= gb]
-        if fits:
-            s = min(fits, key=first_year)
-            sep, bun = first_year(nbn[0]) + first_year(s), float(b["totalFirstYear"])
-            gap = sep - bun
-            n += 1
-            wins += gap > 0.5
-            verdict = f"Bundle saves {money(round(gap))}" if gap > 0.5 else f"Separate saves {money(round(-gap))}"
-            if gap < 0 and (best_gap is None or -gap > best_gap[0]):
-                best_gap = (-gap, t)
-            rows.append(f'<tr><th scope="row"><a href="/deals/{SPEED_PAGES[t]}/">{t}</a></th>'
-                        f'<td><a href="/deals/providers/{slugify(b["provider"])}/">{esc(b["provider"])}</a>, {esc(b["secondaryName"])}<br><strong>{money(bun)}</strong></td>'
-                        f'<td>{plan_link(nbn[0])}<br>+ {plan_link(s)}<br><strong>{money(sep)}</strong></td><td>{verdict}</td></tr>')
-        trs = [f'<tr>{provider_cell(x["provider"])}<td>{esc(x["secondaryName"])}</td><td>{money(float(x["promoPrice"]))}/mo'
-               + (f' for {x["promoMonths"]} months, then {money(float(x["regularPrice"]))}/mo' if x.get("promoMonths") and x["promoPrice"] != x["regularPrice"] else "")
-               + f'</td><td class="money">{money(float(x["totalFirstYear"]))}</td></tr>' for x in here[:6]]
-        blocks += section(f"{t} and mobile bundles", table(["Provider", "SIM", "Price for both", "First year"], trs))
-    provs = sorted({b["provider"] for b in pool}, key=str.lower)
-    ans = (f"It depends on your speed. The cheapest bundle beats the cheapest separate NBN plan and SIM at {wins} of the {n} speeds "
-           "we compared, over the first year.")
-    body = section("Bundle or separate: which costs less?",
-                   table(["Speed", "Cheapest bundle, year one", "Cheapest separate plans, year one", "Winner"], rows),
-                   "The separate SIM has at least as much data as the bundle's SIM and renews every 28 to 31 days. "
-                   "Networks can differ, so check coverage at your place.") + blocks
-    qa = [("Is it cheaper to bundle NBN and mobile?", ans),
-          ("Which providers bundle NBN with a mobile plan?", ", ".join(provs) + " all give a discount when you hold both."),
-          ("What happens to the discount if I cancel the SIM?",
-           "You normally lose it, and the NBN price goes back to the standard rate. Check the provider's Critical Information Summary.")]
-    write_guide(parts, "/deals/nbn-mobile-bundles/", crumb="NBN + mobile bundles", title=f"NBN & Mobile Bundles: Cheaper Than Separate? ({month})",
-                description=f"{len(pool)} NBN and mobile bundles from {len(provs)} providers against the cheapest separate plans. "
-                            "See which wins at each speed over the first year.",
-                eyebrow="Bundle or separate", h1='NBN and mobile <span class="deals-h1-accent">bundles</span>, compared with buying separately.',
-                sub=f"{esc(ans)}", body=body, qa=qa, today=today)
-
-
-def build_guides(parts, deals, bundles, meta, today):
+def build_guides(parts, deals, meta, today):
     # these pages name winners, so leave out prices we haven't confirmed for a month
     cutoff = (dt.date.fromisoformat(today) - dt.timedelta(days=30)).isoformat()
     old = {k for k, v in meta.items() if (v.get("last_success") or today)[:10] < cutoff}
     deals = [d for d in deals if f"{d.get('provider')} ({d.get('serviceType')})" not in old]
-    bundles = [b for b in bundles if f"{b.get('provider')} (nbn)" not in old]
     month = dt.date.fromisoformat(today).strftime("%b %Y")
     guide_cgnat(parts, deals, today, month)
     guide_flat(parts, deals, today, month)
-    guide_bundles(parts, deals, bundles, today, month)
 
 
 def update_tier_providers(deals):
@@ -1164,7 +1108,8 @@ def update_page_meta(deals, today):
 
 def main():
     today = dt.date.today().isoformat()
-    deals = drop_mislabelled(load("deals.json", []))
+    deals = load("deals.json", [])  # provider pages keep stale plans, with a warning
+    fresh = drop_mislabelled(deals)  # everything that ranks or counts plans
     if not deals:
         raise SystemExit("No deals data")
     history = load("price_history.json", [])
@@ -1200,14 +1145,14 @@ def main():
 
     (OUT_DIR / "index.html").write_text(build_index(parts, rows, today), encoding="utf-8")
     update_hub(rows)
-    build_home(deals, history, meta, rows, today)
+    build_home(fresh, history, meta, rows, today)
     build_changes_page(parts, history, today)
-    build_guides(parts, deals, load("bundles.json", []), meta, today)
-    update_tier_providers(deals)
-    build_hwc(deals, meta, today)
-    update_mobile_summary(deals)
-    update_tier_best(deals)
-    update_page_meta(deals, today)
+    build_guides(parts, fresh, meta, today)
+    update_tier_providers(fresh)
+    build_hwc(fresh, meta, today)
+    update_mobile_summary(fresh)
+    update_tier_best(fresh)
+    update_page_meta(fresh, today)
     update_sitemap(indexable, today)
     print(f"Built {len(rows)} provider pages ({len(indexable)} indexable) + providers index")
 

@@ -12,9 +12,11 @@
 
   // The feed has filed satellite plans as fixed NBN before (Activ8me, Dec 2026).
   // Same provider, same plan name and same price as a satellite plan: drop it.
+  // Also drop plans the feed marks stale: nobody has confirmed the price for a month.
   function dropMislabelled(list) {
     var sat = list.filter(function (d) { return d.serviceType === 'satellite'; });
     return list.filter(function (d) {
+      if (d.stale) return false;
       return d.serviceType !== 'nbn' || !sat.some(function (s) {
         return s.provider === d.provider && Number(s.regularPrice) === Number(d.regularPrice) &&
           String(d.title || '').indexOf(String(s.title || '').split(' (')[0]) !== -1;
@@ -29,7 +31,7 @@
     'Leaptel': { cgnat: 'opt_out_free', notice: 'none', cisUrl: 'https://www.leaptel.com.au/terms' },
     'Tangerine': { cgnat: 'opt_out_free', notice: 'none', cisUrl: 'https://www.tangerinetelecom.com.au/terms' },
     'More Telecom': { cgnat: 'opt_out_free', notice: 'none', cisUrl: 'https://www.more.com.au/policies' },
-    'Neptune Internet': { cgnat: 'opt_out_free', notice: 'none', cisUrl: 'https://neptuneinternet.com.au/legal' },
+    'Neptune Internet': { cgnat: 'none', notice: 'none', cisUrl: 'https://neptuneinternet.com.au/legal' },
     'Telstra': { cgnat: 'none', notice: 'none', cisUrl: 'https://www.telstra.com.au/customer-terms' },
     'Optus': { cgnat: 'none', notice: '30_days', cisUrl: 'https://www.optus.com.au/about/legal' },
     'TPG': { cgnat: 'none', notice: '30_days', cisUrl: 'https://www.tpg.com.au/terms-and-conditions' },
