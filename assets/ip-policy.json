@@ -1,0 +1,160 @@
+{
+  "Telstra": {
+    "cgnat": "none",
+    "how": "Public IP by default. Telstra says it doesn't use CGNAT on home internet.",
+    "static": "$10/mo",
+    "source": "https://www.telstra.com.au/support/internet-and-home-phone/ip-address",
+    "official": true
+  },
+  "TPG": {
+    "cgnat": "none",
+    "how": "Dynamic public IP on home NBN plans. TPG's 4G and 5G home wireless plans do use CGNAT.",
+    "static": "Ask TPG",
+    "source": "https://community.tpg.com.au/t5/NBN-Installation/Does-TPG-use-CG-NAT/m-p/131499",
+    "official": true
+  },
+  "Optus": {
+    "cgnat": "none",
+    "how": "Public IP by default on NBN. Optus 4G and 5G home internet does use CGNAT.",
+    "static": "$10/mo",
+    "source": "https://www.whistleout.com.au/Broadband/Guides/what-is-CGNAT-and-how-to-opt-out",
+    "official": false
+  },
+  "iiNet": {
+    "cgnat": "none",
+    "how": "Public IP by default on NBN.",
+    "static": "Not offered",
+    "source": "https://www.whistleout.com.au/Broadband/Guides/what-is-CGNAT-and-how-to-opt-out",
+    "official": false
+  },
+  "amaysim": {
+    "cgnat": "none",
+    "how": "Public IP by default on NBN.",
+    "static": "Not offered",
+    "source": "https://www.whistleout.com.au/Broadband/Guides/what-is-CGNAT-and-how-to-opt-out",
+    "official": false
+  },
+  "Leaptel": {
+    "cgnat": "free",
+    "how": "Turn CGNAT off yourself in the Leaptel members portal.",
+    "static": "$10/mo",
+    "source": "https://leaptel.com.au/cgnat/",
+    "official": true
+  },
+  "Swoop": {
+    "cgnat": "free",
+    "how": "Ask Swoop to turn CGNAT off. No extra cost.",
+    "static": "$5.50/mo",
+    "source": "https://www.swoop.com.au/?p=12065",
+    "official": true
+  },
+  "Aussie Broadband": {
+    "cgnat": "free",
+    "how": "Call 1300 880 905 with a valid reason, such as port forwarding.",
+    "static": "$5/mo",
+    "source": "https://www.aussiebroadband.com.au/help-centre/internet/tech-support/cg-nat/",
+    "official": true
+  },
+  "Exetel": {
+    "cgnat": "free",
+    "how": "Ask for it in Exetel's online chat.",
+    "static": "Not offered",
+    "source": "https://assets.exetel.com.au/files/terms/2507/exetel_cis_nbn_010725.pdf",
+    "official": true
+  },
+  "Dodo": {
+    "cgnat": "free",
+    "how": "Ask Dodo support to turn CGNAT off.",
+    "static": "$5/mo",
+    "source": "https://www.whistleout.com.au/Broadband/Guides/what-is-CGNAT-and-how-to-opt-out",
+    "official": false
+  },
+  "More Telecom": {
+    "cgnat": "free",
+    "how": "Ask More support to turn CGNAT off.",
+    "static": "$5/mo",
+    "source": "https://www.whistleout.com.au/Broadband/Guides/what-is-CGNAT-and-how-to-opt-out",
+    "official": false
+  },
+  "Tangerine": {
+    "cgnat": "free",
+    "how": "Ask Tangerine support to turn CGNAT off.",
+    "static": "$5.50/mo",
+    "source": "https://www.whistleout.com.au/Broadband/Guides/what-is-CGNAT-and-how-to-opt-out",
+    "official": false
+  },
+  "Southern Phone": {
+    "cgnat": "free",
+    "how": "Ask Southern Phone support to turn CGNAT off.",
+    "static": "$5/mo",
+    "source": "https://www.whistleout.com.au/Broadband/Guides/what-is-CGNAT-and-how-to-opt-out",
+    "official": false
+  },
+  "SpinTel": {
+    "cgnat": "paid",
+    "price": "$2/mo",
+    "how": "Pay $2 a month for a dynamic public IP in your SpinTel account.",
+    "static": "$5/mo",
+    "source": "https://articles.spintel.net.au/article/what-is-cgnat.html",
+    "official": true
+  },
+  "Superloop": {
+    "cgnat": "paid",
+    "price": "$5/mo",
+    "how": "Add a static IP. Some guides say the phone team will turn CGNAT off free, so ask first.",
+    "static": "$5/mo",
+    "source": "https://www.whistleout.com.au/Broadband/Guides/what-is-CGNAT-and-how-to-opt-out",
+    "official": false
+  },
+  "Flip": {
+    "cgnat": "paid",
+    "price": "$1.98/mo",
+    "how": "No free opt-out. Add a static IP.",
+    "static": "$1.98/mo",
+    "source": "https://www.whistleout.com.au/Broadband/Guides/what-is-CGNAT-and-how-to-opt-out",
+    "official": false
+  },
+  "Buddy Telco": {
+    "cgnat": "paid",
+    "price": "$5/mo",
+    "how": "No opt-out without a static IP. Add one in the Buddy app.",
+    "static": "$5/mo",
+    "source": "https://www.ozbargain.com.au/node/898521",
+    "official": false
+  },
+  "Kogan Internet": {
+    "cgnat": "no",
+    "how": "No opt-out and no static IP offered.",
+    "static": "Not offered",
+    "source": "https://www.whistleout.com.au/Broadband/Guides/what-is-CGNAT-and-how-to-opt-out",
+    "official": false
+  },
+  "Vodafone": {
+    "cgnat": "no",
+    "how": "No opt-out and no static IP offered.",
+    "static": "Not offered",
+    "source": "https://www.whistleout.com.au/Broadband/Guides/what-is-CGNAT-and-how-to-opt-out",
+    "official": false
+  },
+  "Belong": {
+    "cgnat": "no",
+    "how": "No opt-out and no static IP offered.",
+    "static": "Not offered",
+    "source": "https://www.whistleout.com.au/Broadband/Guides/what-is-CGNAT-and-how-to-opt-out",
+    "official": false
+  },
+  "Mate": {
+    "cgnat": "no",
+    "how": "CGNAT by default. Mate says support may find a workaround, sometimes a static IP. Ask first.",
+    "static": "Ask Mate",
+    "source": "https://www.letsbemates.com.au/mate/?p=18555",
+    "official": true
+  },
+  "Carbon Comms": {
+    "cgnat": "none",
+    "how": "Static IP included on every plan, no CGNAT.",
+    "static": "Included",
+    "source": "https://www.ozbargain.com.au/node/969057",
+    "official": false
+  }
+}

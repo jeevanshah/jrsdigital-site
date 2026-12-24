@@ -14,6 +14,7 @@ import datetime as dt
 import html
 import json
 import re
+import subprocess
 import sys
 import urllib.request
 from pathlib import Path
@@ -23,6 +24,7 @@ from prerender import (  # noqa: E402
     REPO_ROOT,
     base_bucket_key,
     billing_cycle_label,
+    drop_mislabelled,
     build_deal_schema,
     render_mobile_page_grid,
     render_speed_page_grid,
@@ -89,6 +91,12 @@ def load(name: str, default):
     except Exception as e:
         print(f"Notice: could not load {name} ({e}); continuing without it")
         return default
+
+
+def ip_policy() -> dict:
+    """Checked CGNAT facts with a source link each. assets/ip-policy.json is the
+    one place to edit them; tests/test_ip_policy.py keeps the JS copies in step."""
+    return json.loads((REPO_ROOT / "assets" / "ip-policy.json").read_text(encoding="utf-8"))
 
 
 def js_meta() -> tuple[dict, dict]:
@@ -299,9 +307,12 @@ def build_provider(parts, provider, deals, policy, network, history, meta, peers
     month = dt.date.fromisoformat(today).strftime("%b %Y")
 
     kinds = " & ".join(x for x in (("NBN" if bb else ""), ("Mobile" if mob else "")) if x) or "Internet"
-    title = f"{provider} {kinds} Plans & Prices ({month})"
+    if bb and all(d.get("serviceType") == "satellite" for d in bb):
+        kinds = kinds.replace("NBN", "Satellite")
+    name = f"{provider} {kinds}".replace("Mobile Mobile", "Mobile").replace("mobile Mobile", "mobile")
+    title = f"{name} Plans & Prices ({month})"
     if len(title) > 60:
-        title = f"{provider} {kinds} Plans ({month})"
+        title = f"{name} Plans ({month})"
     cheapest_bb = bb[0] if bb else None
     cheapest_mob = mob[0] if mob else None
     lead = cheapest_bb or cheapest_mob
@@ -336,9 +347,14 @@ def build_provider(parts, provider, deals, policy, network, history, meta, peers
         facts.append(("Cheapest broadband, year one", money(first_year(cheapest_bb))))
     if cheapest_mob:
         facts.append(("Cheapest SIM, year one", money(first_year(cheapest_mob))))
-    if pol:
+    ip = ip_policy().get(provider) if bb else None
+    if ip:
+        facts.append(("CGNAT", {"none": "Not used on NBN", "free": "Free opt-out",
+                                "paid": f"{ip.get('price')} to avoid it", "no": "No opt-out"}[ip["cgnat"]]))
+    elif pol:
         facts.append(("CGNAT opt-out", {"opt_out_free": "Free on request", "paid_only": "Paid static IP only"}
                       .get(pol["cgnat"], "Unknown")))
+    if pol:
         facts.append(("Notice to cancel", "30 days" if pol["notice"] == "30_days" else "No notice period"))
     if net:
         facts.append(("Mobile network", f"{net['network']} ({net['coverage']} population coverage)"))
@@ -382,10 +398,18 @@ def build_provider(parts, provider, deals, policy, network, history, meta, peers
         qa.append((f"What is the cheapest {provider} NBN plan?",
                    f"{d.get('title')} at {price_txt}. That is {money(first_year(d))} over the first year "
                    f"(checked {fmt_date(last_check or today)})."))
-    if pol:
+    if ip:
+        lead_txt = {"none": f"No. {provider} doesn't put NBN customers on CGNAT.",
+                    "free": "Yes, but you can turn it off for free.",
+                    "paid": "Yes, and getting off it costs extra.",
+                    "no": "Yes, by default."}[ip["cgnat"]]
+        static = f" Static IP: {ip['static']}." if ip["static"][:1] == "$" else ""
+        qa.append((f"Does {provider} use CGNAT?", f"{lead_txt} {ip['how']}{static}"))
+    elif pol:
         qa.append((f"Does {provider} let you opt out of CGNAT?",
                    f"Yes, {provider} gives customers a public IP address free on request." if pol["cgnat"] == "opt_out_free"
                    else f"Not for free. {provider} only offers a public IP through a paid static IP add-on."))
+    if pol:
         qa.append((f"Do you need to give {provider} 30 days notice to cancel?",
                    f"Yes. {provider} asks for 30 days notice, so you may pay for part of a month after you switch."
                    if pol["notice"] == "30_days" else
@@ -417,6 +441,8 @@ def build_provider(parts, provider, deals, policy, network, history, meta, peers
         links.append('<a class="deals-speed-pill" href="/deals/mobile-plans/"><span>All mobile plans</span></a>')
     links += [f'<a class="deals-speed-pill" href="/deals/providers/{slugify(p)}/"><span>{esc(p)}</span></a>'
               for p in peers]
+    if ip:
+        links.append('<a class="deals-speed-pill" href="/deals/no-cgnat/"><span>NBN without CGNAT</span></a>')
     links.append('<a class="deals-speed-pill deals-speed-pill--all" href="/deals/providers/"><span>All providers &rarr;</span></a>')
     related = (f'      <section class="w-section provider-section">\n        <h2 class="w-h2">Compare with</h2>\n'
                f'        <div class="deals-speed-hub-pills" role="navigation" aria-label="Related comparisons">'
@@ -448,6 +474,13 @@ def build_provider(parts, provider, deals, policy, network, history, meta, peers
 # ---------------------------------------------------------------- index + hub
 
 def build_index(parts, rows, today):
+    ips = ip_policy()
+
+    def ip_cell(r):
+        ip = ips.get(r["provider"]) if r["bb"] else None
+        if ip:
+            return {"none": "Not used", "free": "Free", "paid": f"{ip.get('price')}", "no": "None"}[ip["cgnat"]]
+        return {"opt_out_free": "Free", "paid_only": "Paid only"}.get((r["policy"] or {}).get("cgnat"), "&ndash;")
     month = dt.date.fromisoformat(today).strftime("%b %Y")
     crumbs, crumbs_ld = breadcrumb([("Home", "/"), ("Deals", "/deals/"), ("Providers", None)])
     body = []
@@ -456,9 +489,9 @@ def build_index(parts, rows, today):
         body.append(
             f'<tr><th scope="row"><a href="/deals/providers/{r["slug"]}/"><img src="{logo_path(r["provider"])}" alt="" width="36" height="36" loading="lazy">{esc(r["provider"])}</a></th>'
             f'<td>{r["plans"]}</td>'
-            f'<td class="money">{money(first_year(r["bb"])) if r["bb"] else "&ndash;"}</td>'
+            f'<td class="money">{money(first_year(r["bb"])) + (" <small>satellite</small>" if r["bb"].get("serviceType") == "satellite" else "") if r["bb"] else "&ndash;"}</td>'
             f'<td class="money">{money(first_year(r["mob"])) if r["mob"] else "&ndash;"}</td>'
-            f'<td>{ {"opt_out_free": "Free", "paid_only": "Paid only"}.get(pol.get("cgnat"), "&ndash;") }</td>'
+            f'<td>{ip_cell(r)}</td>'
             f'<td>{ {"30_days": "30 days", "none": "None"}.get(pol.get("notice"), "&ndash;") }</td></tr>')
     main = f"""{crumbs}
 
@@ -492,12 +525,34 @@ def update_hub(rows):
     HUB_HTML.write_text(h, encoding="utf-8")
 
 
+DATE_RE = re.compile(r"\b\d{1,2} (?:%s)\w* 20\d\d\b|\b(?:%s)\w* 20\d\d\b|\b20\d\d-\d\d-\d\d\b"
+                     % (("Jan|Feb|Mar|Apr|May|Jun|Jul|Aug|Sep|Oct|Nov|Dec",) * 2))
+
+
+def changed_since_last_commit(path: str) -> bool:
+    """True when a page differs from the committed copy by more than its dates.
+    Search engines ignore <lastmod> on sites that bump it for no reason."""
+    file = path.lstrip("/") + ("index.html" if path.endswith("/") else "")
+    if not (REPO_ROOT / file).exists():
+        return False
+    old = subprocess.run(["git", "show", f"HEAD:{file}"], cwd=REPO_ROOT, capture_output=True)
+    if old.returncode:
+        return True
+    clean = lambda raw: DATE_RE.sub("", raw.decode("utf-8", "replace").replace("\r\n", "\n"))  # noqa: E731
+    return clean(old.stdout) != clean((REPO_ROOT / file).read_bytes())
+
+
 def update_sitemap(slugs, today):
     xml = SITEMAP.read_text(encoding="utf-8")
     nl = "\r\n" if "\r\n" in xml else "\n"
+    seen = dict(re.findall(r"<loc>" + re.escape(SITE) + r"([^<]*)</loc>\s*<lastmod>([^<]*)</lastmod>", xml))
+
+    def stamp(p):
+        return today if p not in seen or changed_since_last_commit(p) else seen[p]
     entries = ([("/deals/providers/", "0.8"), ("/deals/price-changes/", "0.8"), ("/how-we-compare/", "0.6")]
+               + [(g, "0.8") for g in GUIDE_PATHS]
                + [(f"/deals/providers/{s}/", "0.7") for s in sorted(slugs)])
-    block = nl.join(f"  <url>{nl}    <loc>{SITE}{p}</loc>{nl}    <lastmod>{today}</lastmod>{nl}"
+    block = nl.join(f"  <url>{nl}    <loc>{SITE}{p}</loc>{nl}    <lastmod>{stamp(p)}</lastmod>{nl}"
                     f"    <changefreq>daily</changefreq>{nl}    <priority>{pr}</priority>{nl}  </url>"
                     for p, pr in entries)
     start, end = "<!-- PROVIDERS:START -->", "<!-- PROVIDERS:END -->"
@@ -505,8 +560,11 @@ def update_sitemap(slugs, today):
         xml = re.sub(re.escape(start) + r".*?" + re.escape(end), start + nl + block + nl + "  " + end, xml, flags=re.S)
     else:
         xml = xml.replace("</urlset>", f"  {start}{nl}{block}{nl}  {end}{nl}</urlset>")
+    ours = {p for p, _ in entries}
+    # the hand-listed pages above the generated block (home, deals, speed pages)
+    xml = re.sub(r"(<loc>" + re.escape(SITE) + r"([^<]*)</loc>\s*<lastmod>)[^<]*(</lastmod>)",
+                 lambda m: m.group(0) if m.group(2) in ours else m.group(1) + stamp(m.group(2)) + m.group(3), xml)
     SITEMAP.write_text(xml, encoding="utf-8")
-
 
 
 # ---------------------------------------------------------------- homepage, price changes, how we compare
@@ -514,6 +572,7 @@ def update_sitemap(slugs, today):
 def clean_title(t) -> str:
     """Clean scraped plan titles from repeated words or duplicated provider prefix."""
     s = str(t or "").strip()
+    s = re.sub(r"^NBN ?\d+ (?=NBN \d+/)", "", s)  # "NBN50 NBN 50/20"
     words = s.split()
     half = len(words) // 2
     if words and len(words) % 2 == 0 and words[:half] == words[half:]:
@@ -754,12 +813,275 @@ def build_changes_page(parts, history, today):
 """
     CHANGES_DIR.mkdir(parents=True, exist_ok=True)
     (CHANGES_DIR / "index.html").write_text(page(
-        parts, title=f"NBN & Mobile Price Changes ({month}) | JRS Digital",
-        description=f"Every Australian NBN and mobile plan price change we recorded in the last 90 days, "
-                    f"including {rises} ongoing price rises. Updated daily.",
+        parts, title=f"NBN Price Increases & Drops Tracker ({month})",
+        description=f"{rises} NBN and mobile price increases and every price drop recorded in the last 90 days, "
+                    f"by provider, with the old and new price. Checked daily.",
         path="/deals/price-changes/", robots="index, follow, max-snippet:-1",
         main=main, schema=[crumbs_ld]),
         encoding="utf-8")
+
+
+# ---------------------------------------------------------------- guides (searches the big comparison sites answer badly)
+
+GUIDE_PATHS = ("/deals/no-cgnat/", "/deals/no-price-rise/", "/deals/nbn-mobile-bundles/")
+GUIDE_TIERS = ("NBN 25", "NBN 50", "NBN 100", "NBN 250", "NBN 500", "NBN 750", "NBN 1000", "NBN 2000")
+YES, FREE, PAID, NONE_ = "none", "free", "paid", "no"
+
+
+def provider_cell(name: str) -> str:
+    return (f'<th scope="row"><a href="/deals/providers/{slugify(name)}/"><img src="{logo_path(name)}" alt="" '
+            f'width="36" height="36" loading="lazy">{esc(name)}</a></th>')
+
+
+def table(head: list[str], rows: list[str]) -> str:
+    return ('<div class="provider-table-wrap"><table class="provider-table"><thead><tr>'
+            + "".join(f'<th scope="col">{h}</th>' for h in head) + "</tr></thead><tbody>" + "".join(rows)
+            + "</tbody></table></div>")
+
+
+def section(title: str, body: str, note: str = "") -> str:
+    n = f'\n        <p class="provider-note">{note}</p>' if note else ""
+    return (f'      <section class="w-section provider-section">\n        <h2 class="w-h2">{title}</h2>{n}\n'
+            f'        {body}\n      </section>\n')
+
+
+def two_years(d: dict) -> float:
+    ongoing = float(d.get("regularPrice") or 0) or float(d.get("promoPrice") or 0)
+    return first_year(d) + ongoing * 12
+
+
+def is_flat(d: dict) -> bool:
+    promo, reg = float(d.get("promoPrice") or 0), float(d.get("regularPrice") or 0)
+    return not d.get("promoMonths") or not promo or not reg or promo >= reg
+
+
+def nbn_pool(deals: list[dict], tier: str) -> list[dict]:
+    return sorted((d for d in deals if d.get("serviceType") == "nbn" and base_bucket_key(d.get("tier")) == tier),
+                  key=first_year)
+
+
+def plan_link(d: dict) -> str:
+    return (f'<a href="/deals/providers/{slugify(d["provider"])}/">{esc(d["provider"])}</a>, '
+            f'{esc(clean_title(d.get("title") or d.get("tier")))}')
+
+
+def write_guide(parts, path, *, crumb, title, description, eyebrow, h1, sub, body, qa, today, note=""):
+    crumbs, crumbs_ld = breadcrumb([("Home", "/"), ("Deals", "/deals/"), (crumb, None)])
+    faq_html, faq_ld = faq_block("Common questions", qa)
+    others = {"/deals/no-cgnat/": "NBN without CGNAT", "/deals/no-price-rise/": "NBN with no price rise",
+              "/deals/nbn-mobile-bundles/": "NBN + mobile bundles"}
+    links = "".join(f'<a class="deals-speed-pill" href="{p}"><span>{t}</span></a>' for p, t in others.items() if p != path)
+    links += "".join(f'<a class="deals-speed-pill" href="/deals/{SPEED_PAGES[t]}/"><span>{t} plans</span></a>'
+                     for t in ("NBN 50", "NBN 100", "NBN 500", "NBN 1000"))
+    related = section("Compare next", f'<div class="deals-speed-hub-pills" role="navigation" aria-label="Related comparisons">{links}</div>')
+    main = f"""{crumbs}
+
+      <section class="deals-speed-hero provider-hero">
+        <div class="deals-hero-copy">
+          <p class="deals-eyebrow">{eyebrow}</p>
+          <h1 class="deals-h1">{h1}</h1>
+          <p class="deals-hero-sub">{sub}</p>
+          <p class="provider-note">{note or f"Prices updated {fmt_date(today)}."}</p>
+        </div>
+      </section>
+
+{body}{faq_html}{related}"""
+    out = REPO_ROOT / path.strip("/")
+    out.mkdir(parents=True, exist_ok=True)
+    (out / "index.html").write_text(page(parts, title=title, description=description, path=path,
+                                         robots="index, follow, max-image-preview:large, max-snippet:-1",
+                                         main=main, schema=[crumbs_ld] + ([faq_ld] if faq_ld else [])), encoding="utf-8")
+
+
+def guide_cgnat(parts, deals, today, month):
+    ips = ip_policy()
+    nbn = {d["provider"] for d in deals if d.get("serviceType") == "nbn"}
+    known = {p: v for p, v in ips.items() if p in nbn}
+    ok = {p for p, v in known.items() if v["cgnat"] in (YES, FREE)}
+    cheapest = {}
+    for p in known:
+        pool = [d for d in deals if d["provider"] == p and d.get("serviceType") == "nbn"]
+        cheapest[p] = min(pool, key=first_year)
+    groups = ""
+    for key, head, note in (
+            (YES, "No CGNAT to begin with", "You get a public IP address on NBN without asking."),
+            (FREE, "Free to turn off", "These use CGNAT, but will move you to a public IP at no cost."),
+            (PAID, "You pay to avoid it", "The cheapest way each provider lets you off CGNAT."),
+            (NONE_, "Stuck with it", "No standard way out. Skip these if you need port forwarding.")):
+        ps = sorted((p for p in known if known[p]["cgnat"] == key), key=lambda p: first_year(cheapest[p]))
+        if not ps:
+            continue
+        rows = []
+        for p in ps:
+            v = known[p]
+            src = "Provider's page" if v["official"] else ("WhistleOut, Oct 2026" if "whistleout" in v["source"] else "OzBargain post")
+            rows.append(f'<tr>{provider_cell(p)}<td>{esc(v["how"])}</td><td>{esc(v["static"])}</td>'
+                        f'<td class="money">{money(first_year(cheapest[p]))}</td>'
+                        f'<td><a href="{esc(v["source"])}" rel="nofollow noopener" target="_blank">{src}</a></td></tr>')
+        groups += section(head, table(["Provider", "What to do", "Static IP", "Cheapest NBN plan, year one", "Source"], rows), note)
+    picks = []
+    for t in GUIDE_TIERS:
+        pool = [d for d in nbn_pool(deals, t) if d["provider"] in ok]
+        if pool:
+            d = pool[0]
+            picks.append(f'<tr><th scope="row"><a href="/deals/{SPEED_PAGES[t]}/">{t}</a></th><td>{plan_link(d)}</td>'
+                         f'<td>{price_line(d)}</td><td class="money">{money(first_year(d))}</td></tr>')
+    unknown = sorted(nbn - set(known), key=str.lower)
+    unk = ", ".join(f'<a href="/deals/providers/{slugify(p)}/">{esc(p)}</a>' for p in unknown)
+    body = (section("Cheapest plan at each speed without CGNAT", table(["Speed", "Plan", "Price", "First year"], picks),
+                    "From providers that skip CGNAT or turn it off free.")
+            + groups
+            + (section("Not confirmed yet", f"<p>We couldn't find a clear public statement for {unk}. Ask before you sign up.</p>") if unknown else "")
+            + section("How to check if you're on CGNAT",
+                      "<ol><li>Open your router's admin page and find the WAN or internet IP address.</li>"
+                      "<li>Search the web for &ldquo;what is my IP&rdquo; and compare the two.</li>"
+                      "<li>If they differ, or the router's address starts with a number from 100.64 to 100.127, you're on CGNAT.</li></ol>"))
+    n_none = sum(1 for v in known.values() if v["cgnat"] == YES)
+    n_free = sum(1 for v in known.values() if v["cgnat"] == FREE)
+    qa = [("What is CGNAT?",
+           "Carrier-grade NAT puts many homes behind one shared public IP address. Browsing and streaming work as normal. "
+           "Hosting a server, port forwarding, and some cameras, VPNs and games don't."),
+          ("Which NBN providers don't use CGNAT?",
+           ", ".join(sorted((p for p in known if known[p]["cgnat"] == YES), key=str.lower)) + " give NBN customers a public IP by default."),
+          ("Which NBN providers let you turn CGNAT off for free?",
+           ", ".join(sorted((p for p in known if known[p]["cgnat"] == FREE), key=str.lower)) + "."),
+          ("Do I need a static IP to host a server?",
+           "Usually not. A dynamic public IP plus a free dynamic DNS service is enough for most home servers. "
+           "A static IP only matters if the address must never change.")]
+    write_guide(parts, "/deals/no-cgnat/", crumb="NBN without CGNAT", title=f"NBN Without CGNAT: Every Provider Checked ({month})",
+                description=f"{n_none} NBN providers skip CGNAT and {n_free} turn it off free. See who charges, who won't budge, "
+                            "and the cheapest plan at each speed, with sources.",
+                eyebrow="For home servers, cameras and gaming", h1='NBN without <span class="deals-h1-accent">CGNAT</span>.',
+                sub=f"<strong>{n_none}</strong> providers don't use CGNAT on NBN and <strong>{n_free}</strong> turn it off for free. "
+                    f"Every answer below links to where we found it.",
+                body=body, qa=qa, today=today,
+                note=f"CGNAT policies checked 24 December 2026. Prices updated {fmt_date(today)}. Policies change, so confirm before you switch.")
+
+
+def guide_flat(parts, deals, today, month):
+    flat = [d for d in deals if d.get("serviceType") == "nbn" and is_flat(d)]
+    rows, wins, blocks = [], 0, ""
+    for t in GUIDE_TIERS:
+        pool = nbn_pool(deals, t)
+        f, promo = [d for d in pool if is_flat(d)], [d for d in pool if not is_flat(d)]
+        if not f:
+            continue
+        a = min(f, key=two_years)
+        if promo:
+            b = min(promo, key=two_years)
+            gap = two_years(b) - two_years(a)
+            wins += gap > 0.5
+            verdict = (f"Steady plan saves {money(round(gap))}" if gap > 0.5 else
+                       f"Promo plan saves {money(round(-gap))}" if gap < -0.5 else "Same cost")
+            rows.append(f'<tr><th scope="row"><a href="/deals/{SPEED_PAGES[t]}/">{t}</a></th>'
+                        f'<td>{plan_link(a)}<br><strong>{money(two_years(a))}</strong></td>'
+                        f'<td>{plan_link(b)}<br><strong>{money(two_years(b))}</strong></td><td>{verdict}</td></tr>')
+        trs = [f'<tr>{provider_cell(d["provider"])}<td>{esc(clean_title(d.get("title") or d.get("tier")))}</td>'
+               f'<td class="money">{money(float(d.get("regularPrice") or d.get("promoPrice")))}</td>'
+               f'<td class="money">{money(first_year(d))}</td></tr>' for d in f[:5]]
+        more = f" Showing the 5 cheapest of {len(f)}." if len(f) > 5 else ""
+        blocks += section(f"{t} plans with one price", table(["Provider", "Plan", "A month", "First year"], trs), more.strip())
+    n_p = len({d["provider"] for d in flat})
+    body = (section("Steady price or promo: which costs less over two years?",
+                    table(["Speed", "Cheapest steady plan, two years", "Cheapest promo plan, two years", "Winner"], rows),
+                    "Two years at today's prices, promo months included. If you switch every six months, the promo plan can still win.")
+            + blocks)
+    qa = [("Which NBN providers don't raise the price after 6 months?",
+           f"{n_p} providers we track sell at least one NBN plan with no introductory price: "
+           + ", ".join(sorted({d['provider'] for d in flat}, key=str.lower)) + "."),
+          ("Can a provider still raise the price on a plan with no promo?",
+           "Yes. No promo means there is no built-in jump when a discount ends. Providers can still change prices with notice, "
+           "and many do around 1 July when NBN Co's wholesale prices change."),
+          ("Is a promo plan cheaper than a steady one?",
+           f"Over two years, the steady plan wins at {wins} of the {len(rows)} speeds we compared. "
+           "Over the first year alone, promo plans usually win.")]
+    write_guide(parts, "/deals/no-price-rise/", crumb="No price rise", title=f"NBN Plans With No Price Rise After 6 Months ({month})",
+                description=f"{len(flat)} NBN plans from {n_p} providers with one price and no promo cliff, "
+                            "plus what steady and promo plans really cost over two years.",
+                eyebrow="One price, no cliff", h1='NBN plans with no <span class="deals-h1-accent">price rise</span> after six months.',
+                sub=f"<strong>{len(flat)}</strong> plans from <strong>{n_p}</strong> providers have no introductory price, "
+                    "so there's no jump when a discount ends.",
+                body=body, qa=qa, today=today)
+
+
+def sim_gb(text: str):
+    m = re.match(r"\s*(?:1x\s*)?(\d+(?:\.\d+)?)\s*GB", str(text or ""), re.I)
+    return float(m.group(1)) if m else None
+
+
+def guide_bundles(parts, deals, bundles, today, month):
+    pool = [b for b in bundles if b.get("secondaryType") == "mobile" and sim_gb(b.get("secondaryName"))]
+    if not pool:
+        return
+    sims = [(sim_gb(d.get("tier")), d) for d in deals if d.get("serviceType") == "mobile"
+            and 28 <= int(d.get("billingCycleDays") or 30) <= 31 and sim_gb(d.get("tier"))]
+    rows, wins, n, best_gap, blocks = [], 0, 0, None, ""
+    for t in GUIDE_TIERS:
+        here = sorted((b for b in pool if base_bucket_key(b.get("tier")) == t), key=lambda b: float(b["totalFirstYear"]))
+        nbn = nbn_pool(deals, t)
+        if not here or not nbn:
+            continue
+        b = here[0]
+        gb = sim_gb(b["secondaryName"])
+        fits = [d for g, d in sims if g >= gb]
+        if fits:
+            s = min(fits, key=first_year)
+            sep, bun = first_year(nbn[0]) + first_year(s), float(b["totalFirstYear"])
+            gap = sep - bun
+            n += 1
+            wins += gap > 0.5
+            verdict = f"Bundle saves {money(round(gap))}" if gap > 0.5 else f"Separate saves {money(round(-gap))}"
+            if gap < 0 and (best_gap is None or -gap > best_gap[0]):
+                best_gap = (-gap, t)
+            rows.append(f'<tr><th scope="row"><a href="/deals/{SPEED_PAGES[t]}/">{t}</a></th>'
+                        f'<td><a href="/deals/providers/{slugify(b["provider"])}/">{esc(b["provider"])}</a>, {esc(b["secondaryName"])}<br><strong>{money(bun)}</strong></td>'
+                        f'<td>{plan_link(nbn[0])}<br>+ {plan_link(s)}<br><strong>{money(sep)}</strong></td><td>{verdict}</td></tr>')
+        trs = [f'<tr>{provider_cell(x["provider"])}<td>{esc(x["secondaryName"])}</td><td>{money(float(x["promoPrice"]))}/mo'
+               + (f' for {x["promoMonths"]} months, then {money(float(x["regularPrice"]))}/mo' if x.get("promoMonths") and x["promoPrice"] != x["regularPrice"] else "")
+               + f'</td><td class="money">{money(float(x["totalFirstYear"]))}</td></tr>' for x in here[:6]]
+        blocks += section(f"{t} and mobile bundles", table(["Provider", "SIM", "Price for both", "First year"], trs))
+    provs = sorted({b["provider"] for b in pool}, key=str.lower)
+    ans = (f"It depends on your speed. The cheapest bundle beats the cheapest separate NBN plan and SIM at {wins} of the {n} speeds "
+           "we compared, over the first year.")
+    body = section("Bundle or separate: which costs less?",
+                   table(["Speed", "Cheapest bundle, year one", "Cheapest separate plans, year one", "Winner"], rows),
+                   "The separate SIM has at least as much data as the bundle's SIM and renews every 28 to 31 days. "
+                   "Networks can differ, so check coverage at your place.") + blocks
+    qa = [("Is it cheaper to bundle NBN and mobile?", ans),
+          ("Which providers bundle NBN with a mobile plan?", ", ".join(provs) + " all give a discount when you hold both."),
+          ("What happens to the discount if I cancel the SIM?",
+           "You normally lose it, and the NBN price goes back to the standard rate. Check the provider's Critical Information Summary.")]
+    write_guide(parts, "/deals/nbn-mobile-bundles/", crumb="NBN + mobile bundles", title=f"NBN & Mobile Bundles: Cheaper Than Separate? ({month})",
+                description=f"{len(pool)} NBN and mobile bundles from {len(provs)} providers against the cheapest separate plans. "
+                            "See which wins at each speed over the first year.",
+                eyebrow="Bundle or separate", h1='NBN and mobile <span class="deals-h1-accent">bundles</span>, compared with buying separately.',
+                sub=f"{esc(ans)}", body=body, qa=qa, today=today)
+
+
+def build_guides(parts, deals, bundles, meta, today):
+    # these pages name winners, so leave out prices we haven't confirmed for a month
+    cutoff = (dt.date.fromisoformat(today) - dt.timedelta(days=30)).isoformat()
+    old = {k for k, v in meta.items() if (v.get("last_success") or today)[:10] < cutoff}
+    deals = [d for d in deals if f"{d.get('provider')} ({d.get('serviceType')})" not in old]
+    bundles = [b for b in bundles if f"{b.get('provider')} (nbn)" not in old]
+    month = dt.date.fromisoformat(today).strftime("%b %Y")
+    guide_cgnat(parts, deals, today, month)
+    guide_flat(parts, deals, today, month)
+    guide_bundles(parts, deals, bundles, today, month)
+
+
+def update_tier_providers(deals):
+    """Link every provider that sells a speed from that speed's page."""
+    for tier, slug in SPEED_PAGES.items():
+        path = REPO_ROOT / "deals" / slug / "index.html"
+        names = sorted({d["provider"] for d in nbn_pool(deals, tier)}, key=str.lower)
+        if not path.exists() or not names:
+            continue
+        links = "".join(f'<a href="/deals/providers/{slugify(p)}/">{esc(p)}</a>' for p in names)
+        block = (f'<section class="w-section provider-section"><h2 class="w-h2">Providers with {tier} plans</h2>'
+                 f'<div class="provider-link-list">{links}</div></section>')
+        raw = path.read_bytes().decode("utf-8")
+        path.write_bytes(splice(raw, "TIERPROVIDERS", block).encode("utf-8"))
 
 
 def build_hwc(deals, meta, today):
@@ -842,7 +1164,7 @@ def update_page_meta(deals, today):
 
 def main():
     today = dt.date.today().isoformat()
-    deals = load("deals.json", [])
+    deals = drop_mislabelled(load("deals.json", []))
     if not deals:
         raise SystemExit("No deals data")
     history = load("price_history.json", [])
@@ -880,6 +1202,8 @@ def main():
     update_hub(rows)
     build_home(deals, history, meta, rows, today)
     build_changes_page(parts, history, today)
+    build_guides(parts, deals, load("bundles.json", []), meta, today)
+    update_tier_providers(deals)
     build_hwc(deals, meta, today)
     update_mobile_summary(deals)
     update_tier_best(deals)

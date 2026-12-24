@@ -10,6 +10,19 @@
   var DATA_URL = 'https://raw.githubusercontent.com/jeevanshah/au-plans-scraper/main/data/deals.json';
   var FALLBACK_URL = '/data/deals.json';
 
+  // The feed has filed satellite plans as fixed NBN before (Activ8me, Dec 2026).
+  // Same provider, same plan name and same price as a satellite plan: drop it.
+  function dropMislabelled(list) {
+    var sat = list.filter(function (d) { return d.serviceType === 'satellite'; });
+    return list.filter(function (d) {
+      return d.serviceType !== 'nbn' || !sat.some(function (s) {
+        return s.provider === d.provider && Number(s.regularPrice) === Number(d.regularPrice) &&
+          String(d.title || '').indexOf(String(s.title || '').split(' (')[0]) !== -1;
+      });
+    });
+  }
+
+
   var PROVIDER_METADATA = {
     'Aussie Broadband': { cgnat: 'opt_out_free', notice: 'none', cisUrl: 'https://www.aussiebroadband.com.au/legal/' },
     'Superloop': { cgnat: 'paid_only', notice: '30_days', cisUrl: 'https://www.superloop.com/terms' },
@@ -17,13 +30,13 @@
     'Tangerine': { cgnat: 'opt_out_free', notice: 'none', cisUrl: 'https://www.tangerinetelecom.com.au/terms' },
     'More Telecom': { cgnat: 'opt_out_free', notice: 'none', cisUrl: 'https://www.more.com.au/policies' },
     'Neptune Internet': { cgnat: 'opt_out_free', notice: 'none', cisUrl: 'https://neptuneinternet.com.au/legal' },
-    'Telstra': { cgnat: 'paid_only', notice: 'none', cisUrl: 'https://www.telstra.com.au/customer-terms' },
-    'Optus': { cgnat: 'paid_only', notice: '30_days', cisUrl: 'https://www.optus.com.au/about/legal' },
-    'TPG': { cgnat: 'paid_only', notice: '30_days', cisUrl: 'https://www.tpg.com.au/terms-and-conditions' },
-    'iiNet': { cgnat: 'paid_only', notice: '30_days', cisUrl: 'https://www.iinet.net.au/about/legal' },
-    'Dodo': { cgnat: 'paid_only', notice: '30_days', cisUrl: 'https://www.dodo.com/legal' },
+    'Telstra': { cgnat: 'none', notice: 'none', cisUrl: 'https://www.telstra.com.au/customer-terms' },
+    'Optus': { cgnat: 'none', notice: '30_days', cisUrl: 'https://www.optus.com.au/about/legal' },
+    'TPG': { cgnat: 'none', notice: '30_days', cisUrl: 'https://www.tpg.com.au/terms-and-conditions' },
+    'iiNet': { cgnat: 'none', notice: '30_days', cisUrl: 'https://www.iinet.net.au/about/legal' },
+    'Dodo': { cgnat: 'opt_out_free', notice: '30_days', cisUrl: 'https://www.dodo.com/legal' },
     'SpinTel': { cgnat: 'paid_only', notice: '30_days', cisUrl: 'https://www.spintel.net.au/legal' },
-    'Exetel': { cgnat: 'paid_only', notice: '30_days', cisUrl: 'https://www.exetel.com.au/terms' },
+    'Exetel': { cgnat: 'opt_out_free', notice: '30_days', cisUrl: 'https://www.exetel.com.au/terms' },
     'Swoop': { cgnat: 'opt_out_free', notice: '30_days', cisUrl: 'https://www.swoop.com.au/legal' },
     'Flip': { cgnat: 'paid_only', notice: 'none', cisUrl: 'https://www.flipconnect.com.au/critical-information-summary' }
   };
@@ -268,7 +281,9 @@
       var displayPlan = rawTitle.replace(/NBN\s+NBN/gi, 'NBN').trim();
 
       var badgesHtml = '';
-      if (meta.cgnat === 'opt_out_free') {
+      if (meta.cgnat === 'none') {
+        badgesHtml += '<button type="button" class="deal-badge deal-badge--good" title="Public IP by default, no CGNAT">No CGNAT</button>';
+      } else if (meta.cgnat === 'opt_out_free') {
         badgesHtml += '<button type="button" class="deal-badge deal-badge--good" title="Free dynamic public IPv4 available on request">Free CGNAT opt-out</button>';
       }
 
@@ -481,6 +496,7 @@
       })
       .then(function (data) {
         if (!Array.isArray(data)) return;
+        data = dropMislabelled(data);
         allDeals = data;
         tierDeals = data.filter(function (d) {
           return d.serviceType === 'nbn' && baseBucketKey(d.tier) === targetTier;

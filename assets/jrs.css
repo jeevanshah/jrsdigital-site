@@ -378,3 +378,4 @@ body.wide-theme{margin:0;border-top:0;background:var(--j-paper);color:var(--j-in
 .wide-theme .is-detailed .deal-row{grid-template-rows:auto 1fr}.wide-theme .is-detailed .deal-cell-action{grid-row:1/3}.wide-theme .is-detailed .deal-offer-summary{grid-row:1/3}.wide-theme .deal-cell-action>.deal-link{grid-column:1;grid-row:1}.wide-theme .deal-cell-action>.j-more{grid-column:2;grid-row:1}.wide-theme .is-detailed .deal-reminder-trigger{grid-row:2}
 .j-filters{margin-left:auto}
 @media (max-width:860px){.wide-theme .is-detailed .deal-row{grid-template-rows:none}.wide-theme .is-detailed .deal-cell-action{grid-row:5}.wide-theme .is-detailed .deal-offer-summary{grid-row:4!important}}
+.provider-table small{display:block;font:400 14px/18px var(--j-body);color:var(--j-ink-2)}
