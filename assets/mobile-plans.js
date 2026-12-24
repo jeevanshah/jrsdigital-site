@@ -530,7 +530,7 @@
       })
       .then(function (deals) {
         allMobileDeals = deals.filter(function (d) {
-          return d.serviceType === 'mobile';
+          return d.serviceType === 'mobile' && !d.stale;
         }).map(function (d) {
           d._costs = calcCosts(d);
           return d;

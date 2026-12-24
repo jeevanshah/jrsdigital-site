@@ -111,14 +111,15 @@ def splice(html: str, name: str, replacement: str) -> str:
 def drop_mislabelled(deals):
     """The feed has filed satellite plans as fixed NBN before (Activ8me, Dec 2026).
     Same provider, plan name and price as a satellite plan: drop it. The same
-    check runs in deals/index.html and assets/speed-tier.js."""
+    check runs in deals/index.html and assets/speed-tier.js.
+    Plans the feed marks stale (no confirmed price for 30 days) go too."""
     sats = [d for d in deals if d.get("serviceType") == "satellite"]
 
     def copy_of_satellite(d):
         return d.get("serviceType") == "nbn" and any(
             s.get("provider") == d.get("provider") and s.get("regularPrice") == d.get("regularPrice")
             and str(s.get("title") or "").split(" (")[0] in str(d.get("title") or "") for s in sats)
-    return [d for d in deals if not copy_of_satellite(d)]
+    return [d for d in deals if not d.get("stale") and not copy_of_satellite(d)]
 
 
 def load_render_data(filename, url, data_dir=None, required=False):
@@ -354,7 +355,7 @@ def render_speed_page_grid(tier_deals: list[dict], target_tier: str) -> str:
         'Leaptel': {'cgnat': 'opt_out_free', 'notice': 'none'},
         'Tangerine': {'cgnat': 'opt_out_free', 'notice': 'none'},
         'More Telecom': {'cgnat': 'opt_out_free', 'notice': 'none'},
-        'Neptune Internet': {'cgnat': 'opt_out_free', 'notice': 'none'},
+        'Neptune Internet': {'cgnat': 'none', 'notice': 'none'},
         'Telstra': {'cgnat': 'none', 'notice': 'none'},
         'Optus': {'cgnat': 'none', 'notice': '30_days'},
         'TPG': {'cgnat': 'none', 'notice': '30_days'},

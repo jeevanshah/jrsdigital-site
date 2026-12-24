@@ -156,5 +156,12 @@
     "static": "Included",
     "source": "https://www.ozbargain.com.au/node/969057",
     "official": false
+  },
+  "Neptune Internet": {
+    "cgnat": "none",
+    "how": "Static IP included on every plan.",
+    "static": "Included",
+    "source": "https://www.neptune.net.au/critical-information-summary",
+    "official": true
   }
 }
